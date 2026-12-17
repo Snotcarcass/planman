@@ -1,0 +1,310 @@
+[
+  {
+    "name": "subheadings",
+    "plan": "### Phase 1: Discovery\n- **Status:** complete\n\n### Phase 2: Implementation\n#### Phase 2a: backend\n- [x] api\n#### Phase 2b: frontend\n- [x] ui\n- **Status:** complete\n\n### Phase 3: Delivery\n- **Status:** complete\n",
+    "total": 3,
+    "complete": 3,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "quoted_status",
+    "plan": "### Phase 1: Discovery\n- **Status:** complete\n### Phase 2: Implementation\n- **Status:** complete\n### Phase 3: Delivery\n- **Status:** pending\n## Decisions Made\n| Decision | Rationale |\n|----------|-----------|\n| A phase is only marked **Status:** complete after its tests pass | avoids false completion |\n",
+    "total": 3,
+    "complete": 2,
+    "in_progress": 0,
+    "pending": 1,
+    "valid": true
+  },
+  {
+    "name": "mixed_statuses",
+    "plan": "### Phase 1: A [complete]\n### Phase 2: B\n- **Status:** complete\n### Phase 3: C\n- [in_progress]\n### Phase 4: D\n- **Status:** pending\n",
+    "total": 4,
+    "complete": 2,
+    "in_progress": 1,
+    "pending": 1,
+    "valid": true
+  },
+  {
+    "name": "fenced_examples",
+    "plan": "````markdown\n### Phase 91: Example\n**Status:** complete\n```\n### Phase 92: Still fenced\n**Status:** pending\n````\n### Phase 1: Real\n~~~markdown\n### Phase 93: Example\n**Status:** pending\n~~~\n**Status:** in_progress\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "heading_boundaries",
+    "plan": "### Phase 1: Real\n**Status:** complete\n### Phase-based metrics\n**Status:** pending\n#### Phase 9: Not a phase\n[complete]\n# Appendix\n**Status:** complete\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "no_phases",
+    "plan": "# Notes\n### Phases are prose\n**Status:** complete\n```\n### Phase 1: Example\n**Status:** in_progress\n```\n",
+    "total": 0,
+    "complete": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "duplicate_status",
+    "plan": "### Phase 1: Real\n**Status:** complete\n**Status:** complete\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "adjacent_conflicting_statuses",
+    "plan": "### Phase 1: Real\n**Status:** complete[pending]\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "invalid_backtick_opener",
+    "plan": "### Phase 1: Real\n**Status:** complete\n```example```\n### Phase 2: Still real\n**Status:** pending\n",
+    "total": 2,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 1,
+    "valid": true
+  },
+  {
+    "name": "indented_boundary",
+    "plan": "### Phase 1: Real\n**Status:** complete\n  ## Notes\n**Status:** pending\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "indented_false_status",
+    "plan": "### Phase 1: Unmarked\n ## Notes\n**Status:** complete\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "fenced_legacy_table",
+    "plan": "```markdown\n### Phase 1: Example\n| 1 | complete |\n```\n",
+    "total": 0,
+    "complete": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "tilde_fence_with_backtick_info",
+    "plan": "~~~`example`\n### Phase 9: Quoted\n**Status:** complete\n~~~\n### Phase 1: Real\n**Status:** in_progress\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "windows_utf8_bom",
+    "plan": "\ufeff### Phase 1: Review\n**Status:** pending\n### Phase 2: Build\n**Status:** complete\n",
+    "total": 2,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 1,
+    "valid": true
+  },
+  {
+    "name": "active_with_pending_checklist_item",
+    "plan": "### Phase 1: Build\n**Status:** in_progress\n- [pending] Review the result\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "unfinished_markdown_example",
+    "plan": "### Phase 1: Review\n**Status:** complete\n\n````text\nsample output\n```\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false,
+    "invalid_structure": true
+  },
+  {
+    "name": "phase_heading_missing_space",
+    "plan": "### Phase 1: Review\n**Status:** complete\n### Phase2: Build\n**Status:** pending\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false,
+    "invalid_structure": true
+  },
+  {
+    "name": "indented_atx_phases",
+    "plan": "### Phase 1: Review\n**Status:** complete\n ### Phase 2: Build\n**Status:** pending\n  ### Phase 3: Validate\n**Status:** in_progress\n   ### Phase 4: Document\n**Status:** pending\n## Notes\n    ### Phase 5: Code example\n",
+    "total": 4,
+    "complete": 1,
+    "in_progress": 1,
+    "pending": 2,
+    "valid": true
+  },
+  {
+    "name": "quoted_example_is_not_phase_evidence",
+    "plan": "### Phase 1: Build\n\n  > ```markdown\n  > **Status:** complete\n  > ```\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": false
+  },
+  {
+    "name": "quoted_example_stays_in_active_phase_body",
+    "plan": "### Phase 1: Build\n**Status:** in_progress\n\n> Expected output: [complete]\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "> Expected output: [complete]"
+  },
+  {
+    "name": "complete_with_unchecked_task",
+    "plan": "### Phase 1: Release\n- [x] Build\n- [ ] Verify implementation\n**Status:** complete\n### Phase 2: Review\n**Status:** pending\n- [ ] Wait for review\n",
+    "total": 2,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 1,
+    "valid": true,
+    "smart_contains": "- [ ] Verify implementation"
+  },
+  {
+    "name": "unordered_ordered_and_nested_open_tasks",
+    "plan": "### Phase 1: Bullets [complete]\n* [ ] Review\n### Phase 2: Other bullets [complete]\n+ [ ] Publish\n### Phase 3: Ordered [complete]\n12. [ ] Compare results\n### Phase 4: Nested [complete]\n- [x] Review changes\n  1) [ ] Recheck corrections\n",
+    "total": 4,
+    "complete": 0,
+    "in_progress": 4,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "unchecked_examples_and_notes_outside_checklist",
+    "plan": "- [ ] Preface reminder\n### Phase 1: Build [complete]\n- [X] Verify\n~~~md\n- [ ] Fence example\n~~~\n> - [ ] Quoted example\nUse `- [ ]` when adding a task.\n- [ ](documentation.md)\n- Deferred deployment. The owner will schedule it separately.\n## Follow-up\n- [ ] Schedule deployment\n### Phase 2: Review\n**Status:** complete\n",
+    "total": 2,
+    "complete": 2,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "unchecked_after_status_crlf",
+    "plan": "### Phase 1: Review\r\n**Status:** complete\r\n#### Verification\r\n- [ ] Confirm the result\r\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- [ ] Confirm the result"
+  },
+  {
+    "name": "indented_code_outside_list",
+    "plan": "### Phase 1: Documentation [complete]\nThe example below shows an unchecked task.\n\n    - [ ] Rebuild the index\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "four_space_fence_inside_list",
+    "plan": "### Phase 1: Documentation [complete]\n- Example checklist\n\n    ```markdown\n    - [ ] Rebuild the index\n    ```\n\n- [x] Verify the rendered documentation\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "four_space_nested_tasks_inside_list",
+    "plan": "### Phase 1: Checks [complete]\n- Manual checks\n    - [ ] Compare the output\n### Phase 2: Review [complete]\n- [x] Review changes\n    - [ ] Confirm the correction\n",
+    "total": 2,
+    "complete": 0,
+    "in_progress": 2,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- [ ] Compare the output"
+  },
+  {
+    "name": "html_comment_hides_unchecked_task",
+    "plan": "### Phase 1: Release [complete]\n<!-- template note\n- [ ] Hidden task\n-->\n- [x] Verify the release\n",
+    "total": 1,
+    "complete": 1,
+    "in_progress": 0,
+    "pending": 0,
+    "valid": true
+  },
+  {
+    "name": "unchecked_task_after_html_comment",
+    "plan": "### Phase 1: Release [complete]\n<!--\n- [ ] Hidden task\n-->\n- [ ] Verify the release\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- [ ] Verify the release"
+  },
+  {
+    "name": "unchecked_task_with_inline_html_comment",
+    "plan": "### Phase 1: Release [complete]\n- [ ] Verify the release <!-- internal note -->\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- [ ] Verify the release"
+  },
+  {
+    "name": "fenced_html_comment_opener_before_unchecked_task",
+    "plan": "### Phase 1: Release [complete]\n```html\n<!--\n```\n- [ ] Verify the release\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- [ ] Verify the release"
+  },
+  {
+    "name": "compact_nested_task_lists",
+    "plan": "### Phase 1: Verify [complete]\n- - [ ] Verify implementation\n### Phase 2: Release [complete]\n1. - [ ] Verify the package\n### Phase 3: Archive [complete]\n1. - [x] Archive the result\n",
+    "total": 3,
+    "complete": 1,
+    "in_progress": 2,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- - [ ] Verify implementation"
+  },
+  {
+    "name": "list_quoted_comment_before_root_task",
+    "plan": "### Phase 1: Release [complete]\n- > <!--\n- [ ] Verify the release\n",
+    "total": 1,
+    "complete": 0,
+    "in_progress": 1,
+    "pending": 0,
+    "valid": true,
+    "smart_contains": "- [ ] Verify the release"
+  }
+]
