@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.33.0"><strong>New in v3.33.0</strong></a> · <a href="docs/hermes.md#track-additional-write-tools">Hermes write reminders</a> · <a href="examples/file-only-recovery/reports/hermes-cli-v1.0.4/README.md">Six recovery trials</a> ·
+  <a href="/planning-with-files/releases/tag/v3.33.0"><strong>New in v3.33.0</strong></a> · <a href="docs/hermes.md#track-additional-write-tools">Hermes write reminders</a> · <a href="examples/file-only-recovery/reports/hermes-cli-v1.0.4/README.md">Six recovery trials</a> ·
   <a href="examples/check-handoff/README.md">Try the verification handoff</a>
 </p>
 
@@ -34,11 +34,11 @@
 <tr>
 <!-- sponsor:v-api:start -->
 <td width="50%" valign="top"><a name="v-api"></a><strong>V-API</strong><br>
-<a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/v-api-sponsor.png" width="320" alt="gpt.ge — 650+ models. One API key."></a><br>
+<a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/v-api-sponsor.png" width="320" alt="gpt.ge — 650+ models. One API key."></a><br>
 <sub><strong><a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files">gpt.ge</a></strong> · Connect your coding agent to GPT, Claude, and Gemini. Pay as you go.</sub></td>
 <!-- sponsor:v-api:end -->
 <!-- sponsor:proxy-seller:start -->
-<td width="50%" valign="top"><a href="https://proxy-seller.com/?partner=018DD81930B54142"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/proxy-seller-logo.png" alt="Proxy-Seller logo" width="32"></a><br>
+<td width="50%" valign="top"><a href="https://proxy-seller.com/?partner=018DD81930B54142"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/proxy-seller-logo.png" alt="Proxy-Seller logo" width="32"></a><br>
 Proxy-Seller provides residential, ISP, datacenter IPv4/IPv6, and mobile proxies for scraping, automation, GEO-specific workflows, and data collection.<br>
 Use promo code <strong>PWF15</strong> for 15% off and <a href="https://proxy-seller.com/?partner=018DD81930B54142">get&nbsp;started</a>. <em>Ad&nbsp;·&nbsp;Affiliate&nbsp;links</em></td>
 <!-- sponsor:proxy-seller:end -->
@@ -46,19 +46,19 @@ Use promo code <strong>PWF15</strong> for 15% off and <a href="https://proxy-sel
 <tr>
 <!-- sponsor:rapidproxy:start -->
 <td width="50%" valign="top"><a name="rapidproxy"></a><strong>RapidProxy</strong><br>
-<a href="https://www.rapidproxy.io/?ref=hma"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/rapidproxy-sponsor.webp" width="216" alt="RapidProxy residential proxies"></a><br>
+<a href="https://www.rapidproxy.io/?ref=hma"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/rapidproxy-sponsor.webp" width="216" alt="RapidProxy residential proxies"></a><br>
 <sub>90M+ residential IPs across 195+ countries, with sticky and rotating sessions, HTTP(S)/SOCKS5, flexible geo-targeting, and non-expiring traffic.</sub><br>
 <a href="https://www.rapidproxy.io/?ref=hma">Try RapidProxy</a> with code <strong>RAPID10</strong> for 10% off.</td>
 <!-- sponsor:rapidproxy:end -->
 <!-- sponsor:byteful:start -->
 <td width="50%" align="center" valign="top"><a name="byteful"></a>
-<a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/byteful-sponsor.png" width="360" alt="Byteful proxy services"></a><br>
+<a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/byteful-sponsor.png" width="360" alt="Byteful proxy services"></a><br>
 <a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code PWF10: 10% off residential proxies.</td>
 <!-- sponsor:byteful:end -->
 </tr>
 <tr>
 <!-- oss-support:neon:start -->
-<td width="50%" valign="top"><div align="center"><a href="https://neon.com"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/neon-logo.svg" alt="Neon" width="96"></a></div>
+<td width="50%" valign="top"><div align="center"><a href="https://neon.com"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/neon-logo.svg" alt="Neon" width="96"></a></div>
 Infrastructure credits from the Neon Open Source Program.</td>
 <!-- oss-support:neon:end -->
 <!-- oss-support:coderabbit:start -->
@@ -77,17 +77,17 @@ The skill works across 60+ agents through the Agent Skills standard. Native inte
 
 <p align="center">
   <a href="https://skills.sh/othmanadi/planning-with-files" title="Installs across this repository on skills.sh"><img src="https://skills.sh/b/othmanadi/planning-with-files" alt="Repository installs on skills.sh"></a>
-  <a href="https://github.com/OthmanAdi/planning-with-files"><img src="https://img.shields.io/github/stars/OthmanAdi/planning-with-files?style=flat&amp;color=yellow" alt="GitHub stars"></a>
-  <a href="https://github.com/OthmanAdi/planning-with-files/actions/workflows/tests.yml?query=branch%3Amaster"><img src="https://github.com/OthmanAdi/planning-with-files/actions/workflows/tests.yml/badge.svg?branch=master" alt="Test status on master"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/OthmanAdi/planning-with-files?style=flat" alt="MIT license"></a>
+  <a href="/planning-with-files"><img src="https://img.shields.io/github/stars/Snotcarcass/planning-with-files?style=flat&amp;color=yellow" alt="GitHub stars"></a>
+  <a href="/planning-with-files/actions/workflows/tests.yml?query=branch%3Amaster"><img src="/planning-with-files/actions/workflows/tests.yml/badge.svg?branch=master" alt="Test status on master"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Snotcarcass/planning-with-files?style=flat" alt="MIT license"></a>
 </p>
 
 <p align="center">
   <a href="#readme-nav-long-running">Long-running tasks</a> ·
   <a href="#readme-nav-hosts">First-class hosts</a> ·
   <a href="docs/installation.md">Full installation guide</a> ·
-  <a href="https://github.com/OthmanAdi/planning-with-files/releases/latest">Latest release (v3.33.0)</a> ·
-  <a href="https://github.com/OthmanAdi/planning-with-files/pulls?q=is%3Apr+is%3Amerged">Merged pull requests</a>
+  <a href="/planning-with-files/releases/latest">Latest release (v3.33.0)</a> ·
+  <a href="/planning-with-files/pulls?q=is%3Apr+is%3Amerged">Merged pull requests</a>
 </p>
 
 ## Contributors
@@ -220,7 +220,7 @@ Code, documentation, and issue contributors. Select a portrait to open a GitHub 
 ## Quick Install
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files -g
 ```
 
 Ask your agent to use Planning with Files for a task. When you return, ask it to open the same plan, identify the last check that still applies and tell you the next step.
@@ -296,27 +296,27 @@ The three files build on [Manus’s approach to context engineering](https://man
 
 **🇸🇦 العربية / Arabic**
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files-ar -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files-ar -g
 ```
 
 **🇩🇪 Deutsch / German**
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files-de -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files-de -g
 ```
 
 **🇪🇸 Español / Spanish**
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files-es -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files-es -g
 ```
 
 **🇨🇳 中文版 / Chinese (Simplified)**
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files-zh -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files-zh -g
 ```
 
 **🇹🇼 正體中文版 / Chinese (Traditional)**
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files-zht -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files-zht -g
 ```
 
 These are real translations, not an English body with a translated description: the SKILL.md prose, the templates, and the user-facing output of `check-complete`, `init-session` and `session-catchup` are all localized. Use the phase headings and status fields in your chosen template. The completion checker reads statuses from those phase blocks and skips examples and notes outside them.
@@ -361,7 +361,7 @@ They live under `skills/i18n/`, one directory deeper than the canonical skill. T
 | Kilocode | [Kilocode Setup](docs/kilocode.md) | `.kilocode/skills/` ([docs](https://kilo.ai/docs/agent-behavior/skills)) |
 | AdaL CLI (Sylph AI) | [AdaL Setup](docs/adal.md) | `.adal/skills/` ([docs](https://docs.sylph.ai/features/plugins-and-skills)) |
 
-> **Note:** If your IDE uses the legacy Rules system instead of Skills, see the [`legacy-rules-support`](https://github.com/OthmanAdi/planning-with-files/tree/legacy-rules-support) branch.
+> **Note:** If your IDE uses the legacy Rules system instead of Skills, see the [`legacy-rules-support`](/planning-with-files/tree/legacy-rules-support) branch.
 
 </details>
 
@@ -452,7 +452,7 @@ One hook fire measures 289ms wall-clock since the v3.6.0 optimization, down from
 | [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench) | Bundles planning-with-files v2.1.2 in its organize-messy-files benchmark task ([snapshot](https://github.com/benchflow-ai/skillsbench/blob/f860ecf02ef53412a030f8661c83d644b739ff01/tasks/organize-messy-files/environment/skills/planning-with-files/SKILL.md)) |
 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Cross-agent skill collection shipping an adapted planning-with-files copy, originally imported at v2.1.2 ([import](https://github.com/sickn33/agentic-awesome-skills/blob/7f46ed8ca119949ad3b406bc85e727db84ee6ece/skills/planning-with-files/SKILL.md)) |
 
-*Built something? [Open an issue](https://github.com/OthmanAdi/planning-with-files/issues) to get listed!*
+*Built something? [Open an issue](/planning-with-files/issues) to get listed!*
 
 Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBUTORS.md).
 
@@ -580,7 +580,7 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 | **v2.7.0** | Gemini CLI support |
 | **v2.2.0** | Session recovery, Windows PowerShell, OS-aware hooks |
 
-[View all releases](https://github.com/OthmanAdi/planning-with-files/releases) · [CHANGELOG](CHANGELOG.md)
+[View all releases](/planning-with-files/releases) · [CHANGELOG](CHANGELOG.md)
 
 > Parallel plan isolation (`.planning/YYYY-MM-DD-slug/` directories) and Codex session isolation shipped in v2.36.0. The `experimental/isolated-planning` branch was the earlier prototype; master is now the canonical location.
 
@@ -609,14 +609,14 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 **Claude Code, plugin route** (ships everything: skill, hooks, slash commands):
 
 ```
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planning-with-files
 /plugin install planning-with-files@planning-with-files
 ```
 
 **Every other agent**, one line, 60+ agents via the [Agent Skills](https://agentskills.io) standard:
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planning-with-files --skill planning-with-files -g
 ```
 
 **npm**, to pin an exact version into a project or vendor it:
@@ -636,8 +636,8 @@ pi install npm:planning-with-files
 **Hermes Agent** (Nous Research), native plugin plus skill bundle, CLI and Desktop:
 
 ```bash
-hermes skills install OthmanAdi/planning-with-files/.hermes/skills/planning-with-files --yes
-hermes plugins install OthmanAdi/planning-with-files/.hermes/plugins/planning-with-files
+hermes skills install Snotcarcass/planning-with-files/.hermes/skills/planning-with-files --yes
+hermes plugins install Snotcarcass/planning-with-files/.hermes/plugins/planning-with-files
 hermes plugins enable planning-with-files
 ```
 
@@ -675,10 +675,10 @@ What each route actually ships:
 
 Skill-route installs can end up silently hook-less (project trust not accepted, or frontmatter hooks not registering on project-level installs). The hooks are the differentiating mechanism, so if they matter to you, use the plugin route, then verify with `/plan-doctor`. Full matrix and the two silent killers: [docs/installation.md](docs/installation.md#what-each-install-route-actually-ships).
 
-Install acting up? Open your agent and say: *"Read docs/installation.md and docs/troubleshooting.md from OthmanAdi/planning-with-files and fix my install."* Then run `/plan-doctor`.
+Install acting up? Open your agent and say: *"Read docs/installation.md and docs/troubleshooting.md from Snotcarcass/planning-with-files and fix my install."* Then run `/plan-doctor`.
 
 
-Hermes needs its skill bundle from `.hermes/skills/planning-with-files` (`hermes skills install OthmanAdi/planning-with-files/.hermes/skills/planning-with-files --yes`); OpenCode and DeepSeek Harness read the skill that `npx skills add ... -g` places in `~/.agents/skills/`. Each host's own `/plan` command is never shadowed.
+Hermes needs its skill bundle from `.hermes/skills/planning-with-files` (`hermes skills install Snotcarcass/planning-with-files/.hermes/skills/planning-with-files --yes`); OpenCode and DeepSeek Harness read the skill that `npx skills add ... -g` places in `~/.agents/skills/`. Each host's own `/plan` command is never shadowed.
 
 
 
@@ -834,7 +834,7 @@ The DSH plugin registers these in-session commands, typed with no prefix. `/plan
 | DeepSeek Harness | bare form, no prefix | `/pwf`, `/pwf-status` |
 | Continue.dev | `/planning-with-files` | |
 
-On the plugin route the model-invocable SKILL is `planning-with-files:planning-with-files`; the doubled form is the skill id, not a command you type. The five language variants live under `skills/i18n/`, which the plugin scan does not reach, so there is no `planning-with-files:planning-with-files-de` to invoke by name — reach a translation through its `/plan-ar`, `/plan-de`, `/plan-es`, `/plan-zh` or `/plan-zht` command, or install it as its own skill with `npx skills add OthmanAdi/planning-with-files --skill planning-with-files-de -g`, which registers it under its own name. There is no `/pwf-de` and no `/planning-with-files:planning-with-files-goal`; `/pwf` is just a short alias for `/plan`.
+On the plugin route the model-invocable SKILL is `planning-with-files:planning-with-files`; the doubled form is the skill id, not a command you type. The five language variants live under `skills/i18n/`, which the plugin scan does not reach, so there is no `planning-with-files:planning-with-files-de` to invoke by name — reach a translation through its `/plan-ar`, `/plan-de`, `/plan-es`, `/plan-zh` or `/plan-zht` command, or install it as its own skill with `npx skills add Snotcarcass/planning-with-files --skill planning-with-files-de -g`, which registers it under its own name. There is no `/pwf-de` and no `/planning-with-files:planning-with-files-goal`; `/pwf` is just a short alias for `/plan`.
 
 
 
@@ -953,7 +953,7 @@ Protocol: the session is hard-stopped at roughly half done, and a fresh session 
   <img src="media/recovery-turns.svg" width="860" alt="Turns to resume after a context wipe, internal benchmark v1: 5.0 with planning-with-files, 13.3 for a raw agent with no planning method">
 </p>
 
-**With the planning files on disk, a resume took 5.0 turns on average; a raw agent took 13.3.** Planning-file recovery plus hook injection put phase state in front of the model before its first tool call, and the same run found no correctness penalty anywhere. This internal v1 used the earlier default transcript catchup; current automatic recovery is file-only and has not been re-benchmarked under the same protocol. Contributors can run that current protocol from [examples/file-only-recovery/](examples/file-only-recovery/README.md). Running the fixture is not a new measurement of the 5.0 or 13.3 figures. An animated summary lives at [docs/benchmark/index.html](docs/benchmark/index.html) ([rendered view](https://htmlpreview.github.io/?https://github.com/OthmanAdi/planning-with-files/blob/master/docs/benchmark/index.html)).
+**With the planning files on disk, a resume took 5.0 turns on average; a raw agent took 13.3.** Planning-file recovery plus hook injection put phase state in front of the model before its first tool call, and the same run found no correctness penalty anywhere. This internal v1 used the earlier default transcript catchup; current automatic recovery is file-only and has not been re-benchmarked under the same protocol. Contributors can run that current protocol from [examples/file-only-recovery/](examples/file-only-recovery/README.md). Running the fixture is not a new measurement of the 5.0 or 13.3 figures. An animated summary lives at [docs/benchmark/index.html](docs/benchmark/index.html) ([rendered view](https://htmlpreview.github.io/?/planning-with-files/blob/master/docs/benchmark/index.html)).
 
 [Full methodology and results](docs/evals.md) · [Technical write-up](docs/article.md)
 

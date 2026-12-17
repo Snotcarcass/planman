@@ -249,4 +249,4 @@ v2.43 semantics.
 
 ## Questions?
 
-Open an issue: https://github.com/OthmanAdi/planning-with-files/issues
+Open an issue: /planning-with-files/issues

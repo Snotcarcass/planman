@@ -75,7 +75,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- Added an experimental, opt-in Linux planning profile with isolated command execution, signed approvals, an independent witness, and audit export ([#402](https://github.com/OthmanAdi/planning-with-files/pull/402)).
+- Added an experimental, opt-in Linux planning profile with isolated command execution, signed approvals, an independent witness, and audit export ([#402](/planning-with-files/pull/402)).
 
 ### Security
 
@@ -84,7 +84,7 @@ All notable changes to this project will be documented in this file.
 
 ### Thanks
 
-- @m3asmi contributed the filesystem hardening, the experimental Linux profile, and its tests ([PR #402](https://github.com/OthmanAdi/planning-with-files/pull/402)).
+- @m3asmi contributed the filesystem hardening, the experimental Linux profile, and its tests ([PR #402](/planning-with-files/pull/402)).
 
 ## [3.29.5] - 2026-12-05
 

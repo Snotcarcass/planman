@@ -10,8 +10,8 @@ authors:
 version: "3.33.0"
 date-released: "2026-12-12"
 license: MIT
-url: "https://github.com/OthmanAdi/planning-with-files"
-repository-code: "https://github.com/OthmanAdi/planning-with-files"
+url: "/planning-with-files"
+repository-code: "/planning-with-files"
 keywords:
   - claude-code
   - agent-skill
