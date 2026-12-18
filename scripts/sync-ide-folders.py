@@ -42,6 +42,7 @@ REFERENCES = [
     "examples.md",
     "reference.md",
     "plan-inventory.md",
+    "presentation-links.md",
 ]
 
 SCRIPTS = [
@@ -93,6 +94,7 @@ STOP_CHECK_SCRIPTS = [
 # .agents/ ships the FULL canonical surface (no IDE adapter layer exists to
 # carry the rest): hook dispatchers, ledger tooling, and every template.
 AGENTS_EXTRA_SCRIPTS = [
+    "scripts/presentation.py",
     "scripts/gate-stop.sh",
     "scripts/inject-plan.sh",
     "scripts/inject-plan.py",
