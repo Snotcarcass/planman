@@ -167,6 +167,24 @@ def test_http_refresh_auth_and_export(tmp_path):
         (tmp_path / 'task_plan.md').write_text(PLAN.replace('Check evidence.', 'Review results.'))
         assert json.loads(fetch('/api/report'))['plan']['next'] == 'Review results.'
         assert b'Review results.' in fetch('/snapshot')
+        with pytest.raises(urllib.error.HTTPError) as e:
+            urllib.request.urlopen(url + '/markdown.zip')
+        assert e.value.code == 401
+        with pytest.raises(urllib.error.HTTPError) as e:
+            fetch('/markdown.zip')
+        assert e.value.code == 409 and b'progress.md: missing' in e.value.read()
+        import io, zipfile
+        originals = {'task_plan.md': b'\xef\xbb\xbfPlan\r\n', 'progress.md': b'Progress\r\n', 'findings.md': b'Findings\n'}
+        for name, contents in originals.items():
+            (tmp_path / name).write_bytes(contents)
+        with zipfile.ZipFile(io.BytesIO(fetch('/markdown.zip'))) as archive:
+            assert set(archive.namelist()) == set(originals)
+            assert {name: archive.read(name) for name in originals} == originals
+        (tmp_path / 'findings.md').unlink()
+        (tmp_path / 'findings.md').symlink_to(tmp_path / 'progress.md')
+        with pytest.raises(urllib.error.HTTPError) as e:
+            fetch('/markdown.zip')
+        assert e.value.code == 409 and b'symbolic link' in e.value.read()
         assert not (tmp_path / 'planman-briefing.html').exists()
         with pytest.raises(urllib.error.HTTPError) as e:
             urllib.request.urlopen(urllib.request.Request(url + '/api/report', data=b'x', method='POST'))
@@ -674,3 +692,41 @@ def test_overview_briefing_uses_responsive_full_width_grid():
     assert 'flex:1 1 300px' in page
     assert 'grid.append(primary);if(authored)grid.append(authored);grid.append(secondary)' in page
     assert '@media(max-width:700px)' in page
+
+
+def test_snapshot_export_offers_persistent_direct_and_manual_paths():
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to exercise the browser-side export')
+    code = presentation.PAGE.split('let snapshotUrl = null, snapshotDownloadUrl = null, markdownUrl = null;', 1)[1].split("$('#security-state')", 1)[0]
+    js = r'''
+const nodes = {};
+for (const id of ['#export', '#export-close', '#export-select', '#export-panel', '#export-download', '#export-open', '#export-text', '#freshness', '#export-md', '#markdown-close', '#markdown-download', '#markdown-panel']) {
+  nodes[id] = {hidden:false, value:'', href:'', disabled:false, focus(){this.focused=true}, select(){this.selected=true}, removeAttribute(name){delete this[name]}};
+}
+const $ = id => nodes[id]; let key = 'private-test-key', requests=[], revoked=[], n=0, fail=false;
+const URL = {createObjectURL:()=>`blob:test-${++n}`, revokeObjectURL:u=>revoked.push(u)};
+async function fetch(url,options){requests.push({url,options});return fail?{ok:false,status:401}:{ok:true,text:async()=>'<html>snapshot content</html>'};}
+let snapshotUrl = null, snapshotDownloadUrl = null, markdownUrl = null;
+''' + code + r'''
+(async()=>{
+  await nodes['#export'].onclick();
+  const first = nodes['#export-download'].href;
+  const output={first,open:nodes['#export-open'].href,text:nodes['#export-text'].value,visible:!nodes['#export-panel'].hidden,requests:requests.slice()};
+  nodes['#export-select'].onclick();output.selected=nodes['#export-text'].selected;
+  await nodes['#export'].onclick();output.second=nodes['#export-download'].href;
+  nodes['#export-close'].onclick();output.revoked=revoked;output.closed=nodes['#export-panel'].hidden;output.cleared=nodes['#export-text'].value;
+  fail=true;await nodes['#export'].onclick();output.error=nodes['#freshness'].textContent;output.enabled=!nodes['#export'].disabled;
+  console.log(JSON.stringify(output));
+})().catch(e=>{console.error(e);process.exit(1)});
+'''
+    result = subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True)
+    out = json.loads(result.stdout)
+    assert out['first'] == 'blob:test-2' and out['open'] == 'blob:test-1'
+    assert out['visible'] and out['text'] == '<html>snapshot content</html>' and out['selected']
+    assert out['second'] == 'blob:test-4' and out['revoked'] == ['blob:test-1', 'blob:test-2', 'blob:test-3', 'blob:test-4']
+    assert out['closed'] and out['cleared'] == '' and out['enabled'] and '401' in out['error']
+    assert all(r['url'] == 'snapshot' and r['options']['headers']['X-Planman-Key'] == 'private-test-key' for r in out['requests'])
+    assert 'id="export-download" download="planman-briefing.html"' in presentation.PAGE
+    assert 'id="export-open" target="_blank" rel="noopener noreferrer"' in presentation.PAGE
+    assert 'id="export-text" readonly' in presentation.PAGE
