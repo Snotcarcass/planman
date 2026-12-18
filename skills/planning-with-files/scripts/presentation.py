@@ -8,6 +8,8 @@ import hmac
 import hashlib
 import json
 import itertools
+import io
+import zipfile
 import os
 from pathlib import Path
 import re
@@ -50,7 +52,7 @@ def resolve(project: Path) -> Path:
     return project
 
 
-def read_file(directory: Path, name: str, dir_fd: int | None = None) -> dict:
+def read_file(directory: Path, name: str, dir_fd: int | None = None, *, include_bytes: bool = False) -> dict:
     result = {'name': name, 'state': 'missing', 'text': '', 'modified': None}
     try:
         # No path supplied by the browser reaches this function. Disallow links and
@@ -77,6 +79,8 @@ def read_file(directory: Path, name: str, dir_fd: int | None = None) -> dict:
                 return result
             result.update(state='readable', text=data.decode('utf-8-sig'),
                           modified=dt.datetime.fromtimestamp(st.st_mtime, dt.timezone.utc).isoformat())
+            if include_bytes:
+                result['bytes'] = data
     except FileNotFoundError:
         pass
     except (OSError, UnicodeError):
@@ -467,6 +471,29 @@ def validate_artifacts(paths):
     return checked
 
 
+def markdown_archive(directory: Path, root: Path) -> bytes:
+    """Archive the three core files as exact bytes or fail without partial output."""
+    relative = directory.relative_to(root)
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd = os.open(root, flags)
+    try:
+        for component in relative.parts:
+            next_fd = os.open(component, flags, dir_fd=fd)
+            os.close(fd)
+            fd = next_fd
+        docs = [read_file(directory, name, fd, include_bytes=True) for name in CORE]
+        unavailable = [f"{d['name']}: {d['state']}" for d in docs if d['state'] != 'readable']
+        if unavailable:
+            raise ValueError('Cannot export all three Markdown files. ' + '; '.join(unavailable))
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            for doc in docs:
+                archive.writestr(doc['name'], doc['bytes'])
+        return out.getvalue()
+    finally:
+        os.close(fd)
+
+
 def collect(directory: Path, root: Path, artifacts=()) -> dict:
     # Open every component relative to an already-open directory. A rename or
     # symlink swap cannot redirect an in-flight read to another directory.
@@ -561,6 +588,8 @@ body{font-size:15px}header .shell{max-width:1440px}.top{padding:14px 0}.brand{le
 @media(max-width:700px){.overview-primary,.overview-secondary{grid-template-columns:minmax(0,1fr)}.overview-primary .goal-card{grid-column:auto}}
 @media print{.overview-layout{display:block}.overview-primary,.overview-secondary,.summary-grid{display:block}.agent-summary .summary-grid .summary-item{margin-bottom:10px;break-inside:avoid}}
 
+.export-panel{padding-top:18px}.export-box{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:20px}.export-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.export-head h2{font:700 19px/1.3 system-ui,-apple-system,sans-serif;margin:0}.export-head p{margin:6px 0 14px;color:var(--muted)}.export-actions{display:flex;flex-wrap:wrap;gap:10px}.export-actions .btn{display:inline-block}.export-fallback{margin-top:16px}.export-fallback p{max-width:75ch}.export-fallback label{display:block;font-weight:600;margin-bottom:5px}.export-fallback textarea{display:block;width:100%;max-width:100%;resize:vertical;background:var(--paper);color:var(--ink);border:1px solid var(--button-line);padding:10px;margin-bottom:10px}.export-fallback textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}@media print{.export-panel{display:none!important}}
+
 /* A single ordered wire preserves source order without suggesting elapsed time. */
 .timeline-wire{position:relative;list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:16px;align-items:start}
 .timeline-wire:before{content:"";position:absolute;left:50%;top:24px;bottom:24px;width:2px;transform:translateX(-50%);background:var(--button-line)}
@@ -576,7 +605,9 @@ body{font-size:15px}header .shell{max-width:1440px}.top{padding:14px 0}.brand{le
 
 </style></head><body>
 <div id="login" class="shell login hidden"><div class="brand">PLANMAN / RESEARCH DESK</div><h1>Open your workspace</h1><p>Enter the access key printed in the server log. Anyone with this key and preview access can read the selected files.</p><label for="key">Access key</label><input id="key" autocomplete="off"><button class="btn" id="connect">Open briefing</button><p id="login-error" role="status"></p></div>
-<div id="app" class="hidden"><header><div class="shell top"><div><div class="brand">PLANMAN / RESEARCH DESK</div><div class="meta" id="location"></div></div><div class="actions"><span class="meta" id="security-state"></span><span class="meta" id="freshness" role="status" aria-atomic="true"></span><button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button><button class="btn" id="refresh">Refresh</button><button class="btn" id="export">Export snapshot</button></div></div></header>
+<div id="app" class="hidden"><header><div class="shell top"><div><div class="brand">PLANMAN / RESEARCH DESK</div><div class="meta" id="location"></div></div><div class="actions"><span class="meta" id="security-state"></span><span class="meta" id="freshness" role="status" aria-atomic="true"></span><button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button><button class="btn" id="refresh">Refresh</button><button class="btn" id="export">Export snapshot</button><button class="btn" id="export-md">Export Markdown</button></div></div></header>
+<section id="export-panel" class="shell export-panel" hidden tabindex="-1" aria-labelledby="export-title"><div class="export-box"><div class="export-head"><div><h2 id="export-title">Snapshot ready</h2><p>This file contains the full selected documents. Share it only with people you trust.</p></div><button type="button" class="btn" id="export-close">Close</button></div><div class="export-actions"><a class="btn" id="export-download" download="planman-briefing.html">Download snapshot</a><a class="btn" id="export-open" target="_blank" rel="noopener noreferrer">Open snapshot in a new tab</a></div><details class="export-fallback"><summary>If the preview blocks downloads or new tabs</summary><p>Select and copy the HTML below, then paste it into a local file named <code>planman-briefing.html</code>. The copy contains the same sensitive content as the snapshot.</p><label for="export-text">Snapshot HTML</label><textarea id="export-text" readonly spellcheck="false" rows="4"></textarea><button type="button" class="btn" id="export-select">Select snapshot HTML</button></details></div></section>
+<section id="markdown-panel" class="shell export-panel" hidden tabindex="-1" aria-labelledby="markdown-title"><div class="export-box"><div class="export-head"><div><h2 id="markdown-title">Markdown files ready</h2><p>The ZIP contains task_plan.md, progress.md and findings.md. It may contain sensitive information.</p></div><button type="button" class="btn" id="markdown-close">Close</button></div><div class="export-actions"><a class="btn" id="markdown-download" download="planman-markdown.zip">Download Markdown ZIP</a></div><p class="muted">If your preview blocks downloads, right-click the link and choose Save link as.</p></div></section>
 <main class="desk-shell"><nav class="tabs" aria-label="Report sections" id="nav"></nav><div class="desk-content"><div class="hero"><div class="desk-label">Planning session</div><h1 id="title">Project briefing</h1><p class="lead">A read-only view of the plan, progress and findings. The Markdown files remain the source of truth.</p></div><div id="warnings"></div><div id="views"></div></div></main><footer class="shell">Recorded information, not independent verification. Sources may contain untrusted content.</footer><dialog id="journal-dialog" class="journal-dialog" aria-labelledby="journal-title" aria-describedby="journal-context"><div class="journal-dialog-head"><h2 id="journal-title">Journal entry</h2><div class="journal-actions"><button type="button" class="btn" id="journal-show-source">Show in Progress</button><button type="button" class="btn" id="journal-close" aria-label="Close journal entry">Close</button></div></div><div class="journal-dialog-body"><p id="journal-context" class="source"></p><p id="journal-error" role="status"></p><div id="journal-content"></div></div></dialog></div>
 <script>
 'use strict';
@@ -663,9 +694,16 @@ function render(data){lastData=data;prepareReferences(data);$('#location').textC
 function quarantineSummaries(){document.querySelectorAll('.summary-item').forEach(item=>{item.hidden=true});let banner=$('#summary-refresh-notice');if(!banner){banner=node('p','Source or summary changed. Agent-authored items are hidden until the view refreshes.','notice');banner.id='summary-refresh-notice';$('#views').prepend(banner)}}
 async function load(){try{const response=await fetch('api/report',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!response.ok)throw Error(response.status===401?'Access key not accepted.':'Read failed ('+response.status+').');const data=await response.json();const sig=JSON.stringify({...data,generated:''});if(sig!==lastSignature){if(lastData && ($('#views').contains(document.activeElement)||$('#journal-dialog').open)){if(JSON.stringify(lastData.agent_summaries)!==JSON.stringify(data.agent_summaries))quarantineSummaries();$('#freshness').textContent='Update available · finish reading or select Refresh';return}render(data);lastSignature=sig}$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#freshness').textContent='Live · last read '+new Date(data.generated).toLocaleTimeString()}catch(e){if(lastData){$('#freshness').textContent='Read failed · showing last successful view';}else{$('#login').classList.remove('hidden');$('#login-error').textContent=e.message}}}
 $('#connect').onclick=()=>{key=$('#key').value;load()};$('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#connect').click()});$('#refresh').onclick=load;
-$('#export').onclick=async()=>{try{const r=await fetch('snapshot',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!r.ok)throw Error('Snapshot could not be created');const blob=await r.blob(),a=node('a');a.href=URL.createObjectURL(blob);a.download='planman-briefing.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){$('#freshness').textContent=e.message}};
+let snapshotUrl = null, snapshotDownloadUrl = null, markdownUrl = null;
+function closeExport(){if(snapshotUrl)URL.revokeObjectURL(snapshotUrl);if(snapshotDownloadUrl)URL.revokeObjectURL(snapshotDownloadUrl);snapshotUrl=null;snapshotDownloadUrl=null;$('#export-download').removeAttribute('href');$('#export-open').removeAttribute('href');$('#export-text').value='';$('#export-panel').hidden=true}
+$('#export-close').onclick=()=>{closeExport();$('#export').focus()};
+$('#export-select').onclick=()=>{const field=$('#export-text');field.focus();field.select()};
+$('#export').onclick=async()=>{const button=$('#export');button.disabled=true;let viewUrl=null,downloadUrl=null;try{const r=await fetch('snapshot',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!r.ok)throw Error('Snapshot could not be created ('+r.status+').');const text=await r.text();viewUrl=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));downloadUrl=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));if(snapshotUrl)URL.revokeObjectURL(snapshotUrl);if(snapshotDownloadUrl)URL.revokeObjectURL(snapshotDownloadUrl);snapshotUrl=viewUrl;snapshotDownloadUrl=downloadUrl;$('#export-download').href=downloadUrl;$('#export-open').href=viewUrl;$('#export-text').value=text;$('#export-panel').hidden=false;$('#export-panel').focus()}catch(e){if(viewUrl)URL.revokeObjectURL(viewUrl);if(downloadUrl)URL.revokeObjectURL(downloadUrl);$('#freshness').textContent=e.message}finally{button.disabled=false}};
+function closeMarkdownExport(){if(markdownUrl)URL.revokeObjectURL(markdownUrl);markdownUrl=null;$('#markdown-download').removeAttribute('href');$('#markdown-panel').hidden=true}
+$('#markdown-close').onclick=()=>{closeMarkdownExport();$('#export-md').focus()};
+$('#export-md').onclick=async()=>{const button=$('#export-md');button.disabled=true;try{const r=await fetch('markdown.zip',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!r.ok){const message=await r.text();throw Error(message||'Markdown export could not be created ('+r.status+').')}const data=await r.arrayBuffer(),url=URL.createObjectURL(new Blob([data],{type:'application/zip'}));if(markdownUrl)URL.revokeObjectURL(markdownUrl);markdownUrl=url;$('#markdown-download').href=url;$('#markdown-panel').hidden=false;$('#markdown-panel').focus()}catch(e){$('#freshness').textContent=e.message}finally{button.disabled=false}};
 $('#security-state').textContent=SNAPSHOT?'Snapshot':(REQUIRE_KEY?'Access key on':'Access key off');
-if(SNAPSHOT){render(SNAPSHOT);$('#app').classList.remove('hidden');$('#freshness').textContent='Snapshot · '+new Date(SNAPSHOT.generated).toLocaleString();$('#refresh').classList.add('hidden');$('#export').classList.add('hidden')}else{if(REQUIRE_KEY)$('#login').classList.remove('hidden');else load();setInterval(()=>{if(key||!REQUIRE_KEY)load()},5000)}
+if(SNAPSHOT){render(SNAPSHOT);$('#app').classList.remove('hidden');$('#freshness').textContent='Snapshot · '+new Date(SNAPSHOT.generated).toLocaleString();$('#refresh').classList.add('hidden');$('#export').classList.add('hidden');$('#export-md').classList.add('hidden')}else{if(REQUIRE_KEY)$('#login').classList.remove('hidden');else load();setInterval(()=>{if(key||!REQUIRE_KEY)load()},5000)}
 </script></body></html>'''
 
 
@@ -680,10 +718,12 @@ def serve(directory: Path, root: Path, host: str, port: int, artifacts=(), requi
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass  # Never log access keys or document contents.
-        def send(self, status, body, content_type):
+        def send(self, status, body, content_type, disposition=None):
             self.send_response(status)
             self.send_header('Content-Type', content_type)
             self.send_header('Content-Length', str(len(body)))
+            if disposition:
+                self.send_header('Content-Disposition', disposition)
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Content-Type-Options', 'nosniff')
             self.send_header('Referrer-Policy', 'no-referrer')
@@ -694,11 +734,17 @@ def serve(directory: Path, root: Path, host: str, port: int, artifacts=(), requi
             path = urlsplit(self.path).path
             if path == '/':
                 return self.send(200, page(require_key=require_key), 'text/html; charset=utf-8')
-            if path not in ('/api/report', '/snapshot'):
+            if path not in ('/api/report', '/snapshot', '/markdown.zip'):
                 return self.send(404, b'Not found', 'text/plain')
             if token is not None and not hmac.compare_digest(self.headers.get('X-Planman-Key', '').encode('utf-8'), token.encode('ascii')):
                 return self.send(401, b'Unauthorized', 'text/plain')
             try:
+                if path == '/markdown.zip':
+                    try:
+                        archive = markdown_archive(directory, root)
+                    except ValueError as e:
+                        return self.send(409, str(e).encode('utf-8'), 'text/plain; charset=utf-8')
+                    return self.send(200, archive, 'application/zip', 'attachment; filename="planman-markdown.zip"')
                 data = collect(directory, root, artifacts)
                 if path == '/snapshot':
                     return self.send(200, page(data), 'text/html; charset=utf-8')
