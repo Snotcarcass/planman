@@ -34,13 +34,18 @@ The `clawhub-upload/` directory is gitignored and handled manually. Do not rely 
 
 ## Running tests
 
-Install the repository test runner and run the main cross-platform suite:
+Install the test runner and run the Arena compatibility tests:
 
 ```sh
-python -m pip install pytest PyYAML
-python scripts/sync-ide-folders.py
-python -m pytest tests/ -q
+python -m pip install pytest
+python -m pytest tests/test_presentation.py -q
 ```
+
+These tests validate the presentation server's plan selection, safe rendering,
+read-only file scope and HTTP behavior. The Arena-specific preview test binds
+on `0.0.0.0` and checks the proxy-facing response policy. Host-adapter test
+modules have been removed from this test tree; unrelated core and secure-
+planning tests remain available for focused local validation.
 
 The optional Linux secure-planning profile has a separate standard-library
 `unittest` suite. Run it with Python 3.10 or newer as a **non-root** user:
@@ -49,13 +54,11 @@ The optional Linux secure-planning profile has a separate standard-library
 python -I -B -m unittest discover -s secure-planning/tests -v
 ```
 
-GitHub Actions runs a focused repository smoke subset on Linux, macOS and
-Windows, plus the secure-planning suite on Linux; it does not claim the full
-host-adapter suite. Run the full repository suite locally before submitting
-changes. Some adapter-specific tests load ignored host trees directly; the
-canonical sync command only updates adapter roots that already exist, so a
-missing host tree must be provisioned before those tests can run. Secure-
-planning sandbox/deployment checks
+GitHub Actions focuses on the Arena presentation compatibility suite on
+Linux. The broader repository and secure-planning suites remain available for
+local maintainer validation. Arena tests exercise preview binding, iframe
+policy, protected report access, safe rendering and read-only behavior.
+Secure-planning sandbox/deployment checks
 that require separately provisioned bubblewrap, libseccomp, UIDs or a reviewed
 rootfs are operational checks and are not implied by a passing unit-test run.
 
