@@ -492,3 +492,151 @@ def test_overview_notices_are_dismissible_without_suppressing_new_messages():
     assert "warnings.hidden=name!=='Overview'" in page
     assert 'if(dismissedWarnings.has(message))return' in page
     assert "node('button',undefined,'notice notice-dismiss')" in page
+
+
+def test_agent_summaries_validate_sources_and_withhold_stale_claims(tmp_path):
+    import hashlib
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    (tmp_path / 'progress.md').write_text('## Planning session\n### Actions Taken\n- Check failed under test conditions.\n')
+    (tmp_path / 'findings.md').write_text('## Research Findings\n- The result is not calibrated.\n')
+    progress = (tmp_path / 'progress.md').read_text()
+    evidence = {'file': 'progress.md', 'line': 3, 'text': '- Check failed under test conditions.',
+                'sha256': hashlib.sha256(progress.encode()).hexdigest()}
+    artifact = {'version': 1, 'items': [
+        {'placement': 'overview', 'category': 'failure', 'text': 'The check failed.', 'sources': [evidence]},
+        {'placement': 'timeline', 'category': 'observation', 'text': 'Initial check', 'timeline_line': 3, 'sources': [evidence]},
+    ]}
+    path = tmp_path / 'presentation-summary.json'
+    path.write_text(json.dumps(artifact))
+    result = presentation.collect(tmp_path, tmp_path)['agent_summaries']
+    assert [item['state'] for item in result['items']] == ['current', 'current']
+    assert result['items'][0]['sources'][0]['text'] == evidence['text']
+    assert result['items'][1]['timeline_line'] == 3
+    assert b'Agent-authored briefing' in presentation.page(presentation.collect(tmp_path, tmp_path))
+    # An unrelated edit to the same source may change context; fail closed even if the quote matches.
+    (tmp_path / 'progress.md').write_text(progress + '\nChanged surrounding context.\n')
+    result = presentation.collect(tmp_path, tmp_path)['agent_summaries']
+    assert all(item['state'] == 'stale' and item['text'] == '' and item['sources'] == [] for item in result['items'])
+    (tmp_path / 'progress.md').unlink()
+    assert presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]['state'] == 'unavailable'
+
+
+def test_agent_summaries_reject_bad_shapes_and_timeline_mismatches(tmp_path):
+    import hashlib
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    (tmp_path / 'progress.md').write_text('## Planning session\n### Actions Taken\n- One action.\n')
+    data = presentation.collect(tmp_path, tmp_path)
+    summary = {'name': 'presentation-summary.json', 'state': 'readable', 'text': '', 'modified': None}
+    def validate(payload):
+        summary['text'] = json.dumps(payload)
+        return presentation.agent_summaries(summary, data['documents'], data['timeline'])
+    assert validate({'version': True, 'items': []})['state'] == 'invalid'
+    assert validate({'version': 1, 'items': [None] * 31})['state'] == 'invalid'
+    assert validate({'version': 1, 'items': [{'category': [], 'placement': 'overview', 'text': 'x', 'sources': []}]})['items'][0]['state'] == 'invalid'
+    source = {'file': 'progress.md', 'line': 3, 'text': '- One action.',
+              'sha256': hashlib.sha256((tmp_path / 'progress.md').read_text().encode()).hexdigest()}
+    invalid_line = {'category': 'observation', 'placement': 'timeline', 'text': 'Action', 'timeline_line': 2, 'sources': [source]}
+    assert validate({'version': 1, 'items': [invalid_line]})['items'][0]['state'] == 'invalid'
+    source['text'] = '- One action. altered'
+    invalid_line['timeline_line'] = 3
+    assert validate({'version': 1, 'items': [invalid_line]})['items'][0]['state'] == 'stale'
+    assert validate({'version': 1, 'items': [{'category': 'failure', 'placement': 'overview', 'text': '<script>alert(1)</script>', 'sources': [source]}]})['items'][0]['state'] == 'stale'
+
+
+def test_summary_changes_are_quarantined_when_live_refresh_is_deferred():
+    assert 'function quarantineSummaries()' in presentation.PAGE
+    assert "document.querySelectorAll('.summary-item').forEach(item=>{item.hidden=true})" in presentation.PAGE
+    assert 'JSON.stringify(lastData.agent_summaries)!==JSON.stringify(data.agent_summaries)' in presentation.PAGE
+
+
+def test_agent_summary_text_is_not_injected_as_html(tmp_path):
+    import hashlib
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    source = '- Actual recorded evidence.\n'
+    (tmp_path / 'findings.md').write_text(source)
+    (tmp_path / 'progress.md').write_text('')
+    artifact = {'version': 1, 'items': [{'placement': 'overview', 'category': 'observation',
+        'text': '</script><script>alert(1)</script>', 'sources': [{'file': 'findings.md', 'line': 1,
+        'text': source.rstrip('\n'), 'sha256': hashlib.sha256(source.encode()).hexdigest()}]}]}
+    (tmp_path / 'presentation-summary.json').write_text(json.dumps(artifact))
+    data = presentation.collect(tmp_path, tmp_path)
+    assert data['agent_summaries']['items'][0]['state'] == 'current'
+    html = presentation.page(data).decode()
+    assert '</script><script>alert(1)</script>' not in html
+    assert "node('p',item.text)" in html
+
+
+def test_conflicting_summary_requires_distinct_evidence_and_reports_stale_sources(tmp_path):
+    import hashlib
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    p = '## Planning session\n### Actions Taken\n- A check failed.\n'
+    f = '## Research Findings\n- A later check passed.\n'
+    (tmp_path / 'progress.md').write_text(p)
+    (tmp_path / 'findings.md').write_text(f)
+    def ref(file, line, quote, text):
+        return {'file': file, 'line': line, 'text': quote, 'sha256': hashlib.sha256(text.encode()).hexdigest()}
+    first = ref('progress.md', 3, '- A check failed.', p)
+    second = ref('findings.md', 2, '- A later check passed.', f)
+    item = {'placement': 'overview', 'category': 'conflict', 'text': 'The recorded checks have different outcomes.', 'sources': [first, second]}
+    path = tmp_path / 'presentation-summary.json'
+    path.write_text(json.dumps({'version': 1, 'items': [item]}))
+    got = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
+    assert got['state'] == 'current' and got['category'] == 'conflict'
+    assert [s['state'] for s in got['source_states']] == ['current', 'current']
+    (tmp_path / 'findings.md').write_text(f + '\nChanged context.\n')
+    got = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
+    assert got['state'] == 'stale' and got['text'] == '' and got['sources'] == []
+    assert [s['state'] for s in got['source_states']] == ['current', 'stale']
+    assert got['source_states'][1] == {'file': 'findings.md', 'line': 2, 'state': 'stale'}
+    (tmp_path / 'progress.md').unlink()
+    got = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
+    assert got['state'] == 'unavailable'
+    assert [s['state'] for s in got['source_states']] == ['unavailable', 'stale']
+    item['sources'] = [first, first]
+    path.write_text(json.dumps({'version': 1, 'items': [item]}))
+    assert presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]['state'] == 'invalid'
+
+
+def test_summary_snapshot_and_unrendered_source_disclose_limits():
+    assert 'passages were checked against the included files at export' in presentation.PAGE
+    assert 'Exact line is not available in the rendered view.' in presentation.PAGE
+    assert "node('p',source.file+' · line '+source.line+' · '+source.state" in presentation.PAGE
+
+
+def test_summary_artifact_is_optional_and_rejects_symlinks_and_oversize(tmp_path):
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    path = tmp_path / 'presentation-summary.json'
+    assert presentation.collect(tmp_path, tmp_path)['agent_summaries']['state'] == 'missing'
+    target = tmp_path / 'elsewhere.json'
+    target.write_text('{"version":1,"items":[]}')
+    path.symlink_to(target)
+    assert presentation.collect(tmp_path, tmp_path)['agent_summaries']['state'] == 'unreadable'
+    path.unlink()
+    path.write_bytes(b'x' * (presentation.MAX_FILE + 1))
+    assert presentation.collect(tmp_path, tmp_path)['agent_summaries']['state'] == 'unreadable'
+
+
+def test_summary_bom_hash_and_line_sensitive_source(tmp_path):
+    import hashlib
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    text = '## Research Findings\n- First line.\n- Second line.\n'
+    (tmp_path / 'findings.md').write_bytes(b'\xef\xbb\xbf' + text.encode())
+    source = {'file': 'findings.md', 'line': 2, 'text': '- First line.\n- Second line.',
+              'sha256': hashlib.sha256(text.encode()).hexdigest()}
+    item = {'placement': 'overview', 'category': 'observation', 'text': 'Two observations.', 'sources': [source]}
+    (tmp_path / 'presentation-summary.json').write_text(json.dumps({'version': 1, 'items': [item]}))
+    result = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
+    assert result['state'] == 'current' and result['sources'][0]['text'] == source['text']
+    source['line'] = 1
+    (tmp_path / 'presentation-summary.json').write_text(json.dumps({'version': 1, 'items': [item]}))
+    result = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
+    assert result['state'] == 'stale' and result['text'] == ''
+
+
+def test_overview_briefing_uses_responsive_full_width_grid():
+    page = presentation.PAGE
+    assert "node('div',undefined,'summary-grid')" in page
+    assert '.summary-grid{display:flex;flex-wrap:wrap' in page
+    assert 'flex:1 1 300px' in page
+    assert 'grid.append(primary);if(authored)grid.append(authored);grid.append(secondary)' in page
+    assert '@media(max-width:700px)' in page

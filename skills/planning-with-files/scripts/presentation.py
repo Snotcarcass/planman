@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hmac
+import hashlib
 import json
 import itertools
 import os
@@ -373,6 +374,86 @@ def agent_reference_index(link_file: dict, documents: list) -> tuple:
     return result, warnings
 
 
+def agent_summaries(summary_file: dict, documents: list, timeline: dict | None) -> dict:
+    """Validate bounded agent summaries without treating source matches as truth."""
+    state = summary_file['state']
+    if state == 'missing':
+        return {'state': 'missing', 'items': []}
+    if state != 'readable':
+        return {'state': 'unreadable', 'items': []}
+    try:
+        payload = json.loads(summary_file['text'])
+        if (not isinstance(payload, dict) or type(payload.get('version')) is not int
+                or payload['version'] != 1 or not isinstance(payload.get('items'), list)
+                or len(payload['items']) > 30):
+            raise ValueError()
+    except (ValueError, TypeError, RecursionError):
+        return {'state': 'invalid', 'items': []}
+    docs = {d['name']: d for d in documents[:3] if d['state'] == 'readable'}
+    cached_docs = {name: (doc['text'].split('\n'), hashlib.sha256(doc['text'].encode('utf-8')).hexdigest())
+                   for name, doc in docs.items()}
+    valid_categories = {'observation', 'limitation', 'failure', 'hypothesis', 'decision', 'next_action', 'conflict'}
+    timeline_lines = {g['source_line'] + 1 for g in (timeline or {}).get('groups', []) if isinstance(g.get('source_line'), int)}
+    result = []
+    for item in payload['items']:
+        try:
+            if not isinstance(item, dict):
+                raise ValueError()
+            category, placement, text, sources = item['category'], item['placement'], item['text'], item['sources']
+            if (category not in valid_categories or placement not in ('overview', 'timeline')
+                    or not isinstance(text, str) or not text.strip() or text != text.strip()
+                    or len(text) > (120 if placement == 'timeline' else 600)
+                    or not isinstance(sources, list) or not 1 <= len(sources) <= 4):
+                raise ValueError()
+            line = item.get('timeline_line')
+            if placement == 'timeline' and (type(line) is not int or line < 1):
+                raise ValueError()
+            if placement == 'overview' and line is not None:
+                raise ValueError()
+            refs, source_states, missing, stale = [], [], False, False
+            for ref in sources:
+                if not isinstance(ref, dict):
+                    raise ValueError()
+                name, start, quote, digest = ref['file'], ref['line'], ref['text'], ref['sha256']
+                if (name not in CORE or type(start) is not int or start < 1 or not isinstance(quote, str)
+                        or not 1 <= len(quote) <= 4000 or len(quote.split('\n')) > 12
+                        or not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest)):
+                    raise ValueError()
+                cached = cached_docs.get(name)
+                ref_state = 'current'
+                if not cached:
+                    missing = True
+                    ref_state = 'unavailable'
+                else:
+                    doc_lines, current_digest = cached
+                    count = len(quote.split('\n'))
+                    actual = '\n'.join(doc_lines[start-1:start-1+count])
+                    if start > len(doc_lines) or actual != quote or current_digest != digest:
+                        stale = True
+                        ref_state = 'stale'
+                refs.append({'file': name, 'line': start, 'text': quote})
+                source_states.append({'file': name, 'line': start, 'state': ref_state})
+            if category == 'conflict' and len({(r['file'], r['line'], r['text']) for r in refs}) < 2:
+                raise ValueError()
+            timeline_stale = False
+            if placement == 'timeline':
+                if not any(r['file'] == 'progress.md' and r['line'] == line for r in refs):
+                    raise ValueError()
+                if line not in timeline_lines:
+                    stale = True
+                    timeline_stale = True
+            status = 'unavailable' if missing else 'stale' if stale else 'current'
+            # Withhold source-derived claims and quotes if any referenced file is stale or missing.
+            result.append({'state': status, 'placement': placement, 'category': category,
+                           'text': text if status == 'current' else '',
+                           'sources': refs if status == 'current' else [],
+                           'source_states': source_states, 'timeline_stale': timeline_stale,
+                           'timeline_line': line if placement == 'timeline' else None})
+        except (KeyError, ValueError, TypeError, IndexError):
+            result.append({'state': 'invalid', 'placement': 'overview', 'category': '', 'text': '', 'sources': []})
+    return {'state': 'loaded', 'items': result}
+
+
 def validate_artifacts(paths):
     if len(paths) > 10:
         raise ValueError('At most 10 explicit artifacts may be selected.')
@@ -426,6 +507,8 @@ def collect(directory: Path, root: Path, artifacts=()) -> dict:
                 os.close(artifact_fd)
             item['name'] = 'project/' + artifact.as_posix()
             docs.append(item)
+        timeline = progress_timeline(docs[1]['text']) if docs[1]['state'] == 'readable' else None
+        summaries = agent_summaries(read_file(directory, 'presentation-summary.json', fd), docs, timeline)
         ai_links, ai_warnings = agent_reference_index(read_file(directory, 'presentation-links.json', fd), docs)
         warnings.extend(ai_warnings)
         for doc in docs:
@@ -435,7 +518,7 @@ def collect(directory: Path, root: Path, artifacts=()) -> dict:
                 'location': str(relative) if directory != root else '.',
                 'documents': docs, 'warnings': warnings,
                 'plan': extract_plan(docs[0]['text']) if docs[0]['state'] == 'readable' else None,
-                'timeline': progress_timeline(docs[1]['text']) if docs[1]['state'] == 'readable' else None,
+                'timeline': timeline, 'agent_summaries': summaries,
                 'references': reference_index(docs), 'agent_references': ai_links}
     finally:
         os.close(fd)
@@ -466,6 +549,17 @@ body{font-size:15px}header .shell{max-width:1440px}.top{padding:14px 0}.brand{le
 
 .overview-expand{min-width:0}.overview-expand .preview-text{margin:0 0 .6em}.overview-expand .more{display:inline-block;border:0;background:transparent;color:var(--link);padding:0;font:inherit;font-size:13px;font-weight:700;text-align:left}.overview-expand .more:hover{text-decoration:underline}.overview-expand [hidden]{display:none!important}
 .plan-overview{margin-bottom:18px}.plan-overview h3{font-size:14px;color:var(--muted);margin:22px 0 8px}.plan-overview .doc{max-width:none}.plan-phases{list-style:none;margin:0 0 18px;padding:0}.plan-phases li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.plan-source-link{font-weight:600}.document-contents{border:1px solid var(--line);border-radius:7px;padding:12px 16px;margin:0 0 22px;max-width:72ch}.document-contents summary{color:var(--link)}.document-contents ol{padding-left:24px}.document-contents li{padding:4px 0;overflow-wrap:anywhere}
+
+.summary-item[hidden]{display:none!important}.agent-summary .summary-item{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.summary-item p{margin:7px 0}.summary-label{font-weight:700;font-size:12px;color:var(--muted)}.summary-source-state{font-size:13px;color:var(--muted)}.source-jump-fallback{background:var(--warn-bg);color:var(--warn-text);padding:12px;border-radius:5px}.summary-invalid{color:var(--warn-text);background:var(--warn-bg);padding:10px;border-radius:4px}.summary-evidence summary,.source-jump{color:var(--link);font-size:13px;font-weight:700}.summary-source{margin-top:10px}.summary-source pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-bg);padding:10px;border-radius:5px;font-size:13px}.source-jump{border:0;background:none;padding:2px 0;text-align:left}.source-jump:hover{text-decoration:underline}
+
+/* Let content determine its own rows; keep the briefing out of the narrow rail. */
+.overview-layout{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.overview-primary{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.overview-primary .goal-card{grid-column:1/-1}.overview-secondary{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.summary-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.agent-summary .summary-grid .summary-item{flex:1 1 300px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+@media(max-width:700px){.overview-primary,.overview-secondary{grid-template-columns:minmax(0,1fr)}.overview-primary .goal-card{grid-column:auto}}
+@media print{.overview-layout{display:block}.overview-primary,.overview-secondary,.summary-grid{display:block}.agent-summary .summary-grid .summary-item{margin-bottom:10px;break-inside:avoid}}
 
 /* A single ordered wire preserves source order without suggesting elapsed time. */
 .timeline-wire{position:relative;list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:16px;align-items:start}
@@ -534,9 +628,13 @@ function clearJournalHighlight(){document.querySelectorAll('.source-highlight').
 $('#journal-show-source').onclick=()=>{const source=$('#pwf-progress-top');if(!source||!currentJournal)return;const targets=[...source.querySelectorAll('[data-source-line]')].filter(el=>{const n=Number(el.dataset.sourceLine);return n>=currentJournal.start&&n<currentJournal.end});if(!targets.length){$('#journal-error').textContent='The source entry could not be located in the current journal.';return}clearJournalHighlight();for(const target of targets)target.classList.add('source-highlight');const first=targets[0];const label=node('span','Highlighted journal entry. ','visually-hidden journal-highlight-label');first.prepend(label);const notice=$('#journal-highlight-notice');notice.hidden=false;notice.querySelector('[role=status]').textContent='Journal entry highlighted in Progress.';journalTrigger=null;$('#journal-dialog').close();showTab('Progress');first.focus({preventScroll:true});first.scrollIntoView({block:'center'})};
 $('#journal-close').onclick=()=>$('#journal-dialog').close();$('#journal-dialog').addEventListener('close',()=>{if(journalTrigger&&journalTrigger.isConnected)journalTrigger.focus();journalTrigger=null});
 
+function summaryEvidence(item){const details=node('details',undefined,'summary-evidence');details.append(node('summary','Show source passages'));for(const ref of item.sources){const block=node('div',undefined,'summary-source'),button=node('button','Open '+ref.file+' at line '+ref.line,'source-jump');button.type='button';button.onclick=()=>{const views={'task_plan.md':'Plan','progress.md':'Progress','findings.md':'Findings'},view=views[ref.file];showTab(view);const root=$('#pwf-'+view.toLowerCase()+'-top'),end=ref.line-1+ref.text.split('\n').length;const target=root&&[...root.querySelectorAll('[data-source-line]')].find(e=>{const n=Number(e.dataset.sourceLine);return n>=ref.line-1&&n<end});const dest=target||root;if(dest){if(!target){const old=root.querySelector('.source-jump-fallback');if(old)old.remove();const note=node('p','Exact line is not available in the rendered view. See Original text and line '+ref.line+'.','source-jump-fallback');note.tabIndex=-1;root.prepend(note);note.focus({preventScroll:true});note.scrollIntoView({block:'center'})}else{dest.focus({preventScroll:true});dest.scrollIntoView({block:'center'})}}};block.append(button,node('pre',ref.text));details.append(block)}return details}
+function summaryItem(item){const row=node('div',undefined,'summary-item');if(item.state!=='current'){row.append(node('p','Summary withheld: '+item.state+'. The source must be reviewed before use.','summary-invalid'));for(const source of item.source_states||[])row.append(node('p',source.file+' · line '+source.line+' · '+source.state,'summary-source-state'));if(item.timeline_stale)row.append(node('p','The referenced timeline entry is unavailable or changed.','summary-source-state'));return row}const names={observation:'Observation',limitation:'Limitation',failure:'Failed or invalid run',hypothesis:'Hypothesis',decision:'Decision',next_action:'Next action',conflict:'Conflicting evidence'};row.append(node('div',names[item.category]+' · Agent-authored','summary-label'),node('p',item.text));row.append(summaryEvidence(item));return row}
+function renderSummaries(bundle){if(!bundle||bundle.state==='missing')return null;const section=card('Agent-authored briefing');section.classList.add('agent-summary');section.append(node('p',SNAPSHOT?'Snapshot: passages were checked against the included files at export, not against later changes. Interpretations and conflicts require review.':'Derived from the recorded files. Matching passages do not verify the interpretation or resolve conflicts; review the sources and limitations.','overview-note'));if(bundle.state!=='loaded'){section.append(node('p','Summary artifact '+bundle.state+'; no summaries were loaded.','summary-invalid'));return section}const items=bundle.items.filter(item=>item.placement==='overview'||item.state!=='current');if(!items.length)section.append(node('p','No overview summaries available.','muted'));else{const grid=node('div',undefined,'summary-grid');for(const item of items)grid.append(summaryItem(item));section.append(grid)}return section}
+
 function renderTimeline(timeline){const section=card('Progress timeline');section.append(node('p','Entries follow file order from top to bottom, not a time scale. Dates are not inferred. The complete journal follows below.','timeline-intro'));
  if(!timeline||!timeline.groups.length){section.append(node('p','No session or phase entries found in the expected format. See the journal below.','muted'));return section}
- const track=node('ol',undefined,'timeline-wire');timeline.groups.forEach((g,index)=>{const item=node('li',undefined,'timeline-entry'),content=node('div',undefined,'timeline-card');content.append(node('div','Entry '+(index+1)+' · '+g.session,'timeline-session'),node('h3',g.phase));if(g.entries.length){const list=node('ul');for(const text of g.entries){const li=node('li');inline(li,text,'progress.md');list.append(li)}content.append(list)}else content.append(node('p','No details recorded.','muted'));if(g.truncated)content.append(node('p','Additional or shortened details are in the journal.','timeline-truncated'));if(Number.isInteger(g.source_line)){const button=node('button','Open journal entry','btn timeline-source');button.type='button';button.onclick=()=>openJournal(g,button);content.append(button)}item.append(content);track.append(item)});section.append(track);if(timeline.omitted)section.append(node('p','Additional timeline entries are in the journal.','timeline-truncated'));return section}
+ const track=node('ol',undefined,'timeline-wire');timeline.groups.forEach((g,index)=>{const item=node('li',undefined,'timeline-entry'),content=node('div',undefined,'timeline-card');content.append(node('div','Entry '+(index+1)+' · '+g.session,'timeline-session'),node('h3',g.phase));const bundle=lastData&&lastData.agent_summaries;for(const summary of (bundle&&bundle.items||[])){if(summary.state==='current'&&summary.placement==='timeline'&&summary.timeline_line===g.source_line+1)content.append(summaryItem(summary))}if(g.entries.length){const list=node('ul');for(const text of g.entries){const li=node('li');inline(li,text,'progress.md');list.append(li)}content.append(list)}else content.append(node('p','No details recorded.','muted'));if(g.truncated)content.append(node('p','Additional or shortened details are in the journal.','timeline-truncated'));if(Number.isInteger(g.source_line)){const button=node('button','Open journal entry','btn timeline-source');button.type='button';button.onclick=()=>openJournal(g,button);content.append(button)}item.append(content);track.append(item)});section.append(track);if(timeline.omitted)section.append(node('p','Additional timeline entries are in the journal.','timeline-truncated'));return section}
 
 function planHeadingLink(label,line){const target=Number.isInteger(line)&&document.getElementById('pwf-plan-line-'+line);if(!target||!/^H[3-6]$/.test(target.tagName))return node('span',label);const a=node('a',label);a.href='#'+target.id;a.onclick=event=>{event.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'start'})};return a}
 function renderPlanOverview(plan){const section=card('Plan overview');section.classList.add('plan-overview');section.append(node('p','Recorded in task_plan.md. Status labels reflect the plan, not independent verification.','overview-note'));if(!plan){section.append(node('p','Plan details are unavailable. See the source below.','muted'));return section}const lines=plan.section_lines||{};if(plan.goal){const label=node('h3');label.append(planHeadingLink('Goal',lines.goal));section.append(label,compactText(plan.goal,()=>markdown(plan.goal)))}if(plan.current){const label=node('h3');label.append(planHeadingLink('Current work',lines['current phase']));section.append(label,compactText(plan.current,()=>markdown(plan.current)))}section.append(node('h3','Recorded phases'));if(!plan.phases.length)section.append(node('p','No native phase structure found. See the full plan below.','muted'));else{const list=node('ol',undefined,'plan-phases');for(const ph of plan.phases){const item=node('li'),label=ph.status.replace('_',' ')+(ph.recorded_status==='complete'&&ph.open?' (marked complete; unchecked items)':'');item.append(planHeadingLink(ph.name,ph.source_line),node('span',label,'badge '+(ph.status==='unknown'?'unknown':'')));list.append(item)}section.append(list)}const link=node('a','Read the full plan below','plan-source-link');link.href='#pwf-plan-top';section.append(link);return section}
@@ -551,17 +649,19 @@ function render(data){lastData=data;prepareReferences(data);$('#location').textC
  const overview=views.querySelector('[data-view="Overview"]'),grid=node('div',undefined,'overview-layout'),p=data.plan;
  const primary=node('div',undefined,'overview-primary'),secondary=node('div',undefined,'overview-secondary');
  const next=card('Next step');next.classList.add('next-card');next.append(node('p','Recorded in task_plan.md','overview-note'));if(p&&p.next){if(p.next.length>190)next.append(node('p','Excerpt only. Open the full action for its context and limitations.','overview-note'));next.append(compactText(p.next,()=>markdown(p.next)))}else next.append(node('p','Not recorded.','muted'));const openPlan=node('button','Open Plan','btn');openPlan.type='button';openPlan.onclick=()=>showTab('Plan');next.append(openPlan);primary.append(next);
- const goal=card('Goal');goal.append(node('p','Recorded in task_plan.md','overview-note'));goal.append(p&&p.goal?compactText(p.goal,()=>markdown(p.goal)):node('p','Not recorded.','muted'));primary.append(goal);
+ const goal=card('Goal');goal.classList.add('goal-card');goal.append(node('p','Recorded in task_plan.md','overview-note'));goal.append(p&&p.goal?compactText(p.goal,()=>markdown(p.goal)):node('p','Not recorded.','muted'));primary.append(goal);
  const plan=card('Current work');plan.classList.add('current-card');if(p&&p.current){plan.append(node('p','Recorded current phase','overview-note'));plan.append(compactText(p.current,()=>markdown(p.current)))}
  if(!p||!p.phases.length)plan.append(node('p','No native phase structure found. See the original plan.','muted'));
  else {const details=node('details',undefined,'phase-disclosure');details.append(node('summary','Show recorded phases ('+p.phases.length+')'));for(const ph of p.phases){const row=node('div',undefined,'phase');row.append(node('span',ph.name));const label=ph.status.replace('_',' ')+(ph.recorded_status==='complete'&&ph.open?' (marked complete; unchecked items)':'');row.append(node('span',label,'badge '+(ph.status==='unknown'?'unknown':'')));details.append(row)}plan.append(details)}primary.prepend(plan);
- secondary.append(excerptCard('Recent progress entries',excerpt(doc(data,'progress.md'),null,true),'Progress','progress.md'));const found=findingsOverview(doc(data,'findings.md'));const findingsCard=excerptCard('Recorded findings',found.entries,'Findings','findings.md');if(found.section)findingsCard.insertBefore(node('p','From '+found.section+' · recorded, not independently verified','source'),findingsCard.children[1]);secondary.append(findingsCard);grid.append(primary,secondary);overview.append(grid);
+ const authored=renderSummaries(data.agent_summaries);
+ secondary.append(excerptCard('Recent progress entries',excerpt(doc(data,'progress.md'),null,true),'Progress','progress.md'));const found=findingsOverview(doc(data,'findings.md'));const findingsCard=excerptCard('Recorded findings',found.entries,'Findings','findings.md');if(found.section)findingsCard.insertBefore(node('p','From '+found.section+' · recorded, not independently verified','source'),findingsCard.children[1]);secondary.append(findingsCard);grid.append(primary);if(authored)grid.append(authored);grid.append(secondary);overview.append(grid);
  const progressView=views.querySelector('[data-view="Progress"]'),highlightNotice=node('div',undefined,'highlight-notice');highlightNotice.id='journal-highlight-notice';highlightNotice.hidden=true;const highlightStatus=node('span');highlightStatus.setAttribute('role','status');const clearHighlight=node('button','Clear highlight','btn');clearHighlight.type='button';clearHighlight.onclick=clearJournalHighlight;highlightNotice.append(highlightStatus,clearHighlight);progressView.append(highlightNotice,renderTimeline(data.timeline));
  for(const [view,filename] of [['Plan','task_plan.md'],['Progress','progress.md'],['Findings','findings.md']])views.querySelector('[data-view="'+view+'"]').append(renderDocument(doc(data,filename),view));
  views.querySelector('[data-view="Plan"]').prepend(renderPlanOverview(p));
  const artifacts=views.querySelector('[data-view="Artifacts"]');artifacts.append(node('p','Documents are shown as recorded. External links open separately.','muted'));for(const d of data.documents)artifacts.append(renderDocument(d));showTab(active)
 }
-async function load(){try{const response=await fetch('api/report',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!response.ok)throw Error(response.status===401?'Access key not accepted.':'Read failed ('+response.status+').');const data=await response.json();const sig=JSON.stringify({...data,generated:''});if(sig!==lastSignature){if(lastData && ($('#views').contains(document.activeElement)||$('#journal-dialog').open)){$('#freshness').textContent='Update available · finish reading or select Refresh';return}render(data);lastSignature=sig}$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#freshness').textContent='Live · last read '+new Date(data.generated).toLocaleTimeString()}catch(e){if(lastData){$('#freshness').textContent='Read failed · showing last successful view';}else{$('#login').classList.remove('hidden');$('#login-error').textContent=e.message}}}
+function quarantineSummaries(){document.querySelectorAll('.summary-item').forEach(item=>{item.hidden=true});let banner=$('#summary-refresh-notice');if(!banner){banner=node('p','Source or summary changed. Agent-authored items are hidden until the view refreshes.','notice');banner.id='summary-refresh-notice';$('#views').prepend(banner)}}
+async function load(){try{const response=await fetch('api/report',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!response.ok)throw Error(response.status===401?'Access key not accepted.':'Read failed ('+response.status+').');const data=await response.json();const sig=JSON.stringify({...data,generated:''});if(sig!==lastSignature){if(lastData && ($('#views').contains(document.activeElement)||$('#journal-dialog').open)){if(JSON.stringify(lastData.agent_summaries)!==JSON.stringify(data.agent_summaries))quarantineSummaries();$('#freshness').textContent='Update available · finish reading or select Refresh';return}render(data);lastSignature=sig}$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#freshness').textContent='Live · last read '+new Date(data.generated).toLocaleTimeString()}catch(e){if(lastData){$('#freshness').textContent='Read failed · showing last successful view';}else{$('#login').classList.remove('hidden');$('#login-error').textContent=e.message}}}
 $('#connect').onclick=()=>{key=$('#key').value;load()};$('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#connect').click()});$('#refresh').onclick=load;
 $('#export').onclick=async()=>{try{const r=await fetch('snapshot',{headers:{'X-Planman-Key':key},cache:'no-store'});if(!r.ok)throw Error('Snapshot could not be created');const blob=await r.blob(),a=node('a');a.href=URL.createObjectURL(blob);a.download='planman-briefing.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){$('#freshness').textContent=e.message}};
 $('#security-state').textContent=SNAPSHOT?'Snapshot':(REQUIRE_KEY?'Access key on':'Access key off');
