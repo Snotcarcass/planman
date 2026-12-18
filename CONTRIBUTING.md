@@ -32,6 +32,36 @@ IDE adapter variants live under these directories:
 
 The `clawhub-upload/` directory is gitignored and handled manually. Do not rely on it as the source of truth for repository changes. For a release, run `python scripts/build-clawhub-upload.py`, then run `python scripts/build-clawhub-upload.py --verify` and require the complete folder to match the canonical tracked inventory. Manually upload the entire `clawhub-upload/` folder at clawhub.io.
 
+## Running tests
+
+Install the test runner and run the Arena compatibility tests:
+
+```sh
+python -m pip install pytest
+python -m pytest tests/test_presentation.py -q
+```
+
+These tests validate the presentation server's plan selection, safe rendering,
+read-only file scope and HTTP behavior. The Arena-specific preview test binds
+on `0.0.0.0` and checks the proxy-facing response policy. Host-adapter test
+modules have been removed from this test tree; unrelated core and secure-
+planning tests remain available for focused local validation.
+
+The optional Linux secure-planning profile has a separate standard-library
+`unittest` suite. Run it with Python 3.10 or newer as a **non-root** user:
+
+```sh
+python -I -B -m unittest discover -s secure-planning/tests -v
+```
+
+GitHub Actions focuses on the Arena presentation compatibility suite on
+Linux. The broader repository and secure-planning suites remain available for
+local maintainer validation. Arena tests exercise preview binding, iframe
+policy, protected report access, safe rendering and read-only behavior.
+Secure-planning sandbox/deployment checks
+that require separately provisioned bubblewrap, libseccomp, UIDs or a reviewed
+rootfs are operational checks and are not implied by a passing unit-test run.
+
 ## Submitting a PR
 
 Use a focused branch name that describes the type of change:

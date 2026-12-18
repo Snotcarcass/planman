@@ -109,6 +109,40 @@ def test_legacy_only_includes_core(tmp_path):
     assert any('Legacy' in w for w in data['warnings'])
 
 
+def test_arena_preview_host_binding_and_frame_policy(tmp_path):
+    """Arena's preview proxy needs a non-loopback bind and iframe allowance."""
+    (tmp_path / 'task_plan.md').write_text(PLAN)
+    env = os.environ.copy()
+    env.pop('PLAN_ID', None)
+    env.pop('PWF_PLAN_ROOT', None)
+    proc = subprocess.Popen(
+        [sys.executable, str(SCRIPT), '--project', str(tmp_path), '--host', '0.0.0.0',
+         '--port', '0', '--access-key'],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+    try:
+        line = proc.stdout.readline().strip()
+        assert 'listening on 0.0.0.0:' in line
+        port = int(line.rsplit(':', 1)[1])
+        token = proc.stdout.readline().strip().split(': ', 1)[1]
+        url = f'http://127.0.0.1:{port}/'
+        request = urllib.request.Request(
+            url, headers={'Host': f'{port}-arena-preview.e2b.app', 'Origin': 'https://arena.ai'})
+        with urllib.request.urlopen(request) as response:
+            policy = response.headers['Content-Security-Policy']
+            assert 'frame-ancestors \'self\' https://arena.ai https://*.arena.ai' in policy
+            assert response.headers['X-Content-Type-Options'] == 'nosniff'
+        report = urllib.request.Request(
+            f'http://127.0.0.1:{port}/api/report',
+            headers={'Host': f'{port}-arena-preview.e2b.app', 'X-Planman-Key': token})
+        with urllib.request.urlopen(report) as response:
+            assert json.load(response)['plan']['title'] == 'Sample'
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+        proc.stdout.close()
+        proc.stderr.close()
+
+
 def test_http_refresh_auth_and_export(tmp_path):
     (tmp_path / 'task_plan.md').write_text(PLAN)
     env = os.environ.copy()
