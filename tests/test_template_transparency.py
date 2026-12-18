@@ -43,7 +43,15 @@ class TemplateTransparencyTests(unittest.TestCase):
 
     def test_shipped_planning_templates_have_no_hidden_html_instructions(self) -> None:
         paths = tracked_install_facing_templates()
-        self.assertGreater(len(paths), 50)
+        install_surfaces = (
+            CANONICAL_TEMPLATES,
+            ROOT_TEMPLATES,
+            REPO_ROOT / ".agents" / "skills" / "planning-with-files" / "templates",
+        )
+        self.assertTrue(paths)
+        for surface in install_surfaces:
+            with self.subTest(surface=surface.relative_to(REPO_ROOT)):
+                self.assertTrue(any(path.parent == surface for path in paths))
         for path in paths:
             with self.subTest(path=path):
                 body = self.read_template(path)

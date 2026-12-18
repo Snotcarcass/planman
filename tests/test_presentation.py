@@ -242,6 +242,7 @@ def test_progress_timeline_preserves_recorded_order_and_ignores_examples():
 - This is not a session entry
 '''
     result = presentation.progress_timeline(text)
+    assert result['mode'] == 'timeline'
     assert [g['phase'] for g in result['groups']] == ['Phase 1: Explore', 'Phase 2: Verify', 'Phase 1: Revisit']
     assert [g['session'] for g in result['groups']] == ['Session: 2026-01-02', 'Session: 2026-01-02', 'Session: Date not known']
     assert 'Read source' in result['groups'][0]['entries']
@@ -362,6 +363,7 @@ def test_alternate_session_timeline_uses_only_actions_and_source_lines():
     lines = fixture.read_text().splitlines()
     result = presentation.progress_timeline(fixture.read_text())
     groups = result['groups']
+    assert result['mode'] == 'actions'
     assert len(groups) == 3
     assert [g['phase'] for g in groups] == ['Recorded action'] * 3
     assert groups[0]['entries'] == ['Reviewed the existing design.']
@@ -381,6 +383,169 @@ def test_alternate_session_empty_and_truncated():
     text = '## Planning session\n### Actions Taken\n' + ''.join(f'- Action {i}\n' for i in range(101))
     result = presentation.progress_timeline(text)
     assert len(result['groups']) == 100 and result['omitted']
+    assert result['mode'] == 'actions'
+
+
+def test_action_log_renders_a_small_recent_window_and_full_source_order():
+    assert "timeline&&timeline.mode==='actions')return renderActionLog(timeline)" in presentation.PAGE
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to exercise the browser-side activity log')
+    code = presentation.PAGE.split('function actionExcerpt(', 1)[1].split('\nfunction renderTimeline(', 1)[0]
+    script = r'''
+class Element {
+  constructor(tag) { this.tag=tag; this.children=[]; this.text=''; this.className=''; }
+  append(...items) { this.children.push(...items); }
+  get textContent() { return this.text + this.children.map(x=>x.textContent||'').join(''); }
+  set textContent(value) { this.text=String(value); this.children=[]; }
+  focus() {} scrollIntoView() {}
+}
+function node(tag,text,cls) { const e=new Element(tag); if(text!==undefined)e.textContent=text; if(cls)e.className=cls; return e; }
+function card(title) { const e=node('section',undefined,'card');e.append(node('h2',title));return e; }
+function inline(el,text) { el.textContent=text; }
+function openJournal() {}
+function summaryItem() { return node('div','Agent summary'); }
+let lastData={agent_summaries:{items:[{state:'current',placement:'timeline',category:'observation',timeline_line:7}]}};
+function $() { return null; }
+''' + 'function actionExcerpt(' + code + r'''
+const groups=Array.from({length:7},(_,i)=>({session:'Planning session',phase:'Recorded action',entries:['Action '+(i+1)+' details'],source_line:i,truncated:false}));
+const section=renderActionLog({groups,omitted:false}),recent=section.children.find(x=>x.className.includes('activity-recent'));
+const all=section.children.find(x=>x.tag==='details'),full=all.children[1];
+console.log(JSON.stringify({recent:recent.children.map(x=>x.textContent),full:full.children.map(x=>x.textContent),latestId:recent.children[0].id,button:recent.children[0].children.slice(-1)[0].textContent}));
+'''
+    result = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True)
+    value = json.loads(result.stdout)
+    assert len(value['recent']) == 5
+    assert 'Action 7 of 7' in value['recent'][0] and 'Action 3 of 7' in value['recent'][-1]
+    assert 'Agent summary' in value['recent'][0]
+    assert [f'Action {i} of 7' in item for i, item in enumerate(value['full'], 1)] == [True] * 7
+    assert value['latestId'] == 'latest-action'
+    assert value['button'] == 'Open full journal entry'
+
+
+def test_findings_overview_reads_bullets_paragraphs_and_table_rows_safely():
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to exercise the browser-side Findings parser')
+    code = presentation.PAGE.split('function compactPreview(', 1)[1].split('\nfunction compactText(', 1)[0]
+    text = '''# Findings
+## Existing work and evidence
+- A recorded bullet.
+
+## Phase 2 reference decision
+The decision paragraph has one line,
+and continues on the next.
+
+## Technical Decisions
+| Decision | Rationale |
+| --- | --- |
+| Keep the source | It is independently checked. |
+
+## Fenced example
+```md
+## Not a real section
+- Not an excerpt.
+```
+<!--
+## Commented example
+- Not an excerpt either.
+-->
+'''
+    script = 'function compactPreview(' + code + r'''
+const text=JSON.parse(process.argv[1]),result=findingsOverview({state:'readable',text});
+console.log(JSON.stringify({selected:result.sections[result.selected].title,sections:result.sections.map(s=>({title:s.title,items:s.items}))}));
+'''
+    result = subprocess.run(['node', '-e', script, json.dumps(text)], capture_output=True, text=True, check=True)
+    value = json.loads(result.stdout)
+    sections = {section['title']: section['items'] for section in value['sections']}
+    assert value['selected'] == 'Existing work and evidence'
+    assert sections['Existing work and evidence'][0]['type'] == 'bullet'
+    assert sections['Phase 2 reference decision'][0]['type'] == 'paragraph'
+    assert sections['Phase 2 reference decision'][0]['text'] == 'The decision paragraph has one line, and continues on the next.'
+    table = sections['Technical Decisions'][0]
+    assert table['type'] == 'table'
+    assert table['headers'] == ['Decision', 'Rationale']
+    assert table['rows'][0]['cells'] == ['Keep the source', 'It is independently checked.']
+    assert 'Not a real section' not in sections and 'Commented example' not in sections
+
+
+def test_findings_picker_switches_sections_and_links_table_rows_to_source():
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to exercise the Findings overview controls')
+    parser = presentation.PAGE.split('function compactPreview(', 1)[1].split('\nfunction compactText(', 1)[0]
+    renderer = presentation.PAGE.split('function openSourceLine(', 1)[1].split('\nfunction renderDocument(', 1)[0]
+    text = '''# Findings
+## Existing work and evidence
+- A recorded bullet.
+
+## Phase 2 reference decision
+The decision is recorded in a paragraph.
+
+## Technical Decisions
+| Decision | Rationale |
+| --- | --- |
+| Keep the source | It is independently checked. |
+'''
+    script = 'function compactPreview(' + parser + '\nfunction openSourceLine(' + renderer + r'''
+class Element {
+  constructor(tag) { this.tag=tag;this.children=[];this.text='';this.className=''; }
+  append(...items) { this.children.push(...items); }
+  replaceChildren(...items) { this.children=items; }
+  setAttribute(name,value) { this[name]=value; }
+  get textContent() { return this.text+this.children.map(x=>x.textContent||'').join(''); }
+  set textContent(value) { this.text=String(value);this.children=[]; }
+}
+function node(tag,text,cls){const e=new Element(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function card(title){const e=node('section',undefined,'card');e.append(node('h2',title));return e;}
+function inline(el,text){el.textContent=text;}
+function showTab(){}
+const d={state:'readable',text:JSON.parse(process.argv[1])},view=renderFindingsCard(d);
+const picker=view.children.find(x=>x.tag==='select'),source=view.children.find(x=>x.className==='source'),items=view.children.find(x=>x.className==='findings-excerpts');
+picker.value='1';picker.onchange();const paragraph=source.textContent;
+picker.value='2';picker.onchange();const table=items.children[0],body=table.children[1],row=body.children.find(x=>x.className==='finding-table-row');
+console.log(JSON.stringify({paragraph,tableSummary:table.children[0].textContent,tableRow:row.textContent,button:row.children[row.children.length-1].textContent}));
+'''
+    result = subprocess.run(['node', '-e', script, json.dumps(text)], capture_output=True, text=True, check=True)
+    value = json.loads(result.stdout)
+    assert value['paragraph'].startswith('From Phase 2 reference decision')
+    assert 'Table · 1 row' in value['tableSummary']
+    assert 'DecisionKeep the source' in value['tableRow']
+    assert value['button'] == 'Open Findings · line 11'
+
+
+def test_compact_preview_prefers_complete_sentence_and_reports_length():
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to test compact text previews')
+    code = presentation.PAGE.split('function compactPreview(', 1)[1].split('\nfunction findingsOverview(', 1)[0]
+    script = 'function compactPreview(' + code + r'''
+const text='This complete sentence has enough detail to stand alone and should never be clipped. More context follows in the full text.';
+console.log(JSON.stringify(compactPreview(text,50)));
+'''
+    result = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True)
+    value = json.loads(result.stdout)
+    assert value['truncated'] and value['total'] > 50
+    assert value['text'].startswith('This complete sentence')
+    assert value['text'].endswith('clipped.…')
+    assert value['shown'] == len('This complete sentence has enough detail to stand alone and should never be clipped.')
+
+
+def test_phase_summary_counts_multiple_active_phases_without_a_percentage():
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to exercise the phase status summary')
+    code = presentation.PAGE.split('function phaseSummary(', 1)[1].split('\nfunction planHeadingLink(', 1)[0]
+    script = 'function phaseSummary(' + code + r'''
+function node(tag,text,cls){return {tag,text,cls,children:[],append(...x){this.children.push(...x)}}}
+const phases=[{status:'complete'},{status:'in_progress'},{status:'in_progress'},{status:'pending'},{status:'unknown'}],value=phaseSummary(phases),blocked=phaseSummary(phases,'Phase 2 is blocked; Phase 3 resumed under narrower claims.');
+console.log(JSON.stringify({summary:value.children[0].text,note:value.children[1].text,blockedNote:blocked.children[2].text}));
+'''
+    result = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True)
+    value = json.loads(result.stdout)
+    assert value['summary'] == 'Phase status · 1 complete · 2 in progress · 1 pending · 1 unknown'
+    assert value['note'] == '2 phases are shown as in progress; no single active phase is inferred.'
+    assert value['blockedNote'] == 'The current-work text contains blocker language; phase labels remain as written and do not mean all activity is unblocked.'
 
 
 def test_synthetic_alternate_snapshot_data():
@@ -475,17 +640,23 @@ def test_overview_prioritizes_next_and_discloses_source_entries():
     overview = page.split("const overview=views.querySelector('[data-view=\"Overview\"]')", 1)[1].split('const progressView=', 1)[0]
     assert "primary.prepend(plan)" in overview
     assert overview.index("card('Next step')") < overview.index("card('Goal')")
+    assert "compactText(p.next,()=>markdown(p.next),'Read full next step')" in overview
     assert "node('details',undefined,'phase-disclosure')" in overview
     assert "node('details',undefined,'excerpt-disclosure')" in page
     assert "Recorded excerpts, not a summary" in page
     assert "inline(content,item,source)" in page
+    assert 'function renderFindingsCard(d)' in page
+    assert "picker.id='findings-section'" in page
+    assert 'picker.onchange=showSelection' in page
+    assert 'Open Findings · line ' in page
+    assert 'phaseSummary(p.phases,p.current)' in overview
     assert "Show recorded phases (" in overview
 
 
 def test_vertical_timeline_and_plan_overview_are_in_snapshot():
     page = presentation.PAGE
     assert "more.setAttribute('aria-expanded','false')" in page
-    assert "preview.hidden=!expanded;full.hidden=expanded" in page
+    assert "preview.hidden=!expanded;count.hidden=expanded;full.hidden=expanded" in page
     assert "node('ol',undefined,'timeline-wire')" in page
     assert "node('li',undefined,'timeline-entry')" in page
     assert "node('div',undefined,'timeline-card')" in page
@@ -629,12 +800,18 @@ def test_conflicting_summary_requires_distinct_evidence_and_reports_stale_source
         return {'file': file, 'line': line, 'text': quote, 'sha256': hashlib.sha256(text.encode()).hexdigest()}
     first = ref('progress.md', 3, '- A check failed.', p)
     second = ref('findings.md', 2, '- A later check passed.', f)
-    item = {'placement': 'overview', 'category': 'conflict', 'text': 'The recorded checks have different outcomes.', 'sources': [first, second]}
+    item = {'placement': 'timeline', 'category': 'conflict', 'text': 'The recorded checks have different outcomes.', 'timeline_line': 3, 'sources': [first, second]}
     path = tmp_path / 'presentation-summary.json'
     path.write_text(json.dumps({'version': 1, 'items': [item]}))
-    got = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
+    data = presentation.collect(tmp_path, tmp_path)
+    got = data['agent_summaries']['items'][0]
     assert got['state'] == 'current' and got['category'] == 'conflict'
     assert [s['state'] for s in got['source_states']] == ['current', 'current']
+    html = presentation.page(data).decode()
+    assert 'Needs review · Conflicting evidence · Agent-authored' in html
+    assert "item.category==='conflict'" in html
+    assert "items.sort((a,b)=>(b.category==='conflict'?1:0)-(a.category==='conflict'?1:0))" in html
+    assert '.summary-conflict' in html
     (tmp_path / 'findings.md').write_text(f + '\nChanged context.\n')
     got = presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]
     assert got['state'] == 'stale' and got['text'] == '' and got['sources'] == []
@@ -647,6 +824,48 @@ def test_conflicting_summary_requires_distinct_evidence_and_reports_stale_source
     item['sources'] = [first, first]
     path.write_text(json.dumps({'version': 1, 'items': [item]}))
     assert presentation.collect(tmp_path, tmp_path)['agent_summaries']['items'][0]['state'] == 'invalid'
+
+
+def test_conflict_summary_displays_and_navigates_to_each_source_passage():
+    import shutil
+    if not shutil.which('node'):
+        pytest.skip('Node.js is needed to exercise source-linked summaries')
+    code = presentation.PAGE.split('function summaryEvidence(', 1)[1].split('\nfunction actionExcerpt(', 1)[0]
+    refs = [
+        {'file': 'task_plan.md', 'line': 13, 'text': 'Current phase passage.'},
+        {'file': 'task_plan.md', 'line': 22, 'text': 'Sequencing passage.'},
+    ]
+    item = {'state': 'current', 'placement': 'overview', 'category': 'conflict',
+            'text': 'Review the differing phase statements.', 'sources': refs}
+    observation = {'state': 'current', 'placement': 'overview', 'category': 'observation',
+                   'text': 'A recorded observation.', 'sources': refs[:1]}
+    bundle = {'state': 'loaded', 'items': [observation, item]}
+    script = r'''
+class Element {
+  constructor(tag){this.tag=tag;this.children=[];this.text='';this.className='';this.dataset={};this.classList={add:value=>{this.className+=' '+value;}};}
+  append(...items){this.children.push(...items);}
+  get textContent(){return this.text+this.children.map(x=>x.textContent||'').join('');}
+  set textContent(value){this.text=String(value);this.children=[];}
+}
+function node(tag,text,cls){const e=new Element(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function card(title){const e=node('section',undefined,'card');e.append(node('h2',title));return e;}
+function showTab(view){opened.push(view);}
+const SNAPSHOT=false;
+const opened=[],targets=JSON.parse(process.argv[1]).sources.map(ref=>({dataset:{sourceLine:String(ref.line-1)},focus(){opened.push(Number(this.dataset.sourceLine)+1)},scrollIntoView(){}}));
+function $(selector){return selector==='#pwf-plan-top'?{querySelectorAll(){return targets}}:null;}
+const document={getElementById(){return null}};
+''' + 'function summaryEvidence(' + code + r'''
+const item=JSON.parse(process.argv[1]),bundle=JSON.parse(process.argv[2]),row=summaryItem(item),evidence=row.children[2],links=evidence.children.slice(1),overview=renderSummaries(bundle),grid=overview.children.find(x=>x.className.includes('summary-grid'));
+for(const block of links)block.children[0].onclick();
+console.log(JSON.stringify({label:row.children[0].textContent,links:links.map(x=>x.children[0].textContent),quotes:links.map(x=>x.children[1].textContent),opened,order:grid.children.map(x=>x.children[0].textContent)}));
+'''
+    result = subprocess.run(['node', '-e', script, json.dumps(item), json.dumps(bundle)], capture_output=True, text=True, check=True)
+    value = json.loads(result.stdout)
+    assert value['label'] == 'Needs review · Conflicting evidence · Agent-authored'
+    assert value['links'] == ['Open task_plan.md at line 13', 'Open task_plan.md at line 22']
+    assert value['quotes'] == [ref['text'] for ref in refs]
+    assert value['opened'] == ['Plan', 13, 'Plan', 22]
+    assert value['order'] == ['Needs review · Conflicting evidence · Agent-authored', 'Observation · Agent-authored']
 
 
 def test_summary_snapshot_and_unrendered_source_disclose_limits():
