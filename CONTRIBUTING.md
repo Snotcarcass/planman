@@ -32,6 +32,33 @@ IDE adapter variants live under these directories:
 
 The `clawhub-upload/` directory is gitignored and handled manually. Do not rely on it as the source of truth for repository changes. For a release, run `python scripts/build-clawhub-upload.py`, then run `python scripts/build-clawhub-upload.py --verify` and require the complete folder to match the canonical tracked inventory. Manually upload the entire `clawhub-upload/` folder at clawhub.io.
 
+## Running tests
+
+Install the repository test runner and run the main cross-platform suite:
+
+```sh
+python -m pip install pytest PyYAML
+python scripts/sync-ide-folders.py
+python -m pytest tests/ -q
+```
+
+The optional Linux secure-planning profile has a separate standard-library
+`unittest` suite. Run it with Python 3.10 or newer as a **non-root** user:
+
+```sh
+python -I -B -m unittest discover -s secure-planning/tests -v
+```
+
+GitHub Actions runs a focused repository smoke subset on Linux, macOS and
+Windows, plus the secure-planning suite on Linux; it does not claim the full
+host-adapter suite. Run the full repository suite locally before submitting
+changes. Some adapter-specific tests load ignored host trees directly; the
+canonical sync command only updates adapter roots that already exist, so a
+missing host tree must be provisioned before those tests can run. Secure-
+planning sandbox/deployment checks
+that require separately provisioned bubblewrap, libseccomp, UIDs or a reviewed
+rootfs are operational checks and are not implied by a passing unit-test run.
+
 ## Submitting a PR
 
 Use a focused branch name that describes the type of change:

@@ -4,6 +4,8 @@ V6 adds [independent audit export and S3 Object Lock retention](V6.md). V7 adds 
 
 V5 adds an independent GitHub Actions evidence verifier and Ed25519 signing CLI. See [V5 setup, policy and evidence boundaries](V5.md). No signing keys belong in CI.
 
+For a new administrator-installed release, follow the [V7 pinned-installation runbook](V7.md#installation) from a trusted review environment. It covers the independent manifest digest approval and root-side installation; generating a manifest is not itself approval. Run the secure-planning test suite as described below before proposing profile changes.
+
 V4 adds an authenticated local witness and an offline command runner. See [V4 setup and limitations](V4.md). This document describes the underlying V3 registry and its manual protocol; prefer the V4 online entry point for routine mutations.
 
 The profile requires Linux, Python 3.10+, and trusted system OpenSSL 3 at
