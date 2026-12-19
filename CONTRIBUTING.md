@@ -47,6 +47,17 @@ on `0.0.0.0` and checks the proxy-facing response policy. Host-adapter test
 modules have been removed from this test tree; unrelated core and secure-
 planning tests remain available for focused local validation.
 
+Run the complete repository suite with subtest reporting enabled:
+
+```sh
+python -m pip install pytest pytest-subtests
+python -m pytest -q
+```
+
+That command discovers both `tests/` and `secure-planning/tests/`. Platform-
+specific tests skip when their required shell, PowerShell, filesystem feature,
+or optional sandbox is unavailable.
+
 The optional Linux secure-planning profile has a separate standard-library
 `unittest` suite. Run it with Python 3.10 or newer as a **non-root** user:
 

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import os
-import codecs
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,13 +12,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 PWSH = shutil.which("pwsh") or shutil.which("powershell")
-WINDOWS_POWERSHELL = shutil.which("powershell") if os.name == "nt" else None
-BOM_FILES = (
-    ".kiro/skills/planning-with-files/assets/scripts/check-complete.ps1",
-    *(f"skills/i18n/planning-with-files-{lang}/scripts/check-complete.ps1"
-      for lang in ("ar", "de", "es", "zh", "zht")),
-    "skills/i18n/planning-with-files-es/scripts/init-session.ps1",
-)
 BAD_PLANS = (
     "# Todo CLI implementation\n\n## Phases\n"
     "- [x] Read project requirements.\n"
@@ -69,46 +61,6 @@ class PlanFormatValidationTests(unittest.TestCase):
                     (root / "task_plan.md").write_text(heading + "\n**Status:** pending\n", encoding="utf-8")
                     self.assertEqual("", self.check(command, root).stdout.strip())
                     self.assertNotEqual(0, self.check(command, root, flag).returncode)
-
-    @unittest.skipUnless(WINDOWS_POWERSHELL, "requires Windows PowerShell 5.1 encoding behavior")
-    def test_spanish_initializer_preserves_accents_in_windows_powershell(self):
-        script = ROOT / "skills" / "i18n" / "planning-with-files-es" / "scripts" / "init-session.ps1"
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            result = self.check([WINDOWS_POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)], root)
-            self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn("intención", (root / "task_plan.md").read_text(encoding="utf-8-sig"))
-
-    def test_windows_powershell_sources_retain_their_utf8_bom(self):
-        # These seven sources already shipped a BOM. WinPS 5.1 uses ANSI for
-        # UTF-8 source without one, corrupting literals or even parsing them.
-        for name in BOM_FILES:
-            with self.subTest(source=name):
-                self.assertTrue((ROOT / name).read_bytes().startswith(codecs.BOM_UTF8))
-
-    @unittest.skipUnless(WINDOWS_POWERSHELL, "requires Windows PowerShell 5.1 encoding behavior")
-    def test_localized_validation_and_advisory_work_in_windows_powershell(self):
-        markers = {
-            "ar": ("المرحلة", "الحالة:"),
-            "de": ("Phase", "Status:"),
-            "es": ("Phase", "Estado:"),
-            "zh": ("阶段", "状态："),
-            "zht": ("階段", "狀態："),
-        }
-        routes = [(ROOT / ".kiro/skills/planning-with-files/assets/scripts/check-complete.ps1", "Phase", "Status:")]
-        routes += [(ROOT / "skills/i18n" / f"planning-with-files-{lang}" / "scripts/check-complete.ps1", phase, status)
-                   for lang, (phase, status) in markers.items()]
-        for script, phase, status in routes:
-            with self.subTest(source=str(script)), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                plan = root / "task_plan.md"
-                plan.write_text(f"### {phase} 1: Inspect\n**{status}** pending\n", encoding="utf-8-sig")
-                command = [WINDOWS_POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)]
-                for flags in (("-Validate", "-PlanFile", str(plan)), ("-PlanFile", str(plan))):
-                    result = subprocess.run([*command, *flags], cwd=root, env=child_env(), capture_output=True,
-                                            text=True, encoding="utf-8", errors="replace", check=False)
-                    self.assertEqual(0, result.returncode, result.stderr)
-                    self.assertIn("valid (1 phases)" if "-Validate" in flags else "0/1", result.stdout)
 
     def test_one_status_per_phase_is_required_not_only_an_aggregate_count(self):
         bad = "### Phase 1\n**Status:** complete\n**Status:** pending\n### Phase 2\nNo status yet.\n"
@@ -170,14 +122,18 @@ class PlanFormatValidationTests(unittest.TestCase):
             self.assertTrue(lines[0].startswith("FAIL"), lines)
             self.assertEqual(BAD_PLANS[0], plan.read_text(encoding="utf-8"))
 
-    def test_translated_initializers_keep_their_native_tracking_contract(self):
-        for language in ("ar", "de", "es", "zh", "zht"):
-            scripts = ROOT / "skills" / "i18n" / f"planning-with-files-{language}" / "scripts"
+    def test_shipped_initializers_keep_their_native_tracking_contract(self):
+        script_dirs = (
+            SCRIPTS,
+            ROOT / "skills" / "planning-with-files" / "scripts",
+            ROOT / ".agents" / "skills" / "planning-with-files" / "scripts",
+        )
+        for scripts in script_dirs:
             runtimes = [("sh", ["sh"], ".sh", "--validate")]
             if PWSH:
                 runtimes.append(("powershell", [PWSH, "-NoProfile", "-File"], ".ps1", "-Validate"))
             for runtime, shell, suffix, flag in runtimes:
-                with self.subTest(language=language, runtime=runtime), tempfile.TemporaryDirectory() as tmp:
+                with self.subTest(scripts=scripts.relative_to(ROOT), runtime=runtime), tempfile.TemporaryDirectory() as tmp:
                     root = Path(tmp)
                     init = self.check([*shell, str(scripts / ("init-session" + suffix))], root)
                     self.assertEqual(0, init.returncode, init.stderr)
@@ -187,23 +143,6 @@ class PlanFormatValidationTests(unittest.TestCase):
                     self.assertIn("5 phases", result.stdout)
                     completion = self.check(command, root)
                     self.assertIn("0/5", completion.stdout)
-
-    def test_kiro_validation_uses_its_existing_default_plan_path(self):
-        scripts = ROOT / ".kiro" / "skills" / "planning-with-files" / "assets" / "scripts"
-        runtimes = [("sh", ["sh", str(scripts / "check-complete.sh")], "--validate")]
-        if PWSH:
-            runtimes.append(("powershell", [PWSH, "-NoProfile", "-File", str(scripts / "check-complete.ps1")], "-Validate"))
-        for runtime, command, flag in runtimes:
-            with self.subTest(runtime=runtime), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                plan = root / ".kiro" / "plan" / "task_plan.md"
-                plan.parent.mkdir(parents=True)
-                plan.write_text(VALID, encoding="utf-8")
-                result = self.check(command, root, flag)
-                self.assertEqual(0, result.returncode, result.stderr)
-                self.assertIn("Plan format valid (2 phases)", result.stdout)
-                plan.write_text(BAD_PLANS[0], encoding="utf-8")
-                self.assertNotEqual(0, self.check(command, root, flag).returncode)
 
 
 if __name__ == "__main__":

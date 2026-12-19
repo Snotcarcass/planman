@@ -4,8 +4,7 @@ The reported failure mode: a Codex thread's cwd is a shared parent (/workspace)
 while the real work lives in a nested project (/workspace/project) that has its
 own .planning/.active_plan. Resolution ran purely relative to the process cwd,
 so the parent's plan was injected on every hook fire and the nested project's
-plan was never seen. There was also no session-attachment guard on this route,
-unlike the Codex adapter (.codex/hooks/user-prompt-submit.sh).
+plan was never seen. There was also no session-attachment guard on this route.
 
 Three behaviors under test, all in inject-plan.sh:
 

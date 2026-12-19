@@ -1,6 +1,6 @@
 """PWF_PLAN_ROOT support in resolve-plan-dir.sh / .ps1 (issue #212).
 
-The shared resolver is what the .codex hook route (and the documented
+The shared resolver is what the plugin hook route (and the documented
 user-facing script surface) resolves plans through, so the absolute
 plan-root binding lives here too:
 

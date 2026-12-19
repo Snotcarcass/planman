@@ -19,7 +19,7 @@ def test_installed_reference_uses_emitted_plan_frame(tmp_path):
     lines = result.stdout.splitlines()
     start = next(line for line in lines if line.startswith("===BEGIN-") and " kind=plan " in line)
     end = next(line for line in lines if line.startswith("===END-") and " kind=plan " in line)
-    for folder in ("skills", ".agents/skills", ".pi/skills"):
+    for folder in ("skills", ".agents/skills"):
         doc = (root / folder / "planning-with-files/reference.md").read_text(encoding="utf-8")
         for frame in (start, end):
             for key, placeholder in (("kind", "kind"), ("nonce", "nonce"), ("bytes", "count"),

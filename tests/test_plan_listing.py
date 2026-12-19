@@ -221,15 +221,18 @@ def test_empty_plan_has_zero_counts(runtime, tmp_path):
     assert_counts(listed(runtime, tmp_path), "empty", 0, 0)
 
 
-@pytest.mark.parametrize("language", ["en", "ar", "de", "es", "zh", "zht"])
-def test_real_shipped_templates_have_five_phase_counts(runtime, tmp_path, language):
-    if language == "en":
-        source = REPO_ROOT / "templates" / "task_plan.md"
-    else:
-        source = (REPO_ROOT / "skills" / "i18n" / f"planning-with-files-{language}"
-                  / "templates" / "task_plan.md")
-    plan(tmp_path, f"template-{language}", source.read_text(encoding="utf-8"))
-    assert_counts(listed(runtime, tmp_path), f"template-{language}", 0, 5, 1, 4)
+@pytest.mark.parametrize(
+    "source",
+    [
+        REPO_ROOT / "templates" / "task_plan.md",
+        REPO_ROOT / "skills" / "planning-with-files" / "templates" / "task_plan.md",
+        REPO_ROOT / ".agents" / "skills" / "planning-with-files" / "templates" / "task_plan.md",
+    ],
+    ids=lambda path: path.relative_to(REPO_ROOT).as_posix(),
+)
+def test_real_shipped_templates_have_five_phase_counts(runtime, tmp_path, source):
+    plan(tmp_path, "template", source.read_text(encoding="utf-8"))
+    assert_counts(listed(runtime, tmp_path), "template", 0, 5, 1, 4)
 
 
 def test_missing_planning_directory_is_read_only(runtime, tmp_path):
