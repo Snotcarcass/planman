@@ -1,12 +1,12 @@
 # OpenClaw Setup
 
-How to use planning-with-files with [OpenClaw](https://openclaw.ai).
+How to use Planman with [OpenClaw](https://openclaw.ai).
 
 ---
 
 ## What This Integration Adds
 
-- Workspace skill: `skills/planning-with-files/` in your project root
+- Workspace skill: `skills/planman/` in your project root
 - Full templates, scripts, and reference documentation
 - Cross-platform support (macOS, Linux, Windows)
 
@@ -19,7 +19,7 @@ OpenClaw supports three skill locations (in precedence order):
 
 ## Installation (via ClawHub — recommended)
 
-Install directly from the ClawHub marketplace:
+The existing ClawHub listing keeps its legacy `othmanadi/planning-with-files` identifier. Install directly from that listing:
 
 ```bash
 claw install othmanadi/planning-with-files
@@ -35,14 +35,14 @@ Copy from the GitHub repo to your project:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 
-# Copy the skill files to your workspace
-mkdir -p skills/planning-with-files
-cp -r planning-with-files/skills/planning-with-files/* skills/planning-with-files/
+# Copy the canonical Planman skill to your workspace
+mkdir -p skills/planman
+cp -r planman/skills/planman/* skills/planman/
 
 # Clean up
-rm -rf planning-with-files
+rm -rf planman
 ```
 
 ---
@@ -53,14 +53,14 @@ Install to your local OpenClaw skills directory:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 
 # Copy to global OpenClaw skills
-mkdir -p ~/.openclaw/skills/planning-with-files
-cp -r planning-with-files/skills/planning-with-files/* ~/.openclaw/skills/planning-with-files/
+mkdir -p ~/.openclaw/skills/planman
+cp -r planman/skills/planman/* ~/.openclaw/skills/planman/
 
 # Clean up
-rm -rf planning-with-files
+rm -rf planman
 ```
 
 ---
@@ -91,13 +91,13 @@ From your project root:
 
 ```bash
 # Initialize all planning files
-bash skills/planning-with-files/scripts/init-session.sh
+bash skills/planman/scripts/init-session.sh
 
 # Or on Windows PowerShell
-powershell -ExecutionPolicy Bypass -File skills/planning-with-files/scripts/init-session.ps1
+powershell -ExecutionPolicy Bypass -File skills/planman/scripts/init-session.ps1
 
 # Verify all phases are complete
-bash skills/planning-with-files/scripts/check-complete.sh
+bash skills/planman/scripts/check-complete.sh
 ```
 
 ---

@@ -29,11 +29,9 @@ PAGES = {
     ),
 }
 
-PLUGIN_MARKETPLACE = "/plugin marketplace add OthmanAdi/planning-with-files"
+PLUGIN_MARKETPLACE = "/plugin marketplace add Snotcarcass/planman"
 PLUGIN_INSTALL = "/plugin install planning-with-files@planning-with-files"
-NPX_ONE_LINER = (
-    "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g"
-)
+NPX_ONE_LINER = "npx skills add Snotcarcass/planman --skill planman -g"
 
 # Honesty rule for the release: competing planning methods are never named
 # in SEO-facing docs pages.

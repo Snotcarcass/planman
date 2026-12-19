@@ -3,7 +3,7 @@ description: "Short alias for /plan. Start or resume file-based planning. Availa
 argument-hint: "[task and optional mode]"
 ---
 
-Invoke the planning-with-files:planning-with-files skill and follow it. Pass $ARGUMENTS as the task request, including any requested mode. With no arguments, use the task already discussed or ask what to plan if no task is clear.
+Invoke the Planman skill `planman:planman` and follow it. The legacy `planning-with-files:planning-with-files` skill ID remains an alias. Pass $ARGUMENTS as the task request, including any requested mode. With no arguments, use the task already discussed or ask what to plan if no task is clear.
 
 Restore before creating. If `PWF_PLAN_ROOT` is set, validate it as an absolute existing project root; refuse an invalid root pin before reading or creating planning files. Otherwise the project root is the current directory. Resolve the selected task with `sh "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-plan-dir.sh"` (PowerShell: `& "$env:CLAUDE_PLUGIN_ROOT\scripts\resolve-plan-dir.ps1"`):
 - A printed directory is the selected task. Resume it: read its `task_plan.md`, `findings.md`, and `progress.md` and preserve them; never overwrite existing planning files. If its plan file is missing, report the missing plan before taking further action.

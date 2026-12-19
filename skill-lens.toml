@@ -1,4 +1,4 @@
-# skill-lens configuration for the planning-with-files evals.
+# skill-lens configuration for the Planman evals.
 # Secrets never live here: OPENAI_API_KEY and CLAUDE_CODE_OAUTH_TOKEN (or
 # ANTHROPIC_API_KEY) come from the environment. Claude Code runs with a
 # temporary home directory, so the login saved in your own home is not used.

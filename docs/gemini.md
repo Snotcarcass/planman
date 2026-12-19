@@ -1,6 +1,6 @@
 # Gemini CLI Setup
 
-This guide explains how to install and use planning-with-files with [Gemini CLI](https://geminicli.com/).
+This guide explains how to install and use Planman with [Gemini CLI](https://geminicli.com/).
 
 ## Prerequisites
 
@@ -32,14 +32,15 @@ Or edit `~/.gemini/settings.json`:
 
 ### Method 1: The Agent Skills standard path (Recommended since v3.7.0)
 
-Gemini CLI reads the cross-tool `.agents/skills/` layout natively (the alias takes precedence over `.gemini/skills/`), and this repo ships the current, version-locked skill there. Either install route lands the up-to-date skill:
+Gemini CLI reads the cross-tool `.agents/skills/` layout natively, and this repo ships canonical Planman at `.agents/skills/planman/`. Prefer it over the historically lagging `.gemini/skills/` mirror. Either install route lands the up-to-date skill:
 
 ```bash
 # via the skills installer (targets Gemini among 70+ agents)
-npx skills add OthmanAdi/planning-with-files
+npx skills add Snotcarcass/planman --skill planman
+# Use --skill planning-with-files to install the compatibility alias instead.
 
 # or from GitHub, pointing at the standard layout
-gemini skills install https://github.com/OthmanAdi/planning-with-files --path .agents/skills/planning-with-files
+gemini skills install https://github.com/Snotcarcass/planman --path .agents/skills/planman
 ```
 
 The historical `.gemini/skills/` variant in this repo is intentionally version-lagged and kept only for existing installs; new installs should use the standard path above, which is bumped with every release.
@@ -48,10 +49,10 @@ The historical `.gemini/skills/` variant in this repo is intentionally version-l
 
 ```bash
 # Clone the repository
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 
 # Copy the current skill from the standard layout to the Gemini skills folder
-cp -r planning-with-files/.agents/skills/planning-with-files ~/.gemini/skills/
+cp -r planman/.agents/skills/planman ~/.gemini/skills/
 ```
 
 ### Method 3: Manual Installation (Workspace-level)
@@ -63,7 +64,7 @@ For project-specific installation:
 mkdir -p .gemini/skills
 
 # Copy the current skill from the standard layout
-cp -r /path/to/planning-with-files/.agents/skills/planning-with-files .gemini/skills/
+cp -r /path/to/planman/.agents/skills/planman .gemini/skills/
 ```
 
 ## Verify Installation
@@ -73,7 +74,7 @@ cp -r /path/to/planning-with-files/.agents/skills/planning-with-files .gemini/sk
 gemini skills list
 
 # Should show:
-# - planning-with-files: Implements Manus-style file-based planning...
+# - planman: Implements Manus-style file-based planning...
 ```
 
 Or in an interactive session:
@@ -101,7 +102,7 @@ Higher-precedence locations override lower ones when names conflict.
 Gemini will automatically detect when to use this skill based on the task description. For complex multi-step tasks, it will prompt you:
 
 ```
-Gemini wants to activate skill: planning-with-files
+Gemini wants to activate skill: planman
 Purpose: Implements Manus-style file-based planning for complex tasks
 Allow? [y/n]
 ```
@@ -111,8 +112,8 @@ Allow? [y/n]
 You can also manually enable/disable skills:
 
 ```
-/skills enable planning-with-files
-/skills disable planning-with-files
+/skills enable planman
+/skills disable planman
 /skills reload
 ```
 
@@ -140,18 +141,18 @@ Copy the hooks configuration to your project:
 
 ```bash
 # Copy settings.json (merges with existing settings)
-cp /path/to/planning-with-files/.gemini/settings.json .gemini/settings.json
+cp /path/to/planman/.gemini/settings.json .gemini/settings.json
 
 # Copy hook scripts
-cp -r /path/to/planning-with-files/.gemini/hooks .gemini/hooks
+cp -r /path/to/planman/.gemini/hooks .gemini/hooks
 ```
 
 Or for user-level hooks:
 
 ```bash
 # Copy to user settings (applies to all projects)
-cp /path/to/planning-with-files/.gemini/settings.json ~/.gemini/settings.json
-cp -r /path/to/planning-with-files/.gemini/hooks ~/.gemini/hooks
+cp /path/to/planman/.gemini/settings.json ~/.gemini/settings.json
+cp -r /path/to/planman/.gemini/hooks ~/.gemini/hooks
 ```
 
 > **Note:** If you already have a `settings.json`, merge the `"hooks"` key manually.
@@ -166,7 +167,9 @@ cp -r /path/to/planning-with-files/.gemini/hooks ~/.gemini/hooks
 4. **Instructions Loaded**: Full SKILL.md content is added to context
 5. **Execution**: BeforeAgent re-injects `task_plan.md` context each user turn; AfterTool reminds the agent to record progress after file changes
 
-## Skill Structure
+## Historical Gemini Mirror Structure
+
+The `.gemini/` mirror below retains its former skill ID for existing installs; new installations should use the canonical `.agents/skills/planman/` path described above.
 
 ```
 .gemini/
@@ -201,7 +204,7 @@ If you use both Gemini CLI and Claude Code, you can share skills:
 ln -s ~/.claude/skills ~/.gemini/skills
 
 # Or copy between them
-cp -r ~/.claude/skills/planning-with-files ~/.gemini/skills/
+cp -r ~/.claude/skills/planman ~/.gemini/skills/
 ```
 
 ## Troubleshooting
@@ -215,15 +218,15 @@ cp -r ~/.claude/skills/planning-with-files ~/.gemini/skills/
 ### Skill not activating
 
 - Make sure your task description matches the skill's purpose
-- Try manually enabling: `/skills enable planning-with-files`
+- Try manually enabling: `/skills enable planman`
 
 ### Path issues on Windows
 
 Use PowerShell:
 
 ```powershell
-# Copy to user skills
-Copy-Item -Recurse -Path ".\.gemini\skills\planning-with-files" -Destination "$env:USERPROFILE\.gemini\skills\"
+# Copy the canonical skill from the repository to Gemini's user skills
+Copy-Item -Recurse -Path ".\.agents\skills\planman" -Destination "$env:USERPROFILE\.gemini\skills\"
 ```
 
 ## Resources

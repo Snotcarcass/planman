@@ -223,6 +223,10 @@ fi
 # --- [5] install surfaces ----------------------------------------------------
 FOUND_SURFACE=0
 for s in \
+    ".claude/skills/planman" \
+    "${HOME:-}/.claude/skills/planman" \
+    ".agents/skills/planman" \
+    "${HOME:-}/.agents/skills/planman" \
     ".claude/skills/planning-with-files" \
     "${HOME:-}/.claude/skills/planning-with-files" \
     ".agents/skills/planning-with-files" \

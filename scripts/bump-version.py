@@ -11,12 +11,14 @@ Run before tagging a release:
     python scripts/bump-version.py 2.37.0
     python scripts/bump-version.py 2.37.0 --dry-run
 
-Maintained targets (22 entries: 21 tracked files plus optional local staging):
-    skills/planning-with-files/SKILL.md            (canonical)
+Maintained targets (24 configured entries, including optional local staging):
+    skills/planman/SKILL.md                       (canonical)
     skills/i18n/planning-with-files-{ar,de,es,zh,zht}/SKILL.md
     .{codebuddy,codex,cursor,factory,hermes,mastracode,opencode}/skills/planning-with-files/SKILL.md
-    .agents/skills/planning-with-files/SKILL.md    (Agent Skills standard layout)
-    .pi/skills/planning-with-files/SKILL.md        (canonical npm skill)
+    .agents/skills/planman/SKILL.md               (Agent Skills standard layout)
+    skills/planning-with-files/SKILL.md           (legacy skill-name alias)
+    .agents/skills/planning-with-files/SKILL.md   (legacy standard-path alias)
+    .pi/skills/planning-with-files/SKILL.md        (legacy npm skill alias)
     clawhub-upload/SKILL.md                        (gitignored; bumped when present)
     .claude-plugin/plugin.json
     .claude-plugin/marketplace.json
@@ -43,6 +45,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # (path relative to repo root, kind)
 # kind: "skill_md", "plugin_json", "marketplace_json", "citation_cff"
 PARITY_FILES = [
+    ("skills/planman/SKILL.md", "skill_md"),
     ("skills/planning-with-files/SKILL.md", "skill_md"),
     ("skills/i18n/planning-with-files-ar/SKILL.md", "skill_md"),
     ("skills/i18n/planning-with-files-de/SKILL.md", "skill_md"),
@@ -56,6 +59,7 @@ PARITY_FILES = [
     (".hermes/skills/planning-with-files/SKILL.md", "skill_md"),
     (".mastracode/skills/planning-with-files/SKILL.md", "skill_md"),
     (".opencode/skills/planning-with-files/SKILL.md", "skill_md"),
+    (".agents/skills/planman/SKILL.md", "skill_md"),
     (".agents/skills/planning-with-files/SKILL.md", "skill_md"),
     (".pi/skills/planning-with-files/SKILL.md", "skill_md"),
     ("clawhub-upload/SKILL.md", "skill_md"),

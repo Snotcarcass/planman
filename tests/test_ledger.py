@@ -1,6 +1,6 @@
 """Tests for the v3 run-ledger scripts (architecture C3 / C4).
 
-Covers three scripts under skills/planning-with-files/scripts/:
+Covers three scripts under skills/planman/scripts/:
   * ledger-append.sh  — append one structured JSON line per entry, monotonic
     tick across agents, event allowlist, summary truncated at 200 chars.
   * ledger-summary.sh — fixed-shape, cache-stable summary with NO timestamps;
@@ -9,7 +9,7 @@ Covers three scripts under skills/planning-with-files/scripts/:
     ONLY the target phase Status line, exits nonzero on a missing phase.
 
 These scripts resolve siblings (resolve-plan-dir.sh) via their own dir, so we
-invoke them from skills/planning-with-files/scripts/.
+invoke them from skills/planman/scripts/.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = REPO_ROOT / "skills" / "planning-with-files" / "scripts"
+SCRIPTS_DIR = REPO_ROOT / "skills" / "planman" / "scripts"
 LEDGER_APPEND = SCRIPTS_DIR / "ledger-append.sh"
 LEDGER_SUMMARY = SCRIPTS_DIR / "ledger-summary.sh"
 PHASE_STATUS = SCRIPTS_DIR / "phase-status.sh"

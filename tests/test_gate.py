@@ -18,7 +18,7 @@ is a single line of JSON on stdout: {"decision":"block","reason":"..."}. These
 tests parse that JSON to confirm it is well formed, and assert that every
 non-block branch emits NO decision JSON.
 
-The v3 scripts live only under skills/planning-with-files/scripts/; check-complete
+The v3 scripts live only under skills/planman/scripts/; check-complete
 resolves its siblings (resolve-plan-dir.sh) via its own dir, so we invoke it from
 there.
 """
@@ -34,7 +34,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = REPO_ROOT / "skills" / "planning-with-files" / "scripts"
+SCRIPTS_DIR = REPO_ROOT / "skills" / "planman" / "scripts"
 CHECK_COMPLETE = SCRIPTS_DIR / "check-complete.sh"
 CHECK_COMPLETE_PS1 = SCRIPTS_DIR / "check-complete.ps1"
 

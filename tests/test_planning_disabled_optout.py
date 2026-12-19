@@ -192,10 +192,10 @@ class PlanningDisabledOptOutTests(unittest.TestCase):
         expected = {
             REPO / "scripts" / "check-complete.sh",
             REPO / "scripts" / "check-complete.ps1",
-            REPO / "skills" / "planning-with-files" / "scripts" / "check-complete.sh",
-            REPO / "skills" / "planning-with-files" / "scripts" / "check-complete.ps1",
-            REPO / ".agents" / "skills" / "planning-with-files" / "scripts" / "check-complete.sh",
-            REPO / ".agents" / "skills" / "planning-with-files" / "scripts" / "check-complete.ps1",
+            REPO / "skills" / "planman" / "scripts" / "check-complete.sh",
+            REPO / "skills" / "planman" / "scripts" / "check-complete.ps1",
+            REPO / ".agents" / "skills" / "planman" / "scripts" / "check-complete.sh",
+            REPO / ".agents" / "skills" / "planman" / "scripts" / "check-complete.ps1",
         }
         self.assertLessEqual(expected, set(copies))
         for copy in copies:

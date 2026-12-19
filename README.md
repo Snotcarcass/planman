@@ -1,5 +1,5 @@
 <div align="center">
-<img src="media/pwf-winter.webp" alt="Planning with Files. Snow on task_plan.md, findings.md and progress.md" width="100%">
+<img src="media/pwf-winter.webp" alt="Planman. Snow on task_plan.md, findings.md and progress.md" width="100%">
 </div>
 
 <br>
@@ -8,7 +8,7 @@
   &nbsp;&nbsp;&nbsp;<a href="https://trendshift.io/repositories/17191" title="Trendshift: #1 daily across all languages, January 6, 2026"><img src="https://trendshift.io/api/badge/trendshift/repositories/17191/daily" alt="Trendshift: #1 Repository of the Day across all languages" width="250" height="55" align="middle"></a>
 </div>
 
-<h1 align="center">Planning with Files for AI coding agents</h1>
+<h1 align="center">Planman for AI coding agents</h1>
 
 <p align="center">
   Give Claude Code, Codex or your coding agent a project plan it can reopen after a context reset.
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="/planning-with-files/releases/tag/v3.33.0"><strong>New in v3.33.0</strong></a> · <a href="docs/hermes.md#track-additional-write-tools">Hermes write reminders</a> · <a href="examples/file-only-recovery/reports/hermes-cli-v1.0.4/README.md">Six recovery trials</a> ·
+  <a href="/planman/releases/tag/v3.33.0"><strong>New in v3.33.0</strong></a> · <a href="docs/hermes.md#track-additional-write-tools">Hermes write reminders</a> · <a href="examples/file-only-recovery/reports/hermes-cli-v1.0.4/README.md">Six recovery trials</a> ·
   <a href="examples/check-handoff/README.md">Try the verification handoff</a>
 </p>
 
@@ -34,11 +34,11 @@
 <tr>
 <!-- sponsor:v-api:start -->
 <td width="50%" valign="top"><a name="v-api"></a><strong>V-API</strong><br>
-<a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/v-api-sponsor.png" width="320" alt="gpt.ge — 650+ models. One API key."></a><br>
+<a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files"><img src="https://raw.githubusercontent.com/Snotcarcass/planman/main/media/v-api-sponsor.png" width="320" alt="gpt.ge — 650+ models. One API key."></a><br>
 <sub><strong><a href="https://gpt.ge/signup?aff=OjoU&from=planning-with-files">gpt.ge</a></strong> · Connect your coding agent to GPT, Claude, and Gemini. Pay as you go.</sub></td>
 <!-- sponsor:v-api:end -->
 <!-- sponsor:proxy-seller:start -->
-<td width="50%" valign="top"><a href="https://proxy-seller.com/?partner=018DD81930B54142"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/proxy-seller-logo.png" alt="Proxy-Seller logo" width="32"></a><br>
+<td width="50%" valign="top"><a href="https://proxy-seller.com/?partner=018DD81930B54142"><img src="https://raw.githubusercontent.com/Snotcarcass/planman/main/media/proxy-seller-logo.png" alt="Proxy-Seller logo" width="32"></a><br>
 Proxy-Seller provides residential, ISP, datacenter IPv4/IPv6, and mobile proxies for scraping, automation, GEO-specific workflows, and data collection.<br>
 Use promo code <strong>PWF15</strong> for 15% off and <a href="https://proxy-seller.com/?partner=018DD81930B54142">get&nbsp;started</a>. <em>Ad&nbsp;·&nbsp;Affiliate&nbsp;links</em></td>
 <!-- sponsor:proxy-seller:end -->
@@ -46,19 +46,19 @@ Use promo code <strong>PWF15</strong> for 15% off and <a href="https://proxy-sel
 <tr>
 <!-- sponsor:rapidproxy:start -->
 <td width="50%" valign="top"><a name="rapidproxy"></a><strong>RapidProxy</strong><br>
-<a href="https://www.rapidproxy.io/?ref=hma"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/rapidproxy-sponsor.webp" width="216" alt="RapidProxy residential proxies"></a><br>
+<a href="https://www.rapidproxy.io/?ref=hma"><img src="https://raw.githubusercontent.com/Snotcarcass/planman/main/media/rapidproxy-sponsor.webp" width="216" alt="RapidProxy residential proxies"></a><br>
 <sub>90M+ residential IPs across 195+ countries, with sticky and rotating sessions, HTTP(S)/SOCKS5, flexible geo-targeting, and non-expiring traffic.</sub><br>
 <a href="https://www.rapidproxy.io/?ref=hma">Try RapidProxy</a> with code <strong>RAPID10</strong> for 10% off.</td>
 <!-- sponsor:rapidproxy:end -->
 <!-- sponsor:byteful:start -->
 <td width="50%" align="center" valign="top"><a name="byteful"></a>
-<a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/byteful-sponsor.png" width="360" alt="Byteful proxy services"></a><br>
+<a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship"><img src="https://raw.githubusercontent.com/Snotcarcass/planman/main/media/byteful-sponsor.png" width="360" alt="Byteful proxy services"></a><br>
 <a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code PWF10: 10% off residential proxies.</td>
 <!-- sponsor:byteful:end -->
 </tr>
 <tr>
 <!-- oss-support:neon:start -->
-<td width="50%" valign="top"><div align="center"><a href="https://neon.com"><img src="https://raw.githubusercontent.com/Snotcarcass/planning-with-files/master/media/neon-logo.svg" alt="Neon" width="96"></a></div>
+<td width="50%" valign="top"><div align="center"><a href="https://neon.com"><img src="https://raw.githubusercontent.com/Snotcarcass/planman/main/media/neon-logo.svg" alt="Neon" width="96"></a></div>
 Infrastructure credits from the Neon Open Source Program.</td>
 <!-- oss-support:neon:end -->
 <!-- oss-support:coderabbit:start -->
@@ -73,21 +73,23 @@ OSS code review support: <a href="https://www.coderabbit.ai/oss">CodeRabbit’s 
 
 The three project files are <code>task_plan.md</code>, <code>findings.md</code>, and <code>progress.md</code>. When lifecycle hooks are active, they bring selected planning context back into the session. Automatic recovery reads project files only. Reading records from past sessions in the same project requires an explicit catchup mode.
 
+Planman is the canonical skill name. The former <code>planning-with-files</code> skill ID remains available as a self-contained compatibility alias for existing installs.
+
 The skill works across 60+ agents through the Agent Skills standard. Native integrations include Claude Code, Codex CLI, Qoder CLI, Pi, Hermes Agent, OpenCode, and DeepSeek Harness.
 
 <p align="center">
-  <a href="https://skills.sh/othmanadi/planning-with-files" title="Installs across this repository on skills.sh"><img src="https://skills.sh/b/othmanadi/planning-with-files" alt="Repository installs on skills.sh"></a>
-  <a href="/planning-with-files"><img src="https://img.shields.io/github/stars/Snotcarcass/planning-with-files?style=flat&amp;color=yellow" alt="GitHub stars"></a>
-  <a href="/planning-with-files/actions/workflows/tests.yml?query=branch%3Amaster"><img src="/planning-with-files/actions/workflows/tests.yml/badge.svg?branch=master" alt="Test status on master"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Snotcarcass/planning-with-files?style=flat" alt="MIT license"></a>
+  <a href="https://skills.sh/snotcarcass/planman" title="Installs across this repository on skills.sh"><img src="https://skills.sh/b/snotcarcass/planman" alt="Repository installs on skills.sh"></a>
+  <a href="/planman"><img src="https://img.shields.io/github/stars/Snotcarcass/planman?style=flat&amp;color=yellow" alt="GitHub stars"></a>
+  <a href="/planman/actions/workflows/tests.yml?query=branch%3Amaster"><img src="/planman/actions/workflows/tests.yml/badge.svg?branch=master" alt="Test status on master"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Snotcarcass/planman?style=flat" alt="MIT license"></a>
 </p>
 
 <p align="center">
   <a href="#readme-nav-long-running">Long-running tasks</a> ·
   <a href="#readme-nav-hosts">First-class hosts</a> ·
   <a href="docs/installation.md">Full installation guide</a> ·
-  <a href="/planning-with-files/releases/latest">Latest release (v3.33.0)</a> ·
-  <a href="/planning-with-files/pulls?q=is%3Apr+is%3Amerged">Merged pull requests</a>
+  <a href="/planman/releases/latest">Latest release (v3.33.0)</a> ·
+  <a href="/planman/pulls?q=is%3Apr+is%3Amerged">Merged pull requests</a>
 </p>
 
 ## Contributors
@@ -219,13 +221,21 @@ Code, documentation, and issue contributors. Select a portrait to open a GitHub 
 
 ## Quick Install
 
+Install the canonical Planman skill:
+
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
 
-Ask your agent to use Planning with Files for a task. When you return, ask it to open the same plan, identify the last check that still applies and tell you the next step.
+The previous skill name remains available as a compatibility alias:
 
-With the **Claude Code plugin**, start or resume with `/planning-with-files:plan`. Check progress with `/planning-with-files:status`. The standalone skill uses the same files without the plugin commands.
+```bash
+npx skills add Snotcarcass/planman --skill planning-with-files -g
+```
+
+Ask your agent to use Planman for a task. When you return, ask it to open the same plan, identify the last check that still applies and tell you the next step.
+
+With the **Planman Claude Code plugin**, start or resume with `/planman:plan`. Check progress with `/planman:status`. The legacy `/planning-with-files:...` skill name remains available for existing installs; the standalone skill uses the same files without plugin commands.
 
 [Installation by host](docs/installation.md) · [Command guide](#commands) · [Try a context reset](examples/file-only-recovery/README.md)
 
@@ -296,34 +306,34 @@ The three files build on [Manus’s approach to context engineering](https://man
 
 **🇸🇦 العربية / Arabic**
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files-ar -g
+npx skills add Snotcarcass/planman --skill planning-with-files-ar -g
 ```
 
 **🇩🇪 Deutsch / German**
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files-de -g
+npx skills add Snotcarcass/planman --skill planning-with-files-de -g
 ```
 
 **🇪🇸 Español / Spanish**
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files-es -g
+npx skills add Snotcarcass/planman --skill planning-with-files-es -g
 ```
 
 **🇨🇳 中文版 / Chinese (Simplified)**
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files-zh -g
+npx skills add Snotcarcass/planman --skill planning-with-files-zh -g
 ```
 
 **🇹🇼 正體中文版 / Chinese (Traditional)**
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files-zht -g
+npx skills add Snotcarcass/planman --skill planning-with-files-zht -g
 ```
 
 These are real translations, not an English body with a translated description: the SKILL.md prose, the templates, and the user-facing output of `check-complete`, `init-session` and `session-catchup` are all localized. Use the phase headings and status fields in your chosen template. The completion checker reads statuses from those phase blocks and skips examples and notes outside them.
 
 Since v3.10.0 the variants also ship the full script surface: attestation, the Stop gate, the ledger, phase status and plan-doctor used to be canonical-only, which quietly made every non-English install a subset install. Full details, including what changed on the plugin route in v3.11.0, are in [docs/languages.md](docs/languages.md).
 
-They live under `skills/i18n/`, one directory deeper than the canonical skill. The install commands above are unchanged, because `npx skills add` resolves `--skill` by skill name across the whole repository. The Claude Code plugin scan reads `skills/*/SKILL.md` without recursing, so the plugin route registers the canonical skill alone and no longer carries five extra descriptions in every session's system prompt. On that route the `/plan-ar`, `/plan-de`, `/plan-es`, `/plan-zh` and `/plan-zht` commands read the translated skill from disk instead of invoking it by name.
+They live under `skills/i18n/`, one directory deeper than the canonical skill. The install commands above are unchanged, because `npx skills add` resolves `--skill` by skill name across the whole repository. The Claude Code plugin scan reads `skills/*/SKILL.md` without recursing, so the plugin route registers Planman and the `planning-with-files` compatibility alias, but does not load the five translations into every session's system prompt. On that route the `/plan-ar`, `/plan-de`, `/plan-es`, `/plan-zh` and `/plan-zht` commands read the translated skill from disk instead of invoking it by name.
 
 </details>
 
@@ -361,7 +371,7 @@ They live under `skills/i18n/`, one directory deeper than the canonical skill. T
 | Kilocode | [Kilocode Setup](docs/kilocode.md) | `.kilocode/skills/` ([docs](https://kilo.ai/docs/agent-behavior/skills)) |
 | AdaL CLI (Sylph AI) | [AdaL Setup](docs/adal.md) | `.adal/skills/` ([docs](https://docs.sylph.ai/features/plugins-and-skills)) |
 
-> **Note:** If your IDE uses the legacy Rules system instead of Skills, see the [`legacy-rules-support`](/planning-with-files/tree/legacy-rules-support) branch.
+> **Note:** If your IDE uses the legacy Rules system instead of Skills, see the [`legacy-rules-support`](/planman/tree/legacy-rules-support) branch.
 
 </details>
 
@@ -370,7 +380,7 @@ They live under `skills/i18n/`, one directory deeper than the canonical skill. T
 
 | Runtime | Status | Guide | Notes |
 |---------|--------|-------|-------|
-| BoxLite | ✅ Documented | [BoxLite Setup](docs/boxlite.md) | Run Claude Code + planning-with-files inside hardware-isolated micro-VMs |
+| BoxLite | ✅ Documented | [BoxLite Setup](docs/boxlite.md) | Run Claude Code + Planman inside hardware-isolated micro-VMs |
 
 > BoxLite is a sandbox runtime, not an IDE. Skills load via [ClaudeBox](https://github.com/boxlite-ai/claudebox), BoxLite's official Claude Code integration layer.
 
@@ -386,9 +396,9 @@ They live under `skills/i18n/`, one directory deeper than the canonical skill. T
 
 The plan lives on disk in `task_plan.md`, `findings.md`, and `progress.md`, not only in the context window. At the start of each turn the `UserPromptSubmit` hook re-injects selected active-plan context, and after a `/clear` or a new session the skill re-reads project files from disk. This automatic path does not inspect agent transcript stores.
 
-### What is the difference between planning-with-files and an agent memory tool?
+### What is the difference between Planman and an agent memory tool?
 
-Agent memory tools (vector stores, knowledge graphs) help an agent recall facts from past sessions. planning-with-files manages active execution state: the phases, status, dependencies, and completion check for the task the agent is working on right now. The problem it solves is planning continuity, not retrieval, and the two are complementary.
+Agent memory tools (vector stores, knowledge graphs) help an agent recall facts from past sessions. Planman manages active execution state: the phases, status, dependencies, and completion check for the task the agent is working on right now. The problem it solves is planning continuity, not retrieval, and the two are complementary.
 
 ### How does this prevent context rot?
 
@@ -396,7 +406,7 @@ Context rot is the drift that sets in as the context window fills and earlier in
 
 ### Which coding agents does this work with?
 
-Claude Code, OpenAI Codex CLI, Cursor, GitHub Copilot, Kiro, OpenCode, Continue, Pi, Hermes Agent, CodeBuddy, Factory, Mastra, and 70+ others via the SKILL.md open standard (the `npx skills` installer alone targets 71 agents). Since v3.7.0 the repo also ships the cross-tool `.agents/skills/planning-with-files/` layout in-tree, so tools that read the Agent Skills standard path natively (Zed, Amp, Warp, Devin, Antigravity, Gemini CLI, Cursor) discover the current skill from a plain `git clone` with no per-tool setup. Installation is one command; see [Quick Install](#quick-install) above.
+Claude Code, OpenAI Codex CLI, Cursor, GitHub Copilot, Kiro, OpenCode, Continue, Pi, Hermes Agent, CodeBuddy, Factory, Mastra, and 70+ others via the SKILL.md open standard (the `npx skills` installer alone targets 71 agents). Since v3.7.0 the repo also ships the cross-tool `.agents/skills/planman/` layout in-tree, so tools that read the Agent Skills standard path natively (Zed, Amp, Warp, Devin, Antigravity, Gemini CLI, Cursor) discover the current skill from a plain `git clone` with no per-tool setup. Installation is one command; see [Quick Install](#quick-install) above.
 
 ### How does this work with Claude Code's plan mode?
 
@@ -452,7 +462,7 @@ One hook fire measures 289ms wall-clock since the v3.6.0 optimization, down from
 | [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench) | Bundles planning-with-files v2.1.2 in its organize-messy-files benchmark task ([snapshot](https://github.com/benchflow-ai/skillsbench/blob/f860ecf02ef53412a030f8661c83d644b739ff01/tasks/organize-messy-files/environment/skills/planning-with-files/SKILL.md)) |
 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Cross-agent skill collection shipping an adapted planning-with-files copy, originally imported at v2.1.2 ([import](https://github.com/sickn33/agentic-awesome-skills/blob/7f46ed8ca119949ad3b406bc85e727db84ee6ece/skills/planning-with-files/SKILL.md)) |
 
-*Built something? [Open an issue](/planning-with-files/issues) to get listed!*
+*Built something? [Open an issue](/planman/issues) to get listed!*
 
 Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBUTORS.md).
 
@@ -580,7 +590,7 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 | **v2.7.0** | Gemini CLI support |
 | **v2.2.0** | Session recovery, Windows PowerShell, OS-aware hooks |
 
-[View all releases](/planning-with-files/releases) · [CHANGELOG](CHANGELOG.md)
+[View all releases](/planman/releases) · [CHANGELOG](CHANGELOG.md)
 
 > Parallel plan isolation (`.planning/YYYY-MM-DD-slug/` directories) and Codex session isolation shipped in v2.36.0. The `experimental/isolated-planning` branch was the earlier prototype; master is now the canonical location.
 
@@ -609,23 +619,27 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 **Claude Code, plugin route** (ships everything: skill, hooks, slash commands):
 
 ```
-/plugin marketplace add Snotcarcass/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
+
+The marketplace/plugin identifier remains `planning-with-files` for compatibility with existing installs.
 
 **Every other agent**, one line, 60+ agents via the [Agent Skills](https://agentskills.io) standard:
 
 ```bash
-npx skills add Snotcarcass/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
 
-**npm**, to pin an exact version into a project or vendor it:
+Use `--skill planning-with-files` instead to select the legacy alias.
+
+**npm**, to pin the currently published package into a project or vendor it:
 
 ```bash
 npm install planning-with-files
 ```
 
-The package carries `SKILL.md`, `scripts/` and `templates/`, so this is the route for locking a version into a repo's dependencies or copying the skill in yourself. It does not register hooks on its own.
+The published npm package retains the historical `planning-with-files` name. It carries `SKILL.md`, `scripts/` and `templates/`, so this is the route for locking a version into a repo's dependencies or copying the compatibility bundle yourself. It does not register hooks on its own.
 
 **Pi Coding Agent**, same npm package, wired up for you (skill, extension, status bar):
 
@@ -636,8 +650,8 @@ pi install npm:planning-with-files
 **Hermes Agent** (Nous Research), native plugin plus skill bundle, CLI and Desktop:
 
 ```bash
-hermes skills install Snotcarcass/planning-with-files/.hermes/skills/planning-with-files --yes
-hermes plugins install Snotcarcass/planning-with-files/.hermes/plugins/planning-with-files
+hermes skills install Snotcarcass/planman/.hermes/skills/planning-with-files --yes
+hermes plugins install Snotcarcass/planman/.hermes/plugins/planning-with-files
 hermes plugins enable planning-with-files
 ```
 
@@ -675,10 +689,10 @@ What each route actually ships:
 
 Skill-route installs can end up silently hook-less (project trust not accepted, or frontmatter hooks not registering on project-level installs). The hooks are the differentiating mechanism, so if they matter to you, use the plugin route, then verify with `/plan-doctor`. Full matrix and the two silent killers: [docs/installation.md](docs/installation.md#what-each-install-route-actually-ships).
 
-Install acting up? Open your agent and say: *"Read docs/installation.md and docs/troubleshooting.md from Snotcarcass/planning-with-files and fix my install."* Then run `/plan-doctor`.
+Install acting up? Open your agent and say: *"Read docs/installation.md and docs/troubleshooting.md from Snotcarcass/planman and fix my install."* Then run `/plan-doctor`.
 
 
-Hermes needs its skill bundle from `.hermes/skills/planning-with-files` (`hermes skills install Snotcarcass/planning-with-files/.hermes/skills/planning-with-files --yes`); OpenCode and DeepSeek Harness read the skill that `npx skills add ... -g` places in `~/.agents/skills/`. Each host's own `/plan` command is never shadowed.
+Hermes needs its skill bundle from `.hermes/skills/planning-with-files` (`hermes skills install Snotcarcass/planman/.hermes/skills/planning-with-files --yes`); OpenCode and DeepSeek Harness read the skill that `npx skills add ... -g` places in `~/.agents/skills/`. Each host's own `/plan` command is never shadowed.
 
 
 
@@ -692,7 +706,7 @@ One skill, three integration tiers. Know what your agent gets before you install
 |------|-----------|--------------|
 | **Enhanced** (hooks + lifecycle automation) | Claude Code, Qoder CLI, Cursor, GitHub Copilot, Mastra Code, Gemini CLI, Kiro, Codex, Hermes Agent, CodeBuddy, Factory Droid, OpenCode, DeepSeek Harness | Plan injection every turn (Cursor: at session start), progress reminders, completion check |
 | **Standard Agent Skills** | Continue, Pi, OpenClaw, Autohand Code, Antigravity, Kilocode, AdaL CLI | SKILL.md discovery via `npx skills add`; the pattern without lifecycle hooks |
-| **Agent Skills standard path** (in-tree since v3.7.0) | Zed, Amp, Warp, Devin, Antigravity, Gemini CLI, Cursor | `.agents/skills/planning-with-files/` discovered from a plain `git clone`, no per-tool setup |
+| **Agent Skills standard path** (in-tree since v3.7.0) | Zed, Amp, Warp, Devin, Antigravity, Gemini CLI, Cursor | `.agents/skills/planman/` discovered from a plain `git clone`; the former `.agents/skills/planning-with-files/` name remains an alias |
 
 Per-platform setup guides, discovery paths and sandbox runtimes are in the collapsible sections below [First-class hosts: native plugins](#first-class-hosts-native-plugins).
 
@@ -712,11 +726,11 @@ Per-platform setup guides, discovery paths and sandbox runtimes are in the colla
 - **Stall-aware gate.** The completion gate compares completed and in-progress phase counts, `progress.md` lines, and total worker-ledger lines. An unchanged fingerprint allows the stop, even when file timestamps change.
 - **One plan, many hosts.** Claude Code, Codex, Pi, Hermes and OpenCode read the same files, the same `.attestation` and the same gate counters, so a plan can be handed from one agent to another mid-run.
 
-The contract and the `.mode` tokens are specified in the skill itself ([SKILL.md, Autonomous and Gated Modes](skills/planning-with-files/SKILL.md#autonomous-and-gated-modes-v3)) and in [docs/long-running-agent-tasks.md](docs/long-running-agent-tasks.md).
+The contract and the `.mode` tokens are specified in the skill itself ([SKILL.md, Autonomous and Gated Modes](skills/planman/SKILL.md#autonomous-and-gated-modes-v3)) and in [docs/long-running-agent-tasks.md](docs/long-running-agent-tasks.md).
 
 To find a saved plan, run the installed `scripts/set-active-plan.sh --list` helper from your project directory, or `scripts/set-active-plan.ps1 -List` in PowerShell. It lists named plans under that project's `.planning/` directory, with phase counts for the shipped English and translated templates. `[active]` marks the shared default pointer. Listing does not select a plan or attach a session; use the displayed ID as `PLAN_ID` before starting a concurrent task. Kiro's separate `.kiro/plan` layout is not part of this inventory.
 
-For agent-readable paths and state, add `--json` (PowerShell: `-Json`). The read-only response includes root and named triplets, missing/unreadable files, phase parse status, and the shared default separately from process-visible selection. Results are paged and capped at 16 KiB; this query does not run during ordinary activation. See the [inventory schema and worker handoff](skills/planning-with-files/plan-inventory.md).
+For agent-readable paths and state, add `--json` (PowerShell: `-Json`). The read-only response includes root and named triplets, missing/unreadable files, phase parse status, and the shared default separately from process-visible selection. Results are paged and capped at 16 KiB; this query does not run during ordinary activation. See the [inventory schema and worker handoff](skills/planman/plan-inventory.md).
 
 To set a finished named plan aside, run `set-active-plan.sh --archive <id>` (PowerShell: `-Archive <id>`). It previews the move to `.planning/.archive/<id>/`; `--yes` (`-Yes`) applies it. `--restore <id>` previews the move back and applies it with `--yes` the same way. Nothing is deleted and nothing is archived automatically. Once one named plan remains, hooks select it again without `PLAN_ID`. `--list --archived` shows archived plans.
 
@@ -725,7 +739,7 @@ To set a finished named plan aside, run `set-active-plan.sh --archive <id>` (Pow
 The agent stops at the first rung that applies:
 
 ```
-1. Starting work with planning-with-files? → create the three files first
+1. Starting work with Planman? → create the three files first
 2. Learned something?                     → append it to findings.md
 3. Did something?                         → log it in progress.md
 4. Phase done?                            → check it off in task_plan.md
@@ -761,21 +775,21 @@ Maintainer depth (hook architecture, dispatcher layout, parity tooling) lives in
 
 ## Commands
 
-Start with `/planning-with-files:plan` and `/planning-with-files:status` on the Claude Code plugin. The short forms below are autocomplete hints. Use the full command if a host or personal shortcut uses the same name.
+Start with `/planman:plan` and `/planman:status` on the Planman Claude Code plugin. The short forms below are autocomplete hints. Use the full command if a host or personal shortcut uses the same name.
 
 | Command | Autocomplete | What you get |
 |---------|--------------|--------------|
-| `/planning-with-files:plan` | select the plugin entry | Resume the selected plan or initialize a new task |
-| `/planning-with-files:pwf` | type `/pwf` | Short alias for `/plan`; `--autonomous` / `--gated` init (v3.0.0+) |
-| `/planning-with-files:status` | select the plugin entry | One-glance report: current phase and phase totals (v2.15.0+) |
-| `/planning-with-files:plan-doctor` | type `/plan-doctor` | Self-check for the failure modes that are silent by design: one PASS/WARN/FAIL line each for resolution, injection, attestation, install surfaces, and per-fire latency (v3.6.0+) |
-| `/planning-with-files:plan-attest` | type `/plan-attest` | Record or inspect a plan digest. A match checks plan bytes only. |
-| `/planning-with-files:plan-goal` | type `/plan-goal` | Prepare a Claude goal tied to the selected plan. Confirm activation in the host. |
-| `/planning-with-files:plan-loop` | type `/plan-loop` | Prepare a guarded check on a schedule. Confirm the job and cancel it separately. |
-| `/planning-with-files:plan-de` | type `/plan-de` | Start planning in German; also `-ar`, `-es`, `-zh`, `-zht` (v2.33.0+) |
-| `/planning-with-files:start` | type `/planning` | Original shortcut, retained for existing workflows |
+| `/planman:plan` | select the plugin entry | Resume the selected plan or initialize a new task |
+| `/planman:pwf` | type `/pwf` | Short alias for `/plan`; `--autonomous` / `--gated` init (v3.0.0+) |
+| `/planman:status` | select the plugin entry | One-glance report: current phase and phase totals (v2.15.0+) |
+| `/planman:plan-doctor` | type `/plan-doctor` | Self-check for the failure modes that are silent by design: one PASS/WARN/FAIL line each for resolution, injection, attestation, install surfaces, and per-fire latency (v3.6.0+) |
+| `/planman:plan-attest` | type `/plan-attest` | Record or inspect a plan digest. A match checks plan bytes only. |
+| `/planman:plan-goal` | type `/plan-goal` | Prepare a Claude goal tied to the selected plan. Confirm activation in the host. |
+| `/planman:plan-loop` | type `/plan-loop` | Prepare a guarded check on a schedule. Confirm the job and cancel it separately. |
+| `/planman:plan-de` | type `/plan-de` | Start planning in German; also `-ar`, `-es`, `-zh`, `-zht` (v2.33.0+) |
+| `/planman:start` | type `/planning` | Original shortcut, retained for existing workflows |
 
-Typing `/plan` prefix-matches every `plan*` command in autocomplete; `/planning-with-files:status` autocompletes as `/status` (the older `/plan:status` label predates the rename).
+Typing `/plan` prefix-matches every `plan*` command in autocomplete; `/planman:status` autocompletes as `/status` (the older `/plan:status` label predates the rename). Existing installs can continue to use the `/planning-with-files:<verb>` alias.
 
 
 ### <strong>Pi, OpenCode, Hermes and DeepSeek Harness commands, and command names per host</strong>
@@ -827,14 +841,14 @@ The DSH plugin registers these in-session commands, typed with no prefix. `/plan
 
 | Platform | You type | Examples |
 |----------|----------|----------|
-| Claude Code | `/planning-with-files:<verb>`, autocompletes from the short form | `/plan`, `/pwf`, `/plan-attest`, `/plan-de` |
+| Claude Code | `/planman:<verb>`, autocompletes from the short form | `/plan`, `/pwf`, `/plan-attest`, `/plan-de` (legacy alias: `/planning-with-files:<verb>`) |
 | Pi | bare form, no prefix | `/plan-status`, `/plan-execute`, `/plan-goal` |
 | Hermes Agent | bare form, no prefix | `/pwf`, `/pwf-status`, `/plan-status` |
 | OpenCode | bare form, no prefix | `/pwf`, `/pwf-status` |
 | DeepSeek Harness | bare form, no prefix | `/pwf`, `/pwf-status` |
 | Continue.dev | `/planning-with-files` | |
 
-On the plugin route the model-invocable SKILL is `planning-with-files:planning-with-files`; the doubled form is the skill id, not a command you type. The five language variants live under `skills/i18n/`, which the plugin scan does not reach, so there is no `planning-with-files:planning-with-files-de` to invoke by name — reach a translation through its `/plan-ar`, `/plan-de`, `/plan-es`, `/plan-zh` or `/plan-zht` command, or install it as its own skill with `npx skills add Snotcarcass/planning-with-files --skill planning-with-files-de -g`, which registers it under its own name. There is no `/pwf-de` and no `/planning-with-files:planning-with-files-goal`; `/pwf` is just a short alias for `/plan`.
+On the plugin route the model-invocable SKILL is `planman:planman`; the doubled form is the skill id, not a command you type. The compatibility alias remains `planning-with-files:planning-with-files`. The five language variants live under `skills/i18n/`, which the plugin scan does not reach, so there is no `planman:planning-with-files-de` to invoke by name. Reach a translation through its `/plan-ar`, `/plan-de`, `/plan-es`, `/plan-zh` or `/plan-zht` command, or install it as its own skill with `npx skills add Snotcarcass/planman --skill planning-with-files-de -g`, which registers it under its own name. There is no `/pwf-de` and no `/planman:planman-goal`; `/pwf` is just a short alias for `/plan`.
 
 
 
@@ -953,7 +967,7 @@ Protocol: the session is hard-stopped at roughly half done, and a fresh session 
   <img src="media/recovery-turns.svg" width="860" alt="Turns to resume after a context wipe, internal benchmark v1: 5.0 with planning-with-files, 13.3 for a raw agent with no planning method">
 </p>
 
-**With the planning files on disk, a resume took 5.0 turns on average; a raw agent took 13.3.** Planning-file recovery plus hook injection put phase state in front of the model before its first tool call, and the same run found no correctness penalty anywhere. This internal v1 used the earlier default transcript catchup; current automatic recovery is file-only and has not been re-benchmarked under the same protocol. Contributors can run that current protocol from [examples/file-only-recovery/](examples/file-only-recovery/README.md). Running the fixture is not a new measurement of the 5.0 or 13.3 figures. An animated summary lives at [docs/benchmark/index.html](docs/benchmark/index.html) ([rendered view](https://htmlpreview.github.io/?/planning-with-files/blob/master/docs/benchmark/index.html)).
+**With the planning files on disk, a resume took 5.0 turns on average; a raw agent took 13.3.** Planning-file recovery plus hook injection put phase state in front of the model before its first tool call, and the same run found no correctness penalty anywhere. This internal v1 used the earlier default transcript catchup; current automatic recovery is file-only and has not been re-benchmarked under the same protocol. Contributors can run that current protocol from [examples/file-only-recovery/](examples/file-only-recovery/README.md). Running the fixture is not a new measurement of the 5.0 or 13.3 figures. An animated summary lives at [docs/benchmark/index.html](docs/benchmark/index.html) ([rendered view](https://htmlpreview.github.io/?/planman/blob/master/docs/benchmark/index.html)).
 
 [Full methodology and results](docs/evals.md) · [Technical write-up](docs/article.md)
 
@@ -965,16 +979,18 @@ What the skill writes into your project is three markdown files (see [the 3-file
 ### <strong>Repository layout</strong>
 
 ```
-planning-with-files/
-├── skills/planning-with-files/   # canonical skill: SKILL.md, scripts/, templates/, reference.md, examples.md
+planman/
+├── skills/planman/               # canonical skill: SKILL.md, scripts/, templates/, reference.md, examples.md
+├── skills/planning-with-files/   # full compatibility alias for the former skill name
 ├── skills/i18n/                  # 5 translated variants: -ar / -de / -es / -zh / -zht
-├── .agents/skills/planning-with-files/   # Agent Skills standard path, full surface (v3.7.0+)
+├── .agents/skills/planman/       # Agent Skills standard path, full surface
+├── .agents/skills/planning-with-files/ # compatibility alias for existing installs
 ├── commands/                     # 13 slash commands (plugin route only)
 ├── scripts/ · templates/        # root-level copies for CLAUDE_PLUGIN_ROOT
 ├── .claude-plugin/               # plugin + marketplace manifests
 ├── .codex/ .cursor/ .github/ .gemini/ .kiro/ .continue/ .pi/
 ├── .codebuddy/ .factory/ .hermes/ .mastracode/ .opencode/   # per-IDE mirrors, parity-locked
-├── .hermes/plugins/planning-with-files/   # native Hermes Agent plugin (tools, /pwf, hooks, gate)
+├── .hermes/plugins/planning-with-files/ # native Hermes Agent plugin (tools, /pwf, hooks, gate)
 ├── .opencode/packages/opencode-planning-with-files/   # native OpenCode plugin (npm)
 ├── .dsh/packages/dsh-planning-with-files/             # native DeepSeek Harness plugin (npm)
 ├── docs/                         # 25+ guides incl. per-platform setup, evals.md, benchmark/
@@ -984,7 +1000,7 @@ planning-with-files/
 └── README.md
 ```
 
-Every release maintains 20 tracked parity targets plus the gitignored ClawHub upload stage when it is present. `scripts/bump-version.py` updates every available target, and CI fails if a tracked variant lags. The npm package's `SKILL.md` is byte-identical to the canonical skill.
+Every release maintains the version-parity targets listed in `scripts/bump-version.py`, plus the gitignored ClawHub upload stage when it is present. The script updates those targets, and CI fails if a tracked variant lags. The npm package keeps its historical `planning-with-files` name and ships the compatibility skill.
 
 
 
@@ -1025,7 +1041,7 @@ MIT License — feel free to use, modify, and distribute.
 
 ## Star History
 
-<a href="https://repostars.dev/?repos=OthmanAdi%2Fplanning-with-files&amp;theme=aurora"><img src="https://wsrv.nl/?url=https%3A%2F%2Frepostars.dev%2Fapi%2Fog%3Frepos%3DOthmanAdi%252Fplanning-with-files%26theme%3Daurora&amp;cy=228&amp;ch=334&amp;maxage=1d" width="100%" alt="Star History Chart" /></a>
+<a href="https://repostars.dev/?repos=Snotcarcass%2Fplanman&amp;theme=aurora"><img src="https://wsrv.nl/?url=https%3A%2F%2Frepostars.dev%2Fapi%2Fog%3Frepos%3DSnotcarcass%252Fplanman%26theme%3Daurora&amp;cy=228&amp;ch=334&amp;maxage=1d" width="100%" alt="Star History Chart" /></a>
 
 ## ClawHub Downloads
 

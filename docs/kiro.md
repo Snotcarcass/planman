@@ -1,6 +1,6 @@
 # Kiro
 
-Use **planning-with-files** with [Kiro](https://kiro.dev): **Agent Skills**, optional **Steering** (created by bootstrap), and on-disk markdown under `.kiro/plan/`.
+Use **Planman** with [Kiro](https://kiro.dev): **Agent Skills**, optional **Steering** (created by bootstrap), and on-disk markdown under `.kiro/plan/`. The Kiro-specific bundle retains its existing `.kiro/skills/planning-with-files/` identifier for compatibility.
 
 Official references:
 
@@ -38,9 +38,9 @@ Design note: **hooks are not installed by default.** Hooks are workspace-wide. T
 ## Install into your project
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 mkdir -p .kiro/skills
-cp -r planning-with-files/.kiro/skills/planning-with-files ./.kiro/skills/
+cp -r planman/.kiro/skills/planning-with-files ./.kiro/skills/
 ```
 
 Then from your **project root**:

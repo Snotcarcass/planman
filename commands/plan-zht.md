@@ -7,7 +7,7 @@ description: "啟動 Manus 風格的檔案規劃。為複雜任務建立 task_pl
 - `$HOME/.claude/skills/planning-with-files-zht/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/i18n/planning-with-files-zht/SKILL.md`
 
-如果兩個路徑都不存在，請調用 planning-with-files:planning-with-files 技能，並繼續以繁體中文工作。
+如果兩個路徑都不存在，請調用 planman:planman 技能（舊別名為 planning-with-files:planning-with-files），並繼續以繁體中文工作。
 
 先還原，再建立。如果設定了 `PWF_PLAN_ROOT`，先驗證它是一個存在的絕對專案根目錄；在讀取或建立任何檔案之前，拒絕無效的根目錄釘選值。否則，專案根目錄就是目前的目錄。以 `sh ${CLAUDE_PLUGIN_ROOT}/scripts/resolve-plan-dir.sh`（PowerShell：`& "$env:CLAUDE_PLUGIN_ROOT\scripts\resolve-plan-dir.ps1"`）解析選定的任務：
 - 輸出一個目錄，表示這就是選定的任務。接續該任務：讀取並保留它的 `task_plan.md`、`findings.md` 和 `progress.md`；絕不覆寫既有的規劃檔案。

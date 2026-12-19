@@ -104,4 +104,4 @@ Second, **unverified skills are a liability**. Publishing a skill with no benchm
 
 ---
 
-Full benchmark: [docs/evals.md](evals.md) · Repo: [github.com/OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files)
+Full benchmark: [docs/evals.md](evals.md) · Repo: [github.com/Snotcarcass/planman](https://github.com/Snotcarcass/planman)

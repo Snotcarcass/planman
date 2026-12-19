@@ -1,4 +1,4 @@
-# skill-lens eval cases for planning-with-files.
+# skill-lens eval cases for the planning-with-files alias.
 #
 # Two cases. Run with and without the skill, five times each:
 #   skill-lens run skills/planning-with-files --baseline none --repeat 5

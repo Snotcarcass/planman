@@ -13,9 +13,9 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = REPO_ROOT / "scripts" / "build-npm-readme.py"
 
-BLOB = "https://github.com/OthmanAdi/planning-with-files/blob/"
-TREE = "https://github.com/OthmanAdi/planning-with-files/tree/"
-RAW = "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/"
+BLOB = "https://github.com/Snotcarcass/planman/blob/"
+TREE = "https://github.com/Snotcarcass/planman/tree/"
+RAW = "https://raw.githubusercontent.com/Snotcarcass/planman/"
 
 SOURCE_FIXTURE = """\
 <img src="media/banner.webp" alt="banner">
@@ -52,6 +52,7 @@ def builder():
 
 
 def test_relative_links_pin_to_package_version(builder) -> None:
+    assert builder.REPO_SLUG == "Snotcarcass/planman"
     out = builder.render(SOURCE_FIXTURE, "3.28.1")
     assert f'src="{RAW}v3.28.1/media/banner.webp"' in out
     assert f"![chart]({RAW}v3.28.1/media/chart.svg)" in out

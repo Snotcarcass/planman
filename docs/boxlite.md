@@ -1,6 +1,6 @@
 # BoxLite Setup
 
-Using planning-with-files inside [BoxLite](https://boxlite.ai) micro-VM sandboxes via [ClaudeBox](https://github.com/boxlite-ai/claudebox).
+Using Planman inside [BoxLite](https://boxlite.ai) micro-VM sandboxes via [ClaudeBox](https://github.com/boxlite-ai/claudebox).
 
 ---
 
@@ -8,7 +8,7 @@ Using planning-with-files inside [BoxLite](https://boxlite.ai) micro-VM sandboxe
 
 BoxLite is a micro-VM sandbox runtime — hardware-isolated, stateful, embeddable as a library with no daemon and no root required. The analogy their team uses is "SQLite for sandboxing": you import it directly into your application and each box gets its own kernel, not just namespaces or containers.
 
-[ClaudeBox](https://github.com/boxlite-ai/claudebox) is BoxLite's official Claude Code integration layer. It runs the Claude Code CLI inside a BoxLite micro-VM with persistent workspaces, optional skills, security policies, and resource limits. planning-with-files loads into ClaudeBox as a Skill object — the skill's SKILL.md and scripts get injected into the VM filesystem at startup, exactly where Claude Code expects to find them.
+[ClaudeBox](https://github.com/boxlite-ai/claudebox) is BoxLite's official Claude Code integration layer. It runs the Claude Code CLI inside a BoxLite micro-VM with persistent workspaces, optional skills, security policies, and resource limits. Planman loads into ClaudeBox as a Skill object — the skill's SKILL.md and scripts get injected into the VM filesystem at startup, exactly where Claude Code expects to find them.
 
 **Why use this combination:**
 - Run untrusted AI-generated code in hardware isolation without touching your host filesystem
@@ -47,7 +47,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 ## Quick Start
 
-The minimal example — planning-with-files inside a BoxLite VM:
+The minimal example — Planman inside a BoxLite VM:
 
 ```python
 import asyncio
@@ -55,13 +55,13 @@ from pathlib import Path
 from claudebox import ClaudeBox, Skill
 
 # Load the SKILL.md content from the installed skill
-SKILL_MD = Path.home() / ".claude" / "skills" / "planning-with-files" / "SKILL.md"
+SKILL_MD = Path.home() / ".claude" / "skills" / "planman" / "SKILL.md"
 
 PLANNING_SKILL = Skill(
-    name="planning-with-files",
+    name="planman",
     description="Manus-style file-based planning with persistent markdown",
     files={
-        "/root/.claude/skills/planning-with-files/SKILL.md": SKILL_MD.read_text()
+        "/root/.claude/skills/planman/SKILL.md": SKILL_MD.read_text()
     }
 )
 
@@ -78,7 +78,7 @@ async def main():
 asyncio.run(main())
 ```
 
-Claude Code finds the skill at `/root/.claude/skills/planning-with-files/SKILL.md` inside the VM. The three planning files (`task_plan.md`, `findings.md`, `progress.md`) are written to the box's working directory and persist across sessions.
+Claude Code finds the skill at `/root/.claude/skills/planman/SKILL.md` inside the VM. The three planning files (`task_plan.md`, `findings.md`, `progress.md`) are written to the box's working directory and persist across sessions.
 
 ---
 
@@ -106,7 +106,7 @@ asyncio.run(main())
 
 ## How Hooks Work Inside the VM
 
-ClaudeBox runs Claude Code CLI natively inside the BoxLite micro-VM. This means planning-with-files hooks execute exactly as they do on your local machine:
+ClaudeBox runs Claude Code CLI natively inside the BoxLite micro-VM. This means Planman hooks execute exactly as they do on your local machine:
 
 | Hook | Trigger | What It Does |
 |------|---------|--------------|
@@ -125,7 +125,7 @@ When your context fills up and you run `/clear`, the skill automatically restore
 ```python
 async with ClaudeBox.reconnect("my-project") as box:
     await box.code(
-        "Read the project planning files. To explicitly aggregate same-project local session records, run: python3 ~/.claude/skills/planning-with-files/scripts/session-catchup.py --metadata $(pwd)"
+        "Read the project planning files. To explicitly aggregate same-project local session records, run: python3 ~/.claude/skills/planman/scripts/session-catchup.py --metadata $(pwd)"
     )
 ```
 
@@ -159,10 +159,10 @@ asyncio.run(main())
 
 ### Skill not activating inside the VM?
 
-The skill file must be at `/root/.claude/skills/planning-with-files/SKILL.md` inside the VM. Verify by injecting a validation step:
+The skill file must be at `/root/.claude/skills/planman/SKILL.md` inside the VM. Verify by injecting a validation step:
 
 ```python
-result = await box.code("ls ~/.claude/skills/planning-with-files/")
+result = await box.code("ls ~/.claude/skills/planman/")
 print(result.response)
 ```
 

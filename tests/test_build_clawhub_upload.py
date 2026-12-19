@@ -24,16 +24,16 @@ def load_builder():
 @pytest.fixture
 def staging_repo(tmp_path: Path, monkeypatch):
     builder = load_builder()
-    canonical = tmp_path / "skills" / "planning-with-files"
+    canonical = tmp_path / "skills" / "planman"
     (canonical / "scripts").mkdir(parents=True)
     (canonical / "templates").mkdir()
-    (canonical / "SKILL.md").write_bytes(b"---\nname: planning-with-files\n---\n")
+    (canonical / "SKILL.md").write_bytes(b"---\nname: planman\n---\n")
     (canonical / "scripts" / "clean.py").write_bytes(b"print('clean')\n")
     (canonical / "templates" / "task_plan.md").write_bytes(b"# Plan\n")
 
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(
-        ["git", "add", "--", "skills/planning-with-files"],
+        ["git", "add", "--", "skills/planman"],
         cwd=tmp_path,
         check=True,
     )

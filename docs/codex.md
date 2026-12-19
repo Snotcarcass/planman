@@ -1,6 +1,6 @@
 # Codex Setup
 
-Using planning-with-files with [OpenAI Codex](https://developers.openai.com/codex/).
+Using Planman with [OpenAI Codex](https://developers.openai.com/codex/).
 
 ---
 
@@ -10,7 +10,7 @@ Codex discovers repository skills from `.agents/skills/` and personal skills fro
 
 This integration includes both:
 
-- `.agents/skills/planning-with-files/` for the canonical standalone skill
+- `.agents/skills/planman/` for the canonical standalone skill (`.agents/skills/planning-with-files/` remains a compatibility alias)
 - `.codex/hooks.json` plus `.codex/hooks/` for lifecycle automation
 - `.codex-plugin/plugin.json` plus `hooks/codex-hooks.json` for a cache-safe plugin package
 
@@ -24,31 +24,31 @@ Hooks are enabled by default in current Codex. A user or administrator can expli
 
 ### Method 1: Workspace Installation (Recommended)
 
-Share the canonical skill and standalone hooks with your team by committing `.agents/skills/planning-with-files/`, the team-safe planning-with-files registrations in `.codex/hooks.json`, and the planning-with-files hook scripts to your repository:
+Share the canonical skill and standalone hooks with your team by committing `.agents/skills/planman/`, the team-safe planning-with-files registrations in `.codex/hooks.json`, and the planning-with-files hook scripts to your repository:
 
 ```bash
 # In your project repository
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy the canonical skill
 mkdir -p .agents/skills
-cp -r /tmp/planning-with-files/.agents/skills/planning-with-files .agents/skills/
+cp -r /tmp/planman/.agents/skills/planman .agents/skills/
 
 # Copy the hook scripts into .codex/hooks/
 mkdir -p .codex/hooks
-cp -r /tmp/planning-with-files/.codex/hooks/. .codex/hooks/
+cp -r /tmp/planman/.codex/hooks/. .codex/hooks/
 
 # Copy hooks.json, or keep an existing one and merge into it
 if [ -e .codex/hooks.json ]; then
   echo "Kept the existing .codex/hooks.json. Merge the planning-with-files entries into it."
 else
-  cp /tmp/planning-with-files/.codex/hooks.json .codex/hooks.json
+  cp /tmp/planman/.codex/hooks.json .codex/hooks.json
 fi
 ```
 
 The scripts land directly in `.codex/hooks/`, where `.codex/hooks.json` points,
 whether or not the directory already exists. Do not use
-`cp -r /tmp/planning-with-files/.codex/hooks .codex/hooks`. When `.codex/hooks`
+`cp -r /tmp/planman/.codex/hooks .codex/hooks`. When `.codex/hooks`
 already exists, `cp` copies into it and creates `.codex/hooks/hooks/`, where the
 registered commands do not look. Other scripts in `.codex/hooks/` stay as they
 are, and running the commands again updates the planning-with-files scripts in
@@ -74,7 +74,7 @@ git status --short
 git diff -- .codex/hooks.json .codex/hooks
 
 # Stage the skill, the team-safe merged registrations, and shipped scripts
-git add .agents/skills/planning-with-files .codex/hooks.json \
+git add .agents/skills/planman .codex/hooks.json \
   .codex/hooks/context_frame.py .codex/hooks/codex_hook_adapter.py \
   .codex/hooks/permission_request.py .codex/hooks/plugin_dispatch.py \
   .codex/hooks/post_tool_use.py .codex/hooks/pre_tool_use.py \
@@ -85,15 +85,15 @@ git add .agents/skills/planning-with-files .codex/hooks.json \
   .codex/hooks/pre-tool-use.sh .codex/hooks/post-tool-use.sh
 
 # Inspect exactly what will be committed; unstage anything local or private
-git diff --cached -- .agents/skills/planning-with-files .codex/hooks.json .codex/hooks
+git diff --cached -- .agents/skills/planman .codex/hooks.json .codex/hooks
 git status --short
 
 # Commit to share with team
-git commit -m "Add planning-with-files skill for Codex"
+git commit -m "Add Planman skill for Codex"
 git push
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 ### Method 2: Personal Installation
@@ -102,21 +102,21 @@ Install just for yourself:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy the canonical skill
 mkdir -p ~/.agents/skills
-cp -r /tmp/planning-with-files/.agents/skills/planning-with-files ~/.agents/skills/
+cp -r /tmp/planman/.agents/skills/planman ~/.agents/skills/
 
 # Copy the hook scripts into ~/.codex/hooks/
 mkdir -p ~/.codex/hooks
-cp -r /tmp/planning-with-files/.codex/hooks/* ~/.codex/hooks/
+cp -r /tmp/planman/.codex/hooks/* ~/.codex/hooks/
 
 # Copy hooks.json, or keep an existing one and merge into it
 if [ -e ~/.codex/hooks.json ]; then
   echo "Kept the existing ~/.codex/hooks.json. Merge the planning-with-files entries into it."
 else
-  cp /tmp/planning-with-files/.codex/hooks.json ~/.codex/hooks.json
+  cp /tmp/planman/.codex/hooks.json ~/.codex/hooks.json
 fi
 ```
 
@@ -125,7 +125,7 @@ planning-with-files entries into it as described in
 [Existing hooks.json](#existing-hooksjson), then clean up:
 
 ```bash
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 ### Existing hooks.json
@@ -133,7 +133,7 @@ rm -rf /tmp/planning-with-files
 If `.codex/hooks.json` (or `~/.codex/hooks.json`) already exists, keep it and
 add the planning-with-files registrations to it:
 
-1. `/tmp/planning-with-files/.codex/hooks.json` has one entry under each of
+1. `/tmp/planman/.codex/hooks.json` has one entry under each of
    seven events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`,
    `PermissionRequest`, `PostToolUse`, `PreCompact`, and `Stop`. Append each
    entry, unchanged, to the array with the same event name under `"hooks"` in
@@ -142,7 +142,7 @@ add the planning-with-files registrations to it:
 
 For example, a project that already registered its own `SessionStart` hook ends
 up with both entries in that array, followed by the other six events copied
-from `/tmp/planning-with-files/.codex/hooks.json`:
+from `/tmp/planman/.codex/hooks.json`:
 
 ```json
 {
@@ -176,7 +176,7 @@ from `/tmp/planning-with-files/.codex/hooks.json`:
 ```
 
 If the seven entries are already there from an earlier install, replace them
-with the current entries from `/tmp/planning-with-files/.codex/hooks.json` so
+with the current entries from `/tmp/planman/.codex/hooks.json` so
 that changed command definitions take effect, then review them with `/hooks`.
 
 ### Plugin Package
@@ -187,7 +187,7 @@ The repository also ships a Codex plugin package. Its manifest selects `hooks/co
 
 ```bash
 codex --version
-ls -la ~/.agents/skills/planning-with-files/SKILL.md
+ls -la ~/.agents/skills/planman/SKILL.md
 ls -la ~/.codex/hooks.json ~/.codex/hooks/
 ```
 
@@ -331,7 +331,7 @@ Use the workspace install (Method 1) on Windows: the `commandWindows` entries us
 
 ## Support
 
-- **GitHub Issues:** https://github.com/OthmanAdi/planning-with-files/issues
+- **GitHub Issues:** https://github.com/Snotcarcass/planman/issues
 - **OpenAI Codex Hooks Docs:** https://developers.openai.com/codex/hooks
 - **OpenAI Codex Skills Docs:** https://developers.openai.com/codex/skills
 

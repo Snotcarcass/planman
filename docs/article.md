@@ -166,7 +166,7 @@ And honestly — running formal evals against your own skill is underrated. I've
 - **A/B**: 3/3 blind comparisons won by with_skill
 - **Full docs**: [docs/evals.md](evals.md)
 
-The repo: [github.com/OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files)
+The repo: [github.com/Snotcarcass/planman](https://github.com/Snotcarcass/planman)
 
 ---
 

@@ -1,8 +1,8 @@
 # DeepSeek Harness Support
 
-planning-with-files treats [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) as a first-class host. Two pieces work together:
+Planman supports [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) as a first-class host. Two pieces work together:
 
-- **The skill.** dsh discovers `SKILL.md` files in `<project>/.dsh/skills`, `<project>/.agents/skills`, `~/.dsh/skills` and `~/.agents/skills`, so the workflow instructions load like any other skill, and `/planning-with-files` typed in the composer invokes it.
+- **The skill.** dsh discovers `SKILL.md` files in `<project>/.dsh/skills`, `<project>/.agents/skills`, `~/.dsh/skills` and `~/.agents/skills`, so the workflow instructions load like any other skill, and `/planman` typed in the composer invokes it (the former `/planning-with-files` alias remains available).
 - **The native plugin** `dsh-planning-with-files`, a Cordis plugin bundle. It subscribes to dsh's lifecycle events to inject the plan on every prompt, remind after writes, re-inject the plan after compaction and hold a gated turn open until the plan reports complete, and it registers `/pwf`, `/pwf-status` and the `pwf_init`, `pwf_status`, `pwf_check` tools. Source: `.dsh/packages/dsh-planning-with-files/` in this repository.
 
 The plugin is built and tested against the published `@deepseek-ai/dsh` 0.1.5-rc.2 and the `@deepseek-ai/*` 0.1.5-rc.2 libraries it installs (Cordis 4.0.2).
@@ -34,15 +34,15 @@ Commands and tools resolve the plan from the calling agent's session workspace, 
 ### 1. The skill
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
 
-With `-g` the installer writes `~/.agents/skills/planning-with-files/`, which dsh reads with zero configuration. Without `-g` it writes `./.agents/skills/planning-with-files/` in the current project, which dsh reads as well. dsh honours the frontmatter keys `name`, `description`, `whenToUse`, `metadata`, `disable-model-invocation` and `user-invocable`; the `hooks:` block is a Claude Code convention that dsh ignores, which is exactly why the plugin exists.
+With `-g` the installer writes `~/.agents/skills/planman/`, which dsh reads with zero configuration. Without `-g` it writes `./.agents/skills/planman/` in the current project, which dsh reads as well. dsh honours the frontmatter keys `name`, `description`, `whenToUse`, `metadata`, `disable-model-invocation` and `user-invocable`; the `hooks:` block is a Claude Code convention that dsh ignores, which is exactly why the plugin exists.
 
 Verify:
 
 ```bash
-ls ~/.agents/skills/planning-with-files/SKILL.md
+ls ~/.agents/skills/planman/SKILL.md
 ```
 
 ### 2. The plugin
@@ -133,15 +133,15 @@ Each block increments the counter and records the plan's progress fingerprint, s
 ## From source (contributors)
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
-cd planning-with-files/.dsh/packages/dsh-planning-with-files
+git clone https://github.com/Snotcarcass/planman.git
+cd planman/.dsh/packages/dsh-planning-with-files
 npm ci && npm run build && npm test
 ```
 
 To load the checkout into a profile, build it first (a linked checkout has no `dist/` until you do) and link it by absolute path:
 
 ```bash
-dsh plugin --profile web add /absolute/path/to/planning-with-files/.dsh/packages/dsh-planning-with-files
+dsh plugin --profile web add /absolute/path/to/planman/.dsh/packages/dsh-planning-with-files
 ```
 
 `src/core.ts` is a byte-identical copy of the OpenCode plugin's core and `tests/test_dsh_plugin_core_parity.py` locks the two together: a fix goes into the OpenCode copy and is copied over.

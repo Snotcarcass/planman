@@ -1,6 +1,6 @@
 # Continue Setup
 
-How to use planning-with-files with Continue (VS Code / JetBrains).
+How to use Planman with Continue (VS Code / JetBrains). The Continue integration keeps its existing `planning-with-files` skill, prompt, and slash-command identifiers for compatibility.
 
 ---
 
@@ -18,9 +18,12 @@ Continue supports both **project-level** (`<repo>/.continue/...`) and **global**
 In your project root:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
-cp -r planning-with-files/.continue .continue
+git clone https://github.com/Snotcarcass/planman.git
+mkdir -p .continue
+cp -r planman/.continue/. .continue/
 ```
+
+The `/.` source path copies the bundle's contents into the project `.continue/`, avoiding a nested `.continue/.continue/` when that folder already exists. Review same-named files before copying if you have custom Continue settings.
 
 Restart Continue (or reload the IDE) so it picks up the new files.
 
@@ -31,10 +34,10 @@ Restart Continue (or reload the IDE) so it picks up the new files.
 Copy the skill and prompt into your global Continue directory:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 mkdir -p ~/.continue/skills ~/.continue/prompts
-cp -r planning-with-files/.continue/skills/planning-with-files ~/.continue/skills/
-cp planning-with-files/.continue/prompts/planning-with-files.prompt ~/.continue/prompts/
+cp -r planman/.continue/skills/planning-with-files ~/.continue/skills/
+cp planman/.continue/prompts/planning-with-files.prompt ~/.continue/prompts/
 ```
 
 Restart Continue (or reload the IDE) so it picks up the new files.

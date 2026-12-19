@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 sync-ide-folders.py — Syncs shared files from the canonical source
-(skills/planning-with-files/) to all IDE-specific folders.
+(skills/planman/) to all IDE-specific folders and the legacy alias.
 
 Run this from the repo root before releases:
     python scripts/sync-ide-folders.py
@@ -26,7 +26,11 @@ import hashlib
 from pathlib import Path
 
 # ─── Canonical source ──────────────────────────────────────────────
-CANONICAL = Path("skills/planning-with-files")
+CANONICAL = Path("skills/planman")
+LEGACY_ALIASES = (
+    (CANONICAL, Path("skills/planning-with-files")),
+    (Path(".agents/skills/planman"), Path(".agents/skills/planning-with-files")),
+)
 
 # ─── Shared source files (relative to CANONICAL) ──────────────────
 TEMPLATES = [
@@ -120,7 +124,7 @@ def _build_manifest(base, *, ref_style="flat", template_dirs=None,
     """Build a sync manifest for an IDE folder.
 
     Args:
-        base: IDE skill folder path (e.g. ".gemini/skills/planning-with-files")
+        base: IDE skill folder path (e.g. ".gemini/skills/planman")
         ref_style: "flat" = examples.md at root, "subdir" = references/examples.md
         template_dirs: list of template subdirs (default: ["templates/"])
         include_scripts: whether to sync scripts
@@ -333,7 +337,7 @@ def _build_agents_manifest():
     Gemini CLI, Cursor). SKILL.md itself is version-bumped by bump-version.py
     and deliberately not synced here, matching every other IDE folder.
     """
-    base = ".agents/skills/planning-with-files"
+    base = ".agents/skills/planman"
     manifest = _build_manifest(base, ref_style="flat", include_scripts=True)
     b = Path(base)
     for s in AGENTS_EXTRA_SCRIPTS:
@@ -389,14 +393,107 @@ def sync_file(src, dst, *, dry_run=False):
     return action, f"{'Would ' if dry_run else ''}{action}: {dst}"
 
 
+def _legacy_alias_text(source_path):
+    """Return canonical skill content adapted for the old skill identifier."""
+    text = source_path.read_text(encoding="utf-8")
+    text = text.replace("name: planman\n", "name: planning-with-files\n", 1)
+    text = text.replace(
+        'description: "Planman provides persistent file-based planning for multi-step AI-agent work.',
+        'description: "Compatibility alias for Planman. Persistent file-based planning for multi-step AI-agent work.',
+        1,
+    )
+    text = text.replace(
+        "# Planman\n",
+        "# Planning with Files\n\n> Compatibility alias for Planman. New installations should use `planman`; this full bundle remains available for existing `planning-with-files` installations.\n",
+        1,
+    )
+    text = text.replace("/planman:", "/planning-with-files:")
+    if "name: planning-with-files\n" not in text or "Compatibility alias for Planman" not in text:
+        raise ValueError(f"Could not adapt Planman skill for its legacy alias: {source_path}")
+    return text
+
+
+def _legacy_alias_entries(source_root, target_root):
+    """Yield expected source bytes and destination paths for one full alias."""
+    for source_path in sorted(source_root.rglob("*")):
+        if source_path.is_symlink() or not source_path.is_file():
+            continue
+        relative = source_path.relative_to(source_root)
+        if "__pycache__" in relative.parts or relative.suffix.lower() == ".pyc":
+            continue
+        target_relative = relative
+        if relative == Path("SKILL.md"):
+            data = _legacy_alias_text(source_path).encode("utf-8")
+        elif relative == Path("evals/planman.eval.yaml"):
+            target_relative = Path("evals/planning-with-files.eval.yaml")
+            data = source_path.read_bytes().replace(
+                b"skill-lens eval cases for Planman.",
+                b"skill-lens eval cases for the planning-with-files alias.",
+            ).replace(
+                b"skill-lens run skills/planman ",
+                b"skill-lens run skills/planning-with-files ",
+            )
+        else:
+            data = source_path.read_bytes()
+        yield data, target_root / target_relative
+
+
+def sync_legacy_alias(source_root, target_root, *, dry_run=False, verify=False):
+    """Sync a complete compatibility skill from its Planman source.
+
+    Alias folders are generated bundles, so verification also rejects stale
+    files that are no longer part of the canonical surface (for example, the
+    canonical eval filename after it is renamed for the legacy skill ID).
+    """
+    stats = {"updated": 0, "created": 0, "skipped": 0, "removed": 0, "drift": 0}
+    entries = list(_legacy_alias_entries(source_root, target_root))
+    expected_paths = {destination for _data, destination in entries}
+
+    for data, destination in entries:
+        source_hash = hashlib.sha256(data).hexdigest()
+        destination_hash = None if destination.is_symlink() else file_hash(destination)
+        if verify:
+            if destination_hash != source_hash:
+                print(f"    DRIFT: {destination}")
+                stats["drift"] += 1
+            continue
+        if destination_hash == source_hash:
+            stats["skipped"] += 1
+            continue
+        action = "created" if destination_hash is None else "updated"
+        if not dry_run:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.is_symlink():
+                destination.unlink()
+            destination.write_bytes(data)
+        stats[action] += 1
+        print(f"    {action.upper()}: {destination}")
+
+    if target_root.exists():
+        for stale_path in sorted(target_root.rglob("*")):
+            if not (stale_path.is_file() or stale_path.is_symlink()):
+                continue
+            if stale_path in expected_paths:
+                continue
+            if verify:
+                print(f"    DRIFT: unexpected alias file {stale_path}")
+                stats["drift"] += 1
+                continue
+            print(f"    {'WOULD REMOVE' if dry_run else 'REMOVED'} stale alias file: {stale_path}")
+            stats["removed"] += 1
+            if not dry_run:
+                stale_path.unlink()
+    return stats
+
+
 # ─── Main ──────────────────────────────────────────────────────────
 
 def parse_args(argv=None):
     """Parse CLI arguments for sync behavior."""
     parser = argparse.ArgumentParser(
         description=(
-            "Sync shared planning-with-files assets from canonical source "
-            "to IDE-specific folders."
+            "Sync shared Planman assets from the canonical source "
+            "to IDE-specific folders and the planning-with-files alias."
         )
     )
     parser.add_argument(
@@ -426,7 +523,7 @@ def main(argv=None):
     print(f"{'[DRY RUN] ' if dry_run else ''}{'[VERIFY] ' if verify else ''}"
           f"Syncing from {CANONICAL}/\n")
 
-    stats = {"updated": 0, "created": 0, "skipped": 0, "missing_src": 0, "drift": 0}
+    stats = {"updated": 0, "created": 0, "skipped": 0, "removed": 0, "missing_src": 0, "drift": 0}
 
     for ide_name, manifest in sorted(IDE_MANIFESTS.items()):
         # Skip IDEs whose base directory doesn't exist
@@ -469,6 +566,16 @@ def main(argv=None):
         if ide_changes == 0:
             print("    (up to date)")
 
+    for source_root, target_root in LEGACY_ALIASES:
+        print(f"  Legacy alias: {target_root}/")
+        alias_stats = sync_legacy_alias(
+            source_root, target_root, dry_run=dry_run, verify=verify
+        )
+        for key, value in alias_stats.items():
+            stats[key] += value
+        if not any(alias_stats[key] for key in ("updated", "created", "drift")):
+            print("    (up to date)")
+
     # Summary
     print(f"\n{'-' * 50}")
     if verify:
@@ -488,6 +595,7 @@ def main(argv=None):
     else:
         print(f"  Updated:  {stats['updated']}")
         print(f"  Created:  {stats['created']}")
+        print(f"  Removed:  {stats['removed']} stale alias file(s)")
         print(f"  Skipped:  {stats['skipped']} (already up to date)")
         if stats["missing_src"] > 0:
             print(f"  Missing:  {stats['missing_src']} (canonical source not found)")

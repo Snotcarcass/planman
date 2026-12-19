@@ -3,4 +3,4 @@ description: "Implements Manus-style file-based planning for complex tasks. Crea
 disable-model-invocation: true
 ---
 
-Invoke the planning-with-files:planning-with-files skill and follow it exactly as presented to you
+Invoke the Planman skill `planman:planman` and follow it exactly as presented to you. The legacy skill ID `planning-with-files:planning-with-files` remains an alias.

@@ -16,16 +16,17 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LLMS_TXT = REPO_ROOT / "llms.txt"
 
 CANONICAL_LINKS = [
-    "/planning-with-files/blob/master/README.md",
-    "/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
-    "/planning-with-files/blob/master/MIGRATION.md",
-    "/planning-with-files/blob/master/docs/evals.md",
-    "/planning-with-files/blob/master/CITATION.cff",
+    "/planman/blob/main/README.md",
+    "/planman/blob/main/skills/planman/SKILL.md",
+    "/planman/blob/main/skills/planning-with-files/SKILL.md",
+    "/planman/blob/main/MIGRATION.md",
+    "/planman/blob/main/docs/evals.md",
+    "/planman/blob/main/CITATION.cff",
 ]
 
 FAQ_QUESTIONS = [
     "### How do I stop my coding agent from losing its plan after /clear or a crash?",
-    "### What is the difference between planning-with-files and an agent memory tool?",
+    "### What is the difference between Planman and an agent memory tool?",
     "### How does this prevent context rot?",
     "### Which coding agents does this work with?",
     "### How does this work with Claude Code's plan mode?",
@@ -65,7 +66,7 @@ class LlmsTxtTests(unittest.TestCase):
         cls.lines = cls.text.splitlines()
 
     def test_h1_and_summary_shape(self):
-        self.assertEqual(self.lines[0], "# planning-with-files")
+        self.assertEqual(self.lines[0], "# Planman")
         body = [ln for ln in self.lines[1:] if ln.strip()]
         self.assertTrue(
             body and body[0].startswith("> "),

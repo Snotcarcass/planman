@@ -1,6 +1,6 @@
 # OpenCode Support
 
-planning-with-files treats [OpenCode](https://opencode.ai) as a first-class host. Two pieces work together:
+Planman supports [OpenCode](https://opencode.ai) as a first-class host. Two pieces work together:
 
 - **The skill.** OpenCode reads `SKILL.md` natively from its own discovery paths, so the workflow instructions load through the `skill` tool like any other skill.
 - **The native plugin** `opencode-planning-with-files`. It hooks OpenCode's plugin API to inject the plan on every turn, remind after writes, keep the plan in the compaction summary, hold a gated session open until the plan reports complete, and expose tools to create, select and check plans. Source: `.opencode/packages/opencode-planning-with-files/` in this repository.
@@ -14,23 +14,25 @@ The plugin reports attestation validity, tracks both solo and team progress at t
 ### 1. The skill
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
 
-With `-g` the installer writes `~/.agents/skills/planning-with-files/` (issue #235: earlier versions of this page named `~/.config/opencode/skills/`, which is not where the installer puts it). Without `-g` it writes `./.agents/skills/planning-with-files/` in the current project. OpenCode discovers both, because its skill search covers these paths:
+Use `--skill planning-with-files` to select the compatibility alias for an existing workflow.
+
+With `-g` the installer writes `~/.agents/skills/planman/` (issue #235: earlier versions of this page named `~/.config/opencode/skills/`, which is not where the installer puts it). Without `-g` it writes `./.agents/skills/planman/` in the current project. OpenCode discovers both, because its skill search covers these paths:
 
 | Scope | Paths OpenCode reads |
 |---|---|
 | Project (walking up to the git worktree) | `.opencode/skills/<name>/SKILL.md`, `.claude/skills/<name>/SKILL.md`, `.agents/skills/<name>/SKILL.md` |
 | Global | `~/.config/opencode/skills/<name>/SKILL.md`, `~/.claude/skills/<name>/SKILL.md`, `~/.agents/skills/<name>/SKILL.md` |
 
-A manual copy into `~/.config/opencode/skills/planning-with-files/` also works. The repository carries an OpenCode-shaped bundle at `.opencode/skills/planning-with-files/` (skill text, templates, scripts); its `hooks:` frontmatter is a Claude Code convention that OpenCode ignores, which is exactly why the plugin exists.
+A manual copy into `~/.config/opencode/skills/planman/` also works. The repository carries an OpenCode-shaped bundle at `.opencode/skills/planning-with-files/` (skill text, templates, scripts); its `hooks:` frontmatter is a Claude Code convention that OpenCode ignores, which is exactly why the plugin exists.
 
 Verify:
 
 ```bash
-ls ~/.agents/skills/planning-with-files/SKILL.md      # after -g
-ls .agents/skills/planning-with-files/SKILL.md        # project install
+ls ~/.agents/skills/planman/SKILL.md      # after -g
+ls .agents/skills/planman/SKILL.md                     # project install
 ```
 
 ### 2. The plugin
@@ -59,8 +61,8 @@ OpenCode installs npm plugins on its next start. The v3.31.0 GitHub release incl
 Copy the two command files from the repository into `~/.config/opencode/commands/` (global) or `.opencode/commands/` (project):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/.opencode/commands/pwf.md -o ~/.config/opencode/commands/pwf.md
-curl -fsSL https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/.opencode/commands/pwf-status.md -o ~/.config/opencode/commands/pwf-status.md
+curl -fsSL https://raw.githubusercontent.com/Snotcarcass/planman/main/.opencode/commands/pwf.md -o ~/.config/opencode/commands/pwf.md
+curl -fsSL https://raw.githubusercontent.com/Snotcarcass/planman/main/.opencode/commands/pwf-status.md -o ~/.config/opencode/commands/pwf-status.md
 ```
 
 `/pwf [--gated|--autonomous] [--template analytics] [plan name]` tells the agent to call `pwf_init` and fill in the plan; `/pwf-status` calls `pwf_status`. Both are Markdown templates in OpenCode's own command format.
@@ -113,8 +115,8 @@ The selection belongs to the OpenCode session and takes precedence over `PLAN_ID
 ## From source (contributors)
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
-cd planning-with-files/.opencode/packages/opencode-planning-with-files
+git clone https://github.com/Snotcarcass/planman.git
+cd planman/.opencode/packages/opencode-planning-with-files
 npm ci && npm run build && npm test
 ```
 
@@ -127,25 +129,27 @@ For a built copy, OpenCode 2's `plugins` config accepts the absolute path to the
 If you have [obra/superpowers](https://github.com/obra/superpowers) OpenCode plugin:
 
 ```
-Use the use_skill tool with skill_name: "planning-with-files"
+Use the use_skill tool with skill_name: "planman"
 ```
+
+The legacy skill name is still available as `planning-with-files`.
 
 ## Usage without a plugin
 
 OpenCode's own `skill` tool loads the skill by name. Manually reading the file works as well:
 
 ```bash
-cat ~/.agents/skills/planning-with-files/SKILL.md
+cat ~/.agents/skills/planman/SKILL.md
 ```
 
 ## oh-my-opencode Compatibility
 
-oh-my-opencode has Claude Code compatibility for skills. To use planning-with-files with oh-my-opencode:
+oh-my-opencode has Claude Code compatibility for skills. To use Planman with oh-my-opencode:
 
 ### Step 1: Install the skill
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
 
 ### Step 2: Configure oh-my-opencode
@@ -156,9 +160,9 @@ Add the skill to your `~/.config/opencode/oh-my-opencode.json` (or `.opencode/oh
 {
   "skills": {
     "sources": [
-      { "path": "~/.agents/skills/planning-with-files", "recursive": false }
+      { "path": "~/.agents/skills/planman", "recursive": false }
     ],
-    "enable": ["planning-with-files"]
+    "enable": ["planman"]
   },
   "disabled_skills": []
 }
@@ -166,14 +170,14 @@ Add the skill to your `~/.config/opencode/oh-my-opencode.json` (or `.opencode/oh
 
 ### Step 3: Verify loading
 
-Ask the agent: "Do you have access to the planning-with-files skill? Can you create task_plan.md?"
+Ask the agent: "Do you have access to the Planman skill? Can you create task_plan.md?"
 
 ### Troubleshooting
 
 If the agent forgets the planning rules:
 
 1. **Check skill is loaded**: The skill should appear in oh-my-opencode's recognized skills
-2. **Explicit invocation**: Tell the agent "Use the planning-with-files skill for this task"
+2. **Explicit invocation**: Tell the agent "Use the Planman skill for this task"
 3. **Check for conflicts**: If using superpowers plugin alongside oh-my-opencode, choose one method:
    - Use oh-my-opencode's native skill loading (recommended)
    - OR use superpowers' `use_skill` tool, but not both
@@ -197,12 +201,12 @@ Automatic recovery reads project planning files only and does not open OpenCode'
 - **Claude Code**: Uses `.jsonl` files at `~/.claude/projects/`
 - **OpenCode**: Uses the SQLite store at `${XDG_DATA_HOME:-~/.local/share}/opencode/opencode.db` (v2.38.0+)
 
-Run `session-catchup.py --metadata <project>` to open OpenCode's SQLite database read-only, read same-project local session records, and emit aggregate counts only without transcript bytes. Run `session-catchup.py --replay <project>` only for a deliberate bounded nonce-framed replay. If the query fails, read `task_plan.md`, `progress.md`, and `findings.md` directly. The catchup path contains no network request or upload operation. The script ships in the skill directory the installer created (`~/.agents/skills/planning-with-files/scripts/session-catchup.py` after `-g`).
+Run `session-catchup.py --metadata <project>` to open OpenCode's SQLite database read-only, read same-project local session records, and emit aggregate counts only without transcript bytes. Run `session-catchup.py --replay <project>` only for a deliberate bounded nonce-framed replay. If the query fails, read `task_plan.md`, `progress.md`, and `findings.md` directly. The catchup path contains no network request or upload operation. The script ships in the skill directory the installer created (`~/.agents/skills/planman/scripts/session-catchup.py` after `-g`).
 
 ## Verification
 
 ```bash
-ls -la ~/.agents/skills/planning-with-files/SKILL.md
+ls -la ~/.agents/skills/planman/SKILL.md
 cd .opencode/packages/opencode-planning-with-files && npm test
 ```
 

@@ -1,6 +1,6 @@
 # Long-running agent tasks: keeping a coding agent on track for hours
 
-A coding agent that runs for hours fails in two characteristic ways: it drifts off the original goal, or it loops without ever deciding it is done. Both are state problems. planning-with-files addresses them with plan files on disk, mechanical re-injection, and, since v3, two opt-in modes built for unattended runs. Overview: [README](../README.md).
+A coding agent that runs for hours fails in two characteristic ways: it drifts off the original goal, or it loops without ever deciding it is done. Both are state problems. Planman addresses them with plan files on disk, mechanical re-injection, and, since v3, two opt-in modes built for unattended runs. Overview: [README](../README.md).
 
 ## Why agents drift on long runs
 
@@ -68,7 +68,7 @@ You can continue the same conversation. Keep the planning files current as you w
 
 Automatic injection requires a resolvable selected plan and passing attestation checks where required. Selection errors or missing or mismatched attestation can prevent injection. Resolve the selection, review intentional plan edits, and explicitly re-attest them as described in [attestation locking](attestation-locking.md). Read the full files if the injected excerpt does not include the current phase.
 
-For a standalone skill install, invoke the installed planning-with-files skill again in a fresh session, including after `/clear`. Its hooks are activation-scoped and it has no `SessionStart` hook. Read the selected `task_plan.md`, `findings.md`, and `progress.md`, in the project root or under `.planning/<slug>/`.
+For a standalone skill install, invoke the installed Planman skill again in a fresh session, including after `/clear`. Its hooks are activation-scoped and it has no `SessionStart` hook. Read the selected `task_plan.md`, `findings.md`, and `progress.md`, in the project root or under `.planning/<slug>/`.
 
 If recovery is incomplete, use this prompt:
 
@@ -86,14 +86,16 @@ Read the selected task_plan.md, findings.md, and progress.md, check the current 
 Claude Code, plugin route (ships the skill, hooks, and slash commands):
 
 ```
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
 Every other agent, one line via the Agent Skills standard:
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
+
+Use `--skill planning-with-files` to install the compatibility alias instead.
 
 Full route matrix and verification: [README](../README.md) and [docs/installation.md](installation.md).

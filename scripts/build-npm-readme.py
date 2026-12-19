@@ -5,11 +5,11 @@ npm cannot resolve repository-relative links, so the bundled
 `.pi/skills/planning-with-files/README.md` is the root `README.md` with every
 relative link pinned to the release named in that package's `package.json`:
 
-    src="media/x.svg"  -> https://raw.githubusercontent.com/OthmanAdi/planning-with-files/vX.Y.Z/media/x.svg
-    ![alt](media/x.png) -> https://raw.githubusercontent.com/OthmanAdi/planning-with-files/vX.Y.Z/media/x.png
-    href="docs/a.md"   -> https://github.com/OthmanAdi/planning-with-files/blob/vX.Y.Z/docs/a.md
-    [a](docs/a.md)     -> https://github.com/OthmanAdi/planning-with-files/blob/vX.Y.Z/docs/a.md
-    [docs/](docs/)     -> https://github.com/OthmanAdi/planning-with-files/tree/vX.Y.Z/docs/
+    src="media/x.svg"  -> https://raw.githubusercontent.com/Snotcarcass/planman/vX.Y.Z/media/x.svg
+    ![alt](media/x.png) -> https://raw.githubusercontent.com/Snotcarcass/planman/vX.Y.Z/media/x.png
+    href="docs/a.md"   -> https://github.com/Snotcarcass/planman/blob/vX.Y.Z/docs/a.md
+    [a](docs/a.md)     -> https://github.com/Snotcarcass/planman/blob/vX.Y.Z/docs/a.md
+    [docs/](docs/)     -> https://github.com/Snotcarcass/planman/tree/vX.Y.Z/docs/
 
 Absolute URLs, in-page anchors and fenced code blocks are copied unchanged, so
 historical release links, benchmark citations and third-party URLs keep their
@@ -36,7 +36,7 @@ PACKAGE_DIR = REPO_ROOT / ".pi" / "skills" / "planning-with-files"
 TARGET = PACKAGE_DIR / "README.md"
 PACKAGE_JSON = PACKAGE_DIR / "package.json"
 
-REPO_SLUG = "OthmanAdi/planning-with-files"
+REPO_SLUG = "Snotcarcass/planman"
 BLOB = f"https://github.com/{REPO_SLUG}/blob/"
 TREE = f"https://github.com/{REPO_SLUG}/tree/"
 RAW = f"https://raw.githubusercontent.com/{REPO_SLUG}/"
