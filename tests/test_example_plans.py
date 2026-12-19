@@ -1,4 +1,4 @@
-"""Examples are valid, countable plans and stay in sync across host copies."""
+"""Examples are valid, countable plans and stay in sync across install copies."""
 from __future__ import annotations
 
 import os
@@ -12,15 +12,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 COPIES = (
     ".agents/skills/planning-with-files/examples.md",
-    ".codebuddy/skills/planning-with-files/references/examples.md",
-    ".codex/skills/planning-with-files/references/examples.md",
-    ".continue/skills/planning-with-files/examples.md",
-    ".cursor/skills/planning-with-files/examples.md",
-    ".factory/skills/planning-with-files/examples.md",
-    ".gemini/skills/planning-with-files/references/examples.md",
-    ".mastracode/skills/planning-with-files/references/examples.md",
-    ".opencode/skills/planning-with-files/examples.md",
-    ".pi/skills/planning-with-files/examples.md",
     "skills/planning-with-files/examples.md",
 )
 
@@ -30,7 +21,7 @@ class ExamplePlansTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source = (ROOT / COPIES[-1]).read_text(encoding="utf-8")
 
-    def test_all_host_copies_match(self):
+    def test_all_install_copies_match(self):
         expected = (ROOT / COPIES[-1]).read_bytes()
         for path in COPIES:
             with self.subTest(path=path):

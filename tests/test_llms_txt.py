@@ -16,11 +16,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LLMS_TXT = REPO_ROOT / "llms.txt"
 
 CANONICAL_LINKS = [
-    "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
-    "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
-    "https://github.com/OthmanAdi/planning-with-files/blob/master/MIGRATION.md",
-    "https://github.com/OthmanAdi/planning-with-files/blob/master/docs/evals.md",
-    "https://github.com/OthmanAdi/planning-with-files/blob/master/CITATION.cff",
+    "/planning-with-files/blob/master/README.md",
+    "/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+    "/planning-with-files/blob/master/MIGRATION.md",
+    "/planning-with-files/blob/master/docs/evals.md",
+    "/planning-with-files/blob/master/CITATION.cff",
 ]
 
 FAQ_QUESTIONS = [

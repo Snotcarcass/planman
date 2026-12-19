@@ -179,10 +179,9 @@ class PlanDoctorClassificationTests(unittest.TestCase):
         self.assertNotIn(" plan format:", output)
         self.assertIn("PASS  injection: silent because no plan exists", output)
 
-    def test_format_failure_names_local_checker_and_matching_language(self):
-        spanish_skill = REPO_ROOT / "skills" / "i18n" / "planning-with-files-es"
+    def test_format_failure_names_local_checker_and_format_guidance(self):
         plan = self.root / "task_plan.md"
-        shutil.copyfile(spanish_skill / "templates" / "task_plan.md", plan)
+        plan.write_text("# Untracked plan\n\n- [x] Done without phase tracking\n", encoding="utf-8")
         output = self._doctor().stdout
         self.assertIn("FAIL  plan format: The local check-complete.sh rejected this plan", output)
         self.assertIn("Verify that the installed checker matches the plan's language and format", output)

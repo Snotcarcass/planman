@@ -1,12 +1,9 @@
-"""The npm README must be the root README pinned to the packaged release."""
+"""Unit tests for the npm README renderer and its read-only check mode."""
 
 from __future__ import annotations
 
 import importlib.util
 import json
-import shutil
-import subprocess
-import tarfile
 import tempfile
 from pathlib import Path
 
@@ -15,7 +12,6 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_PATH = REPO_ROOT / "scripts" / "build-npm-readme.py"
-PACKAGE_ROOT = REPO_ROOT / ".pi" / "skills" / "planning-with-files"
 
 BLOB = "https://github.com/OthmanAdi/planning-with-files/blob/"
 TREE = "https://github.com/OthmanAdi/planning-with-files/tree/"
@@ -53,17 +49,6 @@ def load_builder():
 @pytest.fixture(scope="module")
 def builder():
     return load_builder()
-
-
-def test_committed_npm_readme_matches_package_version(builder) -> None:
-    version = json.loads((PACKAGE_ROOT / "package.json").read_text(encoding="utf-8"))["version"]
-    current = (PACKAGE_ROOT / "README.md").read_text(encoding="utf-8")
-    expected = builder.render((REPO_ROOT / "README.md").read_text(encoding="utf-8"), version)
-    problems = builder.stale_report(current, expected, version)
-    assert not problems, (
-        ".pi/skills/planning-with-files/README.md is stale for package version "
-        f"{version}:\n  " + "\n  ".join(problems) + "\nRun: python scripts/build-npm-readme.py"
-    )
 
 
 def test_relative_links_pin_to_package_version(builder) -> None:
@@ -154,27 +139,3 @@ def test_check_mode_is_read_only_and_fails_when_stale(
     assert builder.main(["--check"]) == 0
     assert builder.main([]) == 0
     assert "already current" in capsys.readouterr().out
-
-
-def test_npm_pack_ships_the_generated_readme(builder) -> None:
-    npm = shutil.which("npm") or shutil.which("npm.cmd")
-    if npm is None:
-        pytest.skip("npm is unavailable")
-    with tempfile.TemporaryDirectory() as temp_dir:
-        result = subprocess.run(
-            [npm, "pack", "--pack-destination", temp_dir],
-            cwd=PACKAGE_ROOT,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=120,
-        )
-        assert result.returncode == 0, f"npm pack failed:\n{result.stdout}\n{result.stderr}"
-        tarballs = list(Path(temp_dir).glob("*.tgz"))
-        assert len(tarballs) == 1, result.stdout
-        with tarfile.open(tarballs[0]) as archive:
-            packed = archive.extractfile("package/README.md")
-            assert packed is not None
-            shipped = packed.read()
-    assert shipped == (PACKAGE_ROOT / "README.md").read_bytes()

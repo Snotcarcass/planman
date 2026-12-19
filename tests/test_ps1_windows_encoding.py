@@ -15,16 +15,11 @@ failure is a parse error before the first statement runs, and every hook
 dispatcher in this repo wraps its PowerShell call in fallbacks that swallow
 the error, so planning hooks simply stop firing with no visible symptom.
 
-Measured at v3.8.2, eight shipped scripts failed to parse under 5.1:
-`.cursor/hooks/user-prompt-submit.ps1` (the Cursor plan injection hook), both
-`.kiro` asset scripts, the Arabic `check-complete.ps1`, and `check-complete`
-plus `init-session` for both Chinese variants. The Chinese `init-session.ps1`
-meant a Windows user of that variant could not create a plan at all.
-
 The invariant is therefore: a tracked `.ps1` containing any byte above 0x7F
 must begin with a UTF-8 BOM. Pure-ASCII scripts need nothing, which is why
 the canonical English scripts are exempt and stay byte-identical to their
-mirrored copies.
+mirrored copies. The check discovers the tracked scripts instead of naming
+individual host adapters or language variants.
 """
 from __future__ import annotations
 
