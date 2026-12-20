@@ -2,7 +2,7 @@
 
 Compaction replaces your conversation with a summary. The summary keeps the broad strokes and drops the working state: which phase you were in, which fixes were already applied, which approaches already failed. If Claude Code seems to have amnesia after `/compact` or an automatic compaction, that is what happened. This page explains why it happens, how to recover the current task, and how to make the next compaction a non-event.
 
-The mechanism described here is planning-with-files, a skill that keeps the plan on disk in three markdown files and re-injects it into context every turn. Overview: [README](../README.md).
+The mechanism described here is Planman, a skill that keeps the plan on disk in three markdown files and re-injects it into context every turn. The former `planning-with-files` name remains available for existing installs. Overview: [README](../README.md).
 
 ## Why did Claude Code forget my plan after /compact?
 
@@ -60,14 +60,16 @@ For multi-step tasks nearing the token limit, see [the FAQ in long-running-agent
 Claude Code, plugin route (ships the skill, hooks, and slash commands):
 
 ```
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
 Every other agent, one line via the Agent Skills standard:
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
+
+Use `--skill planning-with-files` to install the compatibility alias instead.
 
 Full route matrix and verification: [README](../README.md) and [docs/installation.md](installation.md).

@@ -1,6 +1,6 @@
 # Antigravity IDE Setup
 
-Using planning-with-files with [Google Antigravity](https://antigravity.google/).
+Using Planman with [Google Antigravity](https://antigravity.google/).
 
 ---
 
@@ -14,19 +14,19 @@ Share the skill with your entire team by adding it to your repository:
 
 ```bash
 # In your project repository
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
-# Copy the planning-with-files skill to your repo
+# Copy the canonical Planman skill to your repo
 mkdir -p .agent/skills
-cp -r /tmp/planning-with-files/skills/planning-with-files .agent/skills/
+cp -r /tmp/planman/skills/planman .agent/skills/
 
 # Commit to share with team
 git add .agent/
-git commit -m "Add planning-with-files skill for Antigravity"
+git commit -m "Add Planman skill for Antigravity"
 git push
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 Now everyone on your team using Antigravity will have access to the skill!
@@ -37,14 +37,14 @@ Install just for yourself:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy to your personal Antigravity skills folder
 mkdir -p ~/.gemini/antigravity/skills
-cp -r /tmp/planning-with-files/skills/planning-with-files ~/.gemini/antigravity/skills/
+cp -r /tmp/planman/skills/planman ~/.gemini/antigravity/skills/
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 ### Verification
@@ -82,7 +82,7 @@ This is a complex multi-step project that will
 require careful planning.
 ```
 
-Antigravity will automatically invoke `planning-with-files` and create the three planning files.
+Antigravity will automatically invoke `planman` and create the three planning files. Existing installs named `planning-with-files` remain compatible.
 
 ---
 
@@ -98,7 +98,7 @@ Once activated, the skill creates:
 
 ### Templates
 
-The skill includes starter templates in `.agent/skills/planning-with-files/templates/`:
+The skill includes starter templates in `.agent/skills/planman/templates/`:
 - `task_plan.md` — Phase tracking template
 - `findings.md` — Research storage template
 - `progress.md` — Session logging template
@@ -119,7 +119,7 @@ setup, API endpoints, testing, and documentation.
 
 ### 2. Skill Auto-Activates
 
-Antigravity invokes `planning-with-files` and creates the planning files.
+Antigravity invokes `planman` and creates the planning files.
 
 ### 3. Work Through Phases
 
@@ -210,8 +210,8 @@ Check:
 ### Need Templates?
 
 Check:
-- **Workspace:** `.agent/skills/planning-with-files/templates/`
-- **Personal:** `~/.gemini/antigravity/skills/planning-with-files/templates/`
+- **Workspace:** `.agent/skills/planman/templates/`
+- **Personal:** `~/.gemini/antigravity/skills/planman/templates/`
 
 Copy them to your project root and customize.
 
@@ -221,7 +221,7 @@ Copy them to your project root and customize.
 
 ### Modify the Skill
 
-Edit `.agent/skills/planning-with-files/SKILL.md` to customize:
+Edit `.agent/skills/planman/SKILL.md` to customize:
 - Change trigger phrases in description
 - Adjust planning patterns
 - Add team-specific rules
@@ -230,7 +230,7 @@ Edit `.agent/skills/planning-with-files/SKILL.md` to customize:
 
 Place custom templates in:
 ```
-.agent/skills/planning-with-files/templates/
+.agent/skills/planman/templates/
 ```
 
 Antigravity will reference them automatically.
@@ -251,7 +251,7 @@ The same skill format works across:
 
 ## Support
 
-- **GitHub Issues:** https://github.com/OthmanAdi/planning-with-files/issues
+- **GitHub Issues:** https://github.com/Snotcarcass/planman/issues
 - **Antigravity Docs:** https://antigravity.google/docs/skills
 - **Agent Skills Spec:** https://agentskills.io/specification
 - **Author:** [@OthmanAdi](https://github.com/OthmanAdi)
@@ -262,5 +262,5 @@ The same skill format works across:
 
 - [Quick Start Guide](quickstart.md)
 - [Workflow Diagram](workflow.md)
-- [Manus Principles](../skills/planning-with-files/reference.md)
-- [Real Examples](../skills/planning-with-files/examples.md)
+- [Manus Principles](../skills/planman/reference.md)
+- [Real Examples](../skills/planman/examples.md)

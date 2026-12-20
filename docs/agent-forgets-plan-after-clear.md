@@ -2,7 +2,7 @@
 
 `/clear` empties the context window. Everything the agent knew only from the conversation is gone: the goal, the current phase, the errors it already hit. The next thing you see is the agent asking you to restate the task, then re-reading the repo to rediscover work it already finished. The fix is not a bigger window. The fix is keeping the plan somewhere `/clear` cannot reach: the filesystem.
 
-This page describes the pattern planning-with-files implements. Overview: [README](../README.md).
+This page describes the pattern Planman implements. The former `planning-with-files` name remains available for existing installs. Overview: [README](../README.md).
 
 ## Why does my agent lose the plan after /clear?
 
@@ -60,14 +60,16 @@ For runs that go beyond a single session, see [long-running agent tasks](long-ru
 Claude Code, plugin route (ships the skill, hooks, and slash commands):
 
 ```
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
 Every other agent, one line via the Agent Skills standard:
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
+
+Use `--skill planning-with-files` to install the compatibility alias instead.
 
 Full route matrix and verification: [README](../README.md) and [docs/installation.md](installation.md).

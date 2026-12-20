@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Follow these 5 steps to use the planning-with-files pattern.
+Follow these 5 steps to use Planman (formerly planning-with-files).
 
 ---
 
@@ -8,7 +8,7 @@ Follow these 5 steps to use the planning-with-files pattern.
 
 **When:** Before starting any work on a complex task
 
-**Action:** Invoke the skill (e.g., `/plan` or `/planning-with-files:start`) and describe what you want to accomplish. The AI will create all three planning files in your project directory:
+**Action:** Invoke the Planman skill (e.g., `/plan` or `/planman:start`) and describe what you want to accomplish. The legacy `/planning-with-files:start` alias remains available. The AI will create all three planning files in your project directory:
 
 - `task_plan.md` — Phases and progress tracking
 - `findings.md` — Research and discoveries

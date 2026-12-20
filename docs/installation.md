@@ -1,15 +1,21 @@
 # Installation Guide
 
-Complete installation instructions for planning-with-files.
+Complete installation instructions for Planman, formerly named planning-with-files.
 
 ## Quick Install (Recommended)
 
 ```bash
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
-The plugin is now installed. When a project has no active plan, its startup hook is intentionally silent.
+The marketplace's `planning-with-files` plugin ID is retained for compatibility. For a skill-only install, use the canonical Planman ID:
+
+```bash
+npx skills add Snotcarcass/planman --skill planman -g
+```
+
+The old skill ID remains available with `--skill planning-with-files`. The plugin is now installed. When a project has no active plan, its startup hook is intentionally silent.
 
 ---
 
@@ -21,11 +27,11 @@ Not every route delivers every surface. This matrix is the difference between "i
 |---|---|---|---|
 | Plugin: `/plugin marketplace add` + `/plugin install` | Yes | **Yes** | **Yes**, through plugin-level lifecycle hooks, including quiet `SessionStart` recovery |
 | Qoder CLI plugin: `qoder plugins marketplace add` + `qoder plugins install` | Yes | No (Claude-specific command prompts are excluded) | **Yes**, through Qoder CLI lifecycle hooks, including `SessionStart`, `PreCompact`, and the Stop gate |
-| `npx skills add OthmanAdi/planning-with-files` | Yes | No (`commands/` is not copied) | Activation-scoped frontmatter hooks after the skill is invoked; no `SessionStart` |
+| `npx skills add Snotcarcass/planman --skill planman` | Yes | No (`commands/` is not copied) | Activation-scoped frontmatter hooks after the skill is invoked; no `SessionStart` |
 | ClawHub / manual skill copy to `~/.claude/skills/` | Yes | No | Activation-scoped frontmatter hooks after the skill is invoked; no `SessionStart` |
-| OpenCode: `npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g` (lands in `~/.agents/skills/`, which OpenCode reads) + `"plugin": ["opencode-planning-with-files"]` in `opencode.json` | Yes | `/pwf`, `/pwf-status` after copying the two command files from `.opencode/commands/` | **Yes**, native plugin hooks `chat.message`, `tool.execute.after`, `experimental.session.compacting`, `session.idle` gate; see [docs/opencode.md](opencode.md) |
-| Hermes Agent: `hermes skills install OthmanAdi/planning-with-files/.hermes/skills/planning-with-files` + `hermes plugins install OthmanAdi/planning-with-files/.hermes/plugins/planning-with-files` | Yes (the `.hermes` bundle; the canonical path is refused by Hermes' skills-guard scanner) | Hermes commands `/pwf`, `/pwf-status`, `/plan-status` | **Yes**, native plugin hooks `pre_llm_call`, `post_tool_call`, `pre_verify` (gate); see [docs/hermes.md](hermes.md) |
-| DeepSeek Harness: `npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g` (lands in `~/.agents/skills/`, which dsh reads) + `dsh plugin --profile web add dsh-planning-with-files` | Yes | `/pwf`, `/pwf-status`, registered by the plugin | **Yes**, native plugin listeners `agent/pre-step`, `tools/post-execute`, `agent/session-start` (compaction), `agent/turn-stopping` gate; see [docs/deepseek-harness.md](deepseek-harness.md) |
+| OpenCode: `npx skills add Snotcarcass/planman --skill planman -g` (lands in `~/.agents/skills/`, which OpenCode reads) + `"plugin": ["opencode-planning-with-files"]` in `opencode.json` | Yes | `/pwf`, `/pwf-status` after copying the two command files from `.opencode/commands/` | **Yes**, native plugin hooks `chat.message`, `tool.execute.after`, `experimental.session.compacting`, `session.idle` gate; see [docs/opencode.md](opencode.md) |
+| Hermes Agent: `hermes skills install Snotcarcass/planman/.hermes/skills/planning-with-files` + `hermes plugins install Snotcarcass/planman/.hermes/plugins/planning-with-files` | Yes (the `.hermes` compatibility bundle; the canonical path is refused by Hermes' skills-guard scanner) | Hermes commands `/pwf`, `/pwf-status`, `/plan-status` | **Yes**, native plugin hooks `pre_llm_call`, `post_tool_call`, `pre_verify` (gate); see [docs/hermes.md](hermes.md) |
+| DeepSeek Harness: `npx skills add Snotcarcass/planman --skill planman -g` (lands in `~/.agents/skills/`, which dsh reads) + `dsh plugin --profile web add dsh-planning-with-files` | Yes | `/pwf`, `/pwf-status`, registered by the plugin | **Yes**, native plugin listeners `agent/pre-step`, `tools/post-execute`, `agent/session-start` (compaction), `agent/turn-stopping` gate; see [docs/deepseek-harness.md](deepseek-harness.md) |
 
 Two conditions can leave a standalone skill route without active hooks:
 
@@ -45,7 +51,7 @@ sh scripts/plan-doctor.sh    # from your project root; reports resolution, injec
 Skill descriptions trigger probabilistically — in our July 2026 benchmark, unforced engagement was 60-67%, while an always-loaded rules-file instruction engaged 100% of the time. If you want the skill to fire every time a task is complex, add one line to your project's `CLAUDE.md` (or global `~/.claude/CLAUDE.md`):
 
 ```markdown
-When a task needs 3+ steps or 5+ tool calls, invoke the planning-with-files skill first and keep task_plan.md current.
+When a task needs 3+ steps or 5+ tool calls, invoke the Planman skill first and keep task_plan.md current.
 ```
 
 The skill description still handles discovery; the rules line makes engagement deterministic. Both together cost nothing when no complex task is running.
@@ -59,7 +65,7 @@ The skill description still handles discovery; the rules line makes engagement d
 Install directly using the Claude Code CLI:
 
 ```bash
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
@@ -77,7 +83,7 @@ The native integration targets **Qoder CLI**. Hooks require Bash and Python 3.10
 Install through Qoder CLI:
 
 ```bash
-qoder plugins marketplace add OthmanAdi/planning-with-files
+qoder plugins marketplace add Snotcarcass/planman
 qoder plugins install planning-with-files@planning-with-files
 qoder plugins list
 ```
@@ -85,8 +91,8 @@ qoder plugins list
 Restart Qoder CLI or run `/plugins reload` after installation. To validate the source checkout separately:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
-cd planning-with-files
+git clone https://github.com/Snotcarcass/planman.git
+cd planman
 qoder plugins validate .
 ```
 
@@ -101,8 +107,8 @@ Official references: [Qoder CLI plugins](https://docs.qoder.com/cli/plugins), [C
 For a local checkout, use Claude Code's supported session-only plugin path:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
-claude --plugin-dir ./planning-with-files
+git clone https://github.com/Snotcarcass/planman.git
+claude --plugin-dir ./planman
 ```
 
 ---
@@ -112,9 +118,9 @@ claude --plugin-dir ./planning-with-files
 If you only want the skill without the full plugin structure:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 mkdir -p ~/.claude/skills
-cp -r planning-with-files/skills/planning-with-files ~/.claude/skills/
+cp -r planman/skills/planman ~/.claude/skills/
 ```
 
 ---
@@ -124,10 +130,10 @@ cp -r planning-with-files/skills/planning-with-files ~/.claude/skills/
 Extract just the skill directly into your current directory:
 
 ```bash
-curl -L https://github.com/OthmanAdi/planning-with-files/archive/master.tar.gz | tar -xzv --strip-components=2 "planning-with-files-master/skills/planning-with-files"
+curl -L https://github.com/Snotcarcass/planman/archive/main.tar.gz | tar -xzv --strip-components=2 "planman-main/skills/planman"
 ```
 
-Then move `planning-with-files/` to `~/.claude/skills/`.
+Then move `planman/` to `~/.claude/skills/`. To use the former skill ID, install the compatibility alias with `--skill planning-with-files`.
 
 ---
 
@@ -136,7 +142,7 @@ Then move `planning-with-files/` to `~/.claude/skills/`.
 The workflow ships in Arabic, German, Spanish and both Chinese scripts alongside English. Each is its own skill, installed by name:
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files-de -g
+npx skills add Snotcarcass/planman --skill planning-with-files-de -g
 ```
 
 Installing a translation does not install the English skill, and installing English does not pull in any translation. See [languages.md](languages.md) for the full table, the repository layout, and how the language commands behave on the plugin route.
@@ -148,7 +154,7 @@ After installation, verify the intended route:
 1. For a plugin install, run `claude plugin list`, then inspect the plugin in `/plugin` or `/hooks`.
 2. Start a new Claude Code session in a project with an active plan and confirm that planning context is restored.
 3. In a project without an active plan, expect no startup message.
-4. For a standalone skill install, invoke `/planning-with-files`; its hooks are activation-scoped to that session.
+4. For a standalone skill install, invoke `/planman`; the legacy `/planning-with-files` alias also works. Its hooks are activation-scoped to that session.
 
 ---
 
@@ -197,7 +203,8 @@ qoder plugins marketplace remove planning-with-files
 ### Skills Only
 
 ```bash
-rm -rf ~/.claude/skills/planning-with-files
+rm -rf ~/.claude/skills/planman
+rm -rf ~/.claude/skills/planning-with-files  # compatibility alias, if installed
 ```
 
 ---
@@ -241,4 +248,4 @@ See [docs/deepseek-harness.md](deepseek-harness.md) for DeepSeek Harness (`dsh`)
 
 ## Need Help?
 
-If installation fails, check [docs/troubleshooting.md](troubleshooting.md) or open an issue at [github.com/OthmanAdi/planning-with-files/issues](https://github.com/OthmanAdi/planning-with-files/issues).
+If installation fails, check [docs/troubleshooting.md](troubleshooting.md) or open an issue at [github.com/Snotcarcass/planman/issues](https://github.com/Snotcarcass/planman/issues).

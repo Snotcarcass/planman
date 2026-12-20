@@ -10,7 +10,7 @@ import urllib.request
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'skills/planning-with-files/scripts/presentation.py'
+SCRIPT = Path(__file__).resolve().parents[1] / 'skills/planman/scripts/presentation.py'
 spec = importlib.util.spec_from_file_location('presentation', SCRIPT)
 presentation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(presentation)

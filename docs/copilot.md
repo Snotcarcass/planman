@@ -1,6 +1,6 @@
 # GitHub Copilot Setup
 
-Setting up planning-with-files for GitHub Copilot (CLI, VS Code, and Coding Agent).
+Setting up Planman for GitHub Copilot (CLI, VS Code, and Coding Agent).
 
 ---
 
@@ -16,14 +16,14 @@ Setting up planning-with-files for GitHub Copilot (CLI, VS Code, and Coding Agen
 ## Installation Methods
 
 ### Method 1: Repository-Level (Recommended)
-Copy both the `.github/hooks/` directory and the `skills/planning-with-files/` directory into your project:
+Copy both the `.github/hooks/` directory and the `skills/planman/` directory into your project:
 
 ```bash
 # Copy hooks (required — Copilot hook configuration and scripts)
 cp -r .github/hooks/ your-project/.github/hooks/
 
 # Copy skills (required — templates, session-catchup script, and SKILL.md)
-cp -r skills/planning-with-files/ your-project/.github/skills/planning-with-files/
+cp -r skills/planman/ your-project/.github/skills/planman/
 
 # Make scripts executable (macOS/Linux)
 chmod +x your-project/.github/hooks/scripts/*.sh
@@ -34,7 +34,7 @@ Hooks will auto-activate for all team members. This works across Copilot CLI, VS
 ### Method 2: Manual Setup
 1. Create `.github/hooks/planning-with-files.json`
 2. Copy hook scripts to `.github/hooks/scripts/`
-3. Copy `skills/planning-with-files/` to `.github/skills/planning-with-files/` (templates, session-catchup script)
+3. Copy `skills/planman/` to `.github/skills/planman/` (templates, session-catchup script)
 4. Ensure all scripts are executable (`chmod +x .github/hooks/scripts/*.sh`)
 
 ---

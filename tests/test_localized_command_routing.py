@@ -12,6 +12,7 @@ class LocalizedRoutingTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 command = (ROOT / "commands" / f"plan-{lang}.md").read_text(encoding="utf-8")
                 for token in (
+                    "planman:planman",
                     "planning-with-files:planning-with-files",
                     "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-plan-dir.sh",
                     "${CLAUDE_PLUGIN_ROOT}/scripts/init-session.sh",

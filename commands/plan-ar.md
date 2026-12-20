@@ -7,7 +7,7 @@ description: "بدء تخطيط الملفات بنمط Manus. إنشاء task_p
 - `$HOME/.claude/skills/planning-with-files-ar/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/i18n/planning-with-files-ar/SKILL.md`
 
-إذا لم يكن أي من المسارين موجودًا، استدعِ مهارة planning-with-files:planning-with-files وتابع العمل باللغة العربية.
+إذا لم يكن أي من المسارين موجودًا، استدعِ مهارة planman:planman (الاسم القديم planning-with-files:planning-with-files) وتابع العمل باللغة العربية.
 
 استعِد قبل أن تُنشئ. إذا كان `PWF_PLAN_ROOT` مضبوطًا، فتحقّق من أنه جذر مشروع مطلق وموجود، وارفض أي تثبيت غير صالح للجذر قبل قراءة أي ملف أو إنشائه. وإلا فجذر المشروع هو المجلد الحالي. حدّد المهمة المختارة باستخدام `sh ${CLAUDE_PLUGIN_ROOT}/scripts/resolve-plan-dir.sh` (وفي PowerShell: `& "$env:CLAUDE_PLUGIN_ROOT\scripts\resolve-plan-dir.ps1"`):
 - إذا طُبع مجلد فهو المهمة المختارة. استأنفها: اقرأ ملفاتها `task_plan.md` و`findings.md` و`progress.md` وحافظ عليها، ولا تكتب أبدًا فوق ملفات تخطيط موجودة.

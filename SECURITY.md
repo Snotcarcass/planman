@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Report suspected vulnerabilities privately through [GitHub Private Vulnerability Reporting](/planning-with-files/security/advisories/new) (Security tab -> Report a vulnerability). This opens a private advisory visible only to the maintainer until a fix ships.
+Report suspected vulnerabilities privately through [GitHub Private Vulnerability Reporting](https://github.com/Snotcarcass/planman/security/advisories/new) (Security tab -> Report a vulnerability). This opens a private advisory visible only to the maintainer until a fix ships.
 
 Include what you'd include in a normal bug report, plus:
 

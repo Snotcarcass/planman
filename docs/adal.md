@@ -1,6 +1,6 @@
 # AdaL CLI / Sylph AI Setup
 
-How to use planning-with-files with AdaL CLI (Sylph AI).
+How to use Planman with AdaL CLI (Sylph AI).
 
 ---
 
@@ -16,7 +16,7 @@ How to use planning-with-files with AdaL CLI (Sylph AI).
 
 ```bash
 # Add the marketplace (one-time setup)
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 
 # Browse and install via dialog
 /plugin
@@ -28,25 +28,25 @@ How to use planning-with-files with AdaL CLI (Sylph AI).
 ### Option 2: Copy to personal skills directory
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 mkdir -p ~/.adal/skills
-cp -r planning-with-files/skills/planning-with-files ~/.adal/skills/
+cp -r planman/skills/planman ~/.adal/skills/
 ```
 
 ### Option 3: Copy to project skills directory
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 mkdir -p .adal/skills
-cp -r planning-with-files/skills/planning-with-files .adal/skills/
+cp -r planman/skills/planman .adal/skills/
 ```
 
 ### Option 4: Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 New-Item -ItemType Directory -Force -Path $env:USERPROFILE\.adal\skills
-Copy-Item -Recurse -Path "planning-with-files\skills\planning-with-files" -Destination "$env:USERPROFILE\.adal\skills\"
+Copy-Item -Recurse -Path "planman\skills\planman" -Destination "$env:USERPROFILE\.adal\skills\"
 ```
 
 ---
@@ -77,7 +77,7 @@ This shows skills from all sources (personal, project, plugins):
 > Skills (Page 1/1)
 
 Personal (~/.adal/skills/):
-  planning-with-files
+  planman
 
 Project (.adal/skills/):
   (none)
@@ -108,7 +108,7 @@ Manage external skills from GitHub:
 your-project/
 ├── .adal/
 │   └── skills/
-│       └── planning-with-files/
+│       └── planman/
 │           ├── SKILL.md
 │           ├── templates/
 │           │   ├── task_plan.md
@@ -133,7 +133,7 @@ your-project/
 
 ## Templates
 
-The templates in `.adal/skills/planning-with-files/templates/` work in AdaL:
+The templates in `.adal/skills/planman/templates/` work in AdaL:
 
 - `task_plan.md` - Phase tracking template
 - `findings.md` - Research storage template
@@ -149,13 +149,13 @@ Helper scripts for manual execution (AdaL executes scripts via bash):
 
 ```bash
 # Initialize planning files
-bash ~/.adal/skills/planning-with-files/scripts/init-session.sh
+bash ~/.adal/skills/planman/scripts/init-session.sh
 
 # Check task completion
-bash ~/.adal/skills/planning-with-files/scripts/check-complete.sh
+bash ~/.adal/skills/planman/scripts/check-complete.sh
 
 # Session recovery
-python ~/.adal/skills/planning-with-files/scripts/session-catchup.py --metadata $(pwd)
+python ~/.adal/skills/planman/scripts/session-catchup.py --metadata $(pwd)
 ```
 
 This explicit mode reads same-project local session records and emits aggregate counts only. Use `--replay` only for a deliberate bounded replay. Bare invocation and automatic hooks do not inspect agent session stores.
@@ -163,21 +163,21 @@ This explicit mode reads same-project local session records and emits aggregate 
 Windows PowerShell:
 ```powershell
 # Initialize planning files
-powershell -File "$env:USERPROFILE\.adal\skills\planning-with-files\scripts\init-session.ps1"
+powershell -File "$env:USERPROFILE\.adal\skills\planman\scripts\init-session.ps1"
 
 # Check task completion
-powershell -File "$env:USERPROFILE\.adal\skills\planning-with-files\scripts\check-complete.ps1"
+powershell -File "$env:USERPROFILE\.adal\skills\planman\scripts\check-complete.ps1"
 ```
 
 ---
 
 ## Tips for AdaL Users
 
-1. **Use /skills command:** Verify planning-with-files is active after installation.
+1. **Use /skills command:** Verify Planman is active after installation.
 
 2. **Use explicit prompts:** Be explicit when starting complex tasks:
    ```
-   This is a complex task. Let's use the planning-with-files pattern.
+   This is a complex task. Let's use Planman.
    Start by creating task_plan.md with the goal and phases.
    ```
 
@@ -192,4 +192,4 @@ powershell -File "$env:USERPROFILE\.adal\skills\planning-with-files\scripts\chec
 ## Need Help?
 
 - AdaL Documentation: [docs.sylph.ai](https://docs.sylph.ai/)
-- Open an issue at [github.com/OthmanAdi/planning-with-files/issues](https://github.com/OthmanAdi/planning-with-files/issues)
+- Open an issue at [github.com/Snotcarcass/planman/issues](https://github.com/Snotcarcass/planman/issues)

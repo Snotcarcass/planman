@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
-title: "planning-with-files"
-abstract: "Persistent file-based planning for AI coding agents, installable across 60+ agents via the Agent Skills standard. Implements Manus-style markdown working memory (task_plan.md, findings.md, progress.md) with per-turn plan re-injection, session recovery after /clear and compaction, SHA-256 plan attestation, and an opt-in completion gate for long-running agent tasks."
+title: "Planman"
+abstract: "Planman is persistent file-based planning for AI coding agents, installable across 60+ agents via the Agent Skills standard. It implements Manus-style markdown working memory (task_plan.md, findings.md, progress.md) with per-turn plan re-injection, session recovery after /clear and compaction, SHA-256 plan attestation, and an opt-in completion gate for long-running agent tasks. The legacy skill identifier planning-with-files remains available as a compatibility alias."
 authors:
   - family-names: Adi
     given-names: Ahmad Othman Ammar
@@ -10,8 +10,8 @@ authors:
 version: "3.33.0"
 date-released: "2026-12-12"
 license: MIT
-url: "/planning-with-files"
-repository-code: "/planning-with-files"
+url: "/planman"
+repository-code: "/planman"
 keywords:
   - claude-code
   - agent-skill

@@ -2,6 +2,8 @@
 
 Common issues and their solutions.
 
+Planman is the current skill name. New installs should use `/planman` and `~/.claude/skills/planman/`; the former `/planning-with-files` command and skill ID remain compatibility aliases. Existing examples below that use the old name apply to those installs.
+
 ---
 
 ## Templates not found in cache (after update)
@@ -16,7 +18,7 @@ Common issues and their solutions.
 
 ```bash
 /plugin uninstall planning-with-files@planning-with-files
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
@@ -83,7 +85,7 @@ ls -la task_plan.md findings.md progress.md
 ```
 
 If files are missing, they may have been created in:
-- The skill installation folder (`~/.claude/skills/planning-with-files/`)
+- The skill installation folder (`~/.claude/skills/planman/`), or `~/.claude/skills/planning-with-files/` for a legacy install
 - A temporary directory
 - A different working directory
 
@@ -107,7 +109,7 @@ If files are missing, they may have been created in:
    ```
    For a standalone skill install:
    ```bash
-   ls ~/.claude/skills/planning-with-files/
+   ls ~/.claude/skills/planman/  # legacy installs may use ~/.claude/skills/planning-with-files/
    ```
 
 3. **Check that an active plan exists:**
@@ -127,7 +129,7 @@ If files are missing, they may have been created in:
 
 ## SessionStart hook appears silent
 
-**Issue:** No planning-with-files message appears when starting Claude Code.
+**Issue:** No Planman message appears when starting Claude Code.
 
 **Solution:**
 
@@ -228,7 +230,7 @@ See [docs/cursor.md](cursor.md) for Cursor IDE troubleshooting.
 
 ## Still stuck?
 
-Open an issue at [github.com/OthmanAdi/planning-with-files/issues](https://github.com/OthmanAdi/planning-with-files/issues) with:
+Open an issue at [github.com/Snotcarcass/planman/issues](https://github.com/Snotcarcass/planman/issues) with:
 
 - Your Claude Code version (`claude --version`)
 - Your operating system

@@ -1,6 +1,6 @@
 # Autohand Code Setup
 
-How to use planning-with-files with [Autohand Code](https://github.com/autohandai/code-cli/).
+How to use Planman with [Autohand Code](https://github.com/autohandai/code-cli/).
 
 ---
 
@@ -23,7 +23,7 @@ Autohand Code discovers skills from multiple locations, including:
 Install with the shared Agent Skills installer:
 
 ```bash
-npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g
+npx skills add Snotcarcass/planman --skill planman -g
 ```
 
 This installs into the shared Agent Skills convention that Autohand Code can scan.
@@ -35,10 +35,10 @@ This installs into the shared Agent Skills convention that Autohand Code can sca
 Install just for your user account:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 mkdir -p ~/.autohand/skills
-cp -r /tmp/planning-with-files/skills/planning-with-files ~/.autohand/skills/
-rm -rf /tmp/planning-with-files
+cp -r /tmp/planman/skills/planman ~/.autohand/skills/
+rm -rf /tmp/planman
 ```
 
 ---
@@ -48,12 +48,12 @@ rm -rf /tmp/planning-with-files
 Commit the skill to a project so the whole team gets the same planning workflow:
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 mkdir -p .autohand/skills
-cp -r /tmp/planning-with-files/skills/planning-with-files .autohand/skills/
-git add .autohand/skills/planning-with-files
-git commit -m "Add planning-with-files skill for Autohand Code"
-rm -rf /tmp/planning-with-files
+cp -r /tmp/planman/skills/planman .autohand/skills/
+git add .autohand/skills/planman
+git commit -m "Add Planman skill for Autohand Code"
+rm -rf /tmp/planman
 ```
 
 ---

@@ -1,8 +1,9 @@
 """
-planning-with-files + BoxLite quickstart
+Planman + BoxLite quickstart
 
-Runs Claude Code with the planning-with-files skill inside a BoxLite micro-VM.
-The skill is injected into the VM filesystem via ClaudeBox's Skill API.
+Runs Claude Code with the Planman skill inside a BoxLite micro-VM.
+The skill is injected into the VM filesystem via ClaudeBox's Skill API; a
+legacy `planning-with-files` installation is also accepted.
 
 Requirements:
     pip install claudebox
@@ -20,38 +21,45 @@ from claudebox import ClaudeBox, Skill
 
 def load_skill() -> Skill:
     """
-    Build a ClaudeBox Skill from the planning-with-files SKILL.md.
+    Build a ClaudeBox Skill from the canonical Planman SKILL.md.
 
-    Reads the SKILL.md from your local Claude Code skills directory.
-    If not installed locally, falls back to fetching from the repo.
+    Reads the canonical skill first and falls back to the full legacy alias
+    from your local Claude Code skills directory.
     """
-    skill_base = Path.home() / ".claude" / "skills" / "planning-with-files"
+    skills_dir = Path.home() / ".claude" / "skills"
+    candidates = (
+        ("planman", skills_dir / "planman"),
+        ("planning-with-files", skills_dir / "planning-with-files"),
+    )
+    skill_name, skill_base = next(
+        ((name, path) for name, path in candidates if (path / "SKILL.md").is_file()),
+        ("planman", candidates[0][1]),
+    )
     skill_md_path = skill_base / "SKILL.md"
     check_complete_path = skill_base / "scripts" / "check-complete.sh"
+    vm_skill_dir = f"/root/.claude/skills/{skill_name}"
 
-    if not skill_md_path.exists():
+    if not skill_md_path.is_file():
         raise FileNotFoundError(
-            "planning-with-files is not installed locally.\n"
-            "Install it first:\n"
-            "  /plugin marketplace add OthmanAdi/planning-with-files\n"
-            "  /plugin install planning-with-files@planning-with-files"
+            "Planman is not installed locally. Install the canonical skill with:\n"
+            "  npx skills add Snotcarcass/planman --skill planman -g\n"
+            "For an existing legacy setup, use --skill planning-with-files instead."
         )
 
     files = {
-        "/root/.claude/skills/planning-with-files/SKILL.md": skill_md_path.read_text(),
+        f"{vm_skill_dir}/SKILL.md": skill_md_path.read_text(),
     }
 
     # Include the stop hook script if available
-    if check_complete_path.exists():
-        files["/root/.claude/skills/planning-with-files/scripts/check-complete.sh"] = (
-            check_complete_path.read_text()
-        )
+    if check_complete_path.is_file():
+        files[f"{vm_skill_dir}/scripts/check-complete.sh"] = check_complete_path.read_text()
 
     return Skill(
-        name="planning-with-files",
+        name=skill_name,
         description=(
-            "Manus-style file-based planning. Creates task_plan.md, findings.md, "
-            "and progress.md. Use for complex multi-step tasks requiring >5 tool calls."
+            "Planman provides Manus-style file-based planning. It creates "
+            "task_plan.md, findings.md, and progress.md. Use for complex "
+            "multi-step tasks requiring more than five tool calls."
         ),
         files=files,
     )
@@ -60,7 +68,7 @@ def load_skill() -> Skill:
 async def main():
     skill = load_skill()
 
-    print("Starting BoxLite VM with planning-with-files skill...")
+    print("Starting BoxLite VM with Planman skill...")
 
     async with ClaudeBox(
         session_id="planning-demo",
@@ -69,7 +77,7 @@ async def main():
         print("VM running. Invoking planning session...\n")
 
         result = await box.code(
-            "/planning-with-files:plan\n\n"
+            f"/{skill.name}:plan\n\n"
             "Task: Build a REST API endpoint for user authentication with JWT tokens. "
             "Plan the implementation phases, identify the key files to create, "
             "and list the dependencies needed."
@@ -101,7 +109,7 @@ async def persistent_session_example():
     # Session 1
     async with ClaudeBox(session_id="multi-session-demo", skills=[skill]) as box:
         await box.code(
-            "/planning-with-files:plan\n\n"
+            f"/{skill.name}:plan\n\n"
             "Task: Refactor the user service to support multi-tenancy."
         )
         print("Session 1 complete. Plan created inside VM.")

@@ -7,7 +7,7 @@ Lies den deutschen Skill-Text aus dem ersten dieser Pfade, der existiert, und fo
 - `$HOME/.claude/skills/planning-with-files-de/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/i18n/planning-with-files-de/SKILL.md`
 
-Existiert keiner der beiden Pfade, rufe die planning-with-files:planning-with-files Skill auf und arbeite auf Deutsch weiter.
+Existiert keiner der beiden Pfade, rufe die planman:planman Skill auf (der alte Name ist planning-with-files:planning-with-files) und arbeite auf Deutsch weiter.
 
 Erst wiederherstellen, dann erstellen. Ist `PWF_PLAN_ROOT` gesetzt, prüfe, dass es ein absoluter, existierender Projektstamm ist; lehne einen ungültigen Stamm-Pin ab, bevor du Dateien liest oder erstellst. Andernfalls ist der Projektstamm das aktuelle Verzeichnis. Löse die ausgewählte Aufgabe mit `sh ${CLAUDE_PLUGIN_ROOT}/scripts/resolve-plan-dir.sh` auf (PowerShell: `& "$env:CLAUDE_PLUGIN_ROOT\scripts\resolve-plan-dir.ps1"`):
 - Ein ausgegebenes Verzeichnis ist die ausgewählte Aufgabe. Setze sie fort: Lies ihre `task_plan.md`, `findings.md` und `progress.md` und bewahre sie; überschreibe niemals vorhandene Planungsdateien.

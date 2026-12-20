@@ -31,6 +31,11 @@ def test_optional_parity_scope_is_exact_and_maintained(bumper) -> None:
 
     assert optional_paths == {CLAWHUB_SKILL}
     assert optional_paths <= parity_paths
+    assert len(bumper.PARITY_FILES) == len(parity_paths) == 24
+    assert "skills/planman/SKILL.md" in parity_paths
+    assert "skills/planning-with-files/SKILL.md" in parity_paths
+    assert ".agents/skills/planman/SKILL.md" in parity_paths
+    assert ".agents/skills/planning-with-files/SKILL.md" in parity_paths
 
 
 def test_absent_optional_clawhub_staging_succeeds(
@@ -89,7 +94,7 @@ def test_present_optional_clawhub_staging_is_validated(
 def test_absent_required_parity_file_still_fails(
     bumper, monkeypatch, tmp_path: Path, capsys
 ) -> None:
-    required_skill = "skills/planning-with-files/SKILL.md"
+    required_skill = "skills/planman/SKILL.md"
     monkeypatch.setattr(bumper, "REPO_ROOT", tmp_path)
     monkeypatch.setattr(bumper, "PARITY_FILES", [(required_skill, "skill_md")])
 

@@ -307,4 +307,4 @@ If injection is quiet, check the installed route and invocation scope, the opt-o
 
 Keep relevant errors and the attempts made in the planning files. When a retry fails, change the approach and preserve the evidence that informs the next decision. Capture transient searches, browser content, and documents in `findings.md` while they remain available. On handoff, the goal, current phase, last result, and one next action should be answerable from the selected files alone. Keep verification evidence in `progress.md` and recheck when the tested input or latest attempt changes.
 
-Further details are in the repository's [attestation locking and fallback](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/attestation-locking.md) and [performance notes](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/perf-notes.md).
+Further details are in the repository's [attestation locking and fallback](https://github.com/Snotcarcass/planman/blob/main/docs/attestation-locking.md) and [performance notes](https://github.com/Snotcarcass/planman/blob/main/docs/perf-notes.md).

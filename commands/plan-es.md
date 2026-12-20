@@ -7,7 +7,7 @@ Lee el texto de la habilidad en español desde la primera de estas rutas que exi
 - `$HOME/.claude/skills/planning-with-files-es/SKILL.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/i18n/planning-with-files-es/SKILL.md`
 
-Si ninguna de las dos rutas existe, invoca la habilidad planning-with-files:planning-with-files y continúa trabajando en español.
+Si ninguna de las dos rutas existe, invoca la habilidad planman:planman (el alias anterior es planning-with-files:planning-with-files) y continúa trabajando en español.
 
 Restaura antes de crear. Si `PWF_PLAN_ROOT` está definido, valida que sea una raíz de proyecto absoluta y existente; rechaza un pin de raíz no válido antes de leer o crear archivos. Si no, la raíz del proyecto es el directorio actual. Resuelve la tarea seleccionada con `sh ${CLAUDE_PLUGIN_ROOT}/scripts/resolve-plan-dir.sh` (PowerShell: `& "$env:CLAUDE_PLUGIN_ROOT\scripts\resolve-plan-dir.ps1"`):
 - Un directorio impreso es la tarea seleccionada. Reanúdala: lee sus `task_plan.md`, `findings.md` y `progress.md` y consérvalos; nunca sobrescribas archivos de planificación existentes.

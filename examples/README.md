@@ -633,7 +633,7 @@ COMPLETE TASK
 
 Want to see more examples? Check out:
 - [file-only-recovery/](file-only-recovery/README.md) - public fixture for the current file-only recovery protocol
-- [examples.md](../skills/planning-with-files/examples.md) - Additional patterns and use cases
+- [examples.md](../skills/planman/examples.md) - Additional patterns and use cases
 
 ---
 

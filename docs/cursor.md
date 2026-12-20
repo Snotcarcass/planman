@@ -1,6 +1,6 @@
 # Cursor IDE Setup
 
-How to use planning-with-files with Cursor IDE — now with full hook support.
+How to use Planman with Cursor IDE — now with full hook support. The Cursor adapter keeps its existing `planning-with-files` skill directory for compatibility.
 
 ---
 
@@ -15,15 +15,15 @@ as the supplied scripts, such as `stop.sh`. Back up or rename those files and
 update their existing registrations first; the copy replaces same-named scripts.
 
 ```bash
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 mkdir -p .cursor/skills
-cp -r planning-with-files/.cursor/skills/planning-with-files .cursor/skills/
-cp -r planning-with-files/.cursor/hooks .cursor/
-cp planning-with-files/.cursor/hooks.windows.json .cursor/
+cp -r planman/.cursor/skills/planning-with-files .cursor/skills/
+cp -r planman/.cursor/hooks .cursor/
+cp planman/.cursor/hooks.windows.json .cursor/
 if [ -e .cursor/hooks.json ]; then
   echo "Kept the existing .cursor/hooks.json. Merge the planning-with-files entries into it."
 else
-  cp planning-with-files/.cursor/hooks.json .cursor/
+  cp planman/.cursor/hooks.json .cursor/
 fi
 ```
 
@@ -31,7 +31,7 @@ This copies the skill files, hook scripts, and hooks config to your project. It
 works whether or not the project already has a `.cursor` directory. The skill
 lands in `.cursor/skills/planning-with-files/` and the scripts in
 `.cursor/hooks/`, next to any rules, skills, and hooks you already have. Do not
-use `cp -r planning-with-files/.cursor .cursor`. When `.cursor` already exists,
+use `cp -r planman/.cursor .cursor`. When `.cursor` already exists,
 `cp` copies into it and creates `.cursor/.cursor/`, where Cursor does not look.
 
 The commands never overwrite an existing `hooks.json`. If they printed the
@@ -42,16 +42,16 @@ rename it first.
 
 ### Option 2: Manual setup
 
-1. Copy `.cursor/skills/planning-with-files/` to `.cursor/skills/planning-with-files/` in your project
-2. Copy `.cursor/hooks.json` to `.cursor/hooks.json`, or merge it into an existing one (see below)
-3. Copy the files in `.cursor/hooks/` to `.cursor/hooks/`
+1. Copy `planman/.cursor/skills/planning-with-files/` to `.cursor/skills/` in your project
+2. Copy `planman/.cursor/hooks.json` to `.cursor/hooks.json`, or merge it into an existing one (see below)
+3. Copy the files in `planman/.cursor/hooks/` to `.cursor/hooks/`
 
 ### Existing hooks.json
 
 If your project already has `.cursor/hooks.json`, keep it and add the
 planning-with-files registrations to it:
 
-1. For each event in `planning-with-files/.cursor/hooks.json` (`sessionStart`,
+1. For each event in `planman/.cursor/hooks.json` (`sessionStart`,
    `preToolUse`, `postToolUse`, `stop`), append its entry to the array with the
    same name in your file. Create the array if your file has no such event.
 2. Leave your existing entries, other events, and `"version": 1` as they are.
@@ -284,4 +284,4 @@ Your planning files (task_plan.md, findings.md, progress.md) are fully compatibl
 
 ## Need Help?
 
-Open an issue at [github.com/OthmanAdi/planning-with-files/issues](https://github.com/OthmanAdi/planning-with-files/issues).
+Open an issue at [github.com/Snotcarcass/planman/issues](https://github.com/Snotcarcass/planman/issues).

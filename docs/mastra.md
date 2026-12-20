@@ -1,6 +1,8 @@
 # Mastra Code Setup
 
-Using planning-with-files with [Mastra Code](https://code.mastra.ai/).
+Using Planman with [Mastra Code](https://code.mastra.ai/).
+
+Planman is the canonical skill name. These native host bundles retain the legacy `planning-with-files` identifier for compatibility.
 
 ---
 
@@ -16,18 +18,18 @@ Share the skill with your entire team by adding it to your repository:
 
 ```bash
 # In your project repository
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy the Mastra Code skill to your repo
-cp -r /tmp/planning-with-files/.mastracode .
+cp -r /tmp/planman/.mastracode .
 
 # Commit to share with team
 git add .mastracode/
-git commit -m "Add planning-with-files skill for Mastra Code"
+git commit -m "Add Planman skill for Mastra Code"
 git push
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 Now everyone on your team using Mastra Code will have access to the skill.
@@ -38,18 +40,18 @@ Install just for yourself:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy skill to your personal Mastra Code skills folder
 mkdir -p ~/.mastracode/skills
-cp -r /tmp/planning-with-files/.mastracode/skills/planning-with-files ~/.mastracode/skills/
+cp -r /tmp/planman/.mastracode/skills/planning-with-files ~/.mastracode/skills/
 
 # Copy hooks (required for plan enforcement)
 # If you already have ~/.mastracode/hooks.json, merge the entries manually
-cp /tmp/planning-with-files/.mastracode/hooks.json ~/.mastracode/hooks.json
+cp /tmp/planman/.mastracode/hooks.json ~/.mastracode/hooks.json
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 > **Note:** If you already have a `~/.mastracode/hooks.json`, do not overwrite it. Instead, merge the PreToolUse, PostToolUse, and Stop entries from the skill's hooks.json into your existing file.
@@ -174,7 +176,7 @@ No conflict. Mastra Code checks `.mastracode/skills/` first, then falls back to 
 
 ## Support
 
-- **GitHub Issues:** https://github.com/OthmanAdi/planning-with-files/issues
+- **GitHub Issues:** https://github.com/Snotcarcass/planman/issues
 - **Mastra Code Docs:** https://code.mastra.ai/configuration
 - **Author:** [@OthmanAdi](https://github.com/OthmanAdi)
 
@@ -184,5 +186,5 @@ No conflict. Mastra Code checks `.mastracode/skills/` first, then falls back to 
 
 - [Quick Start Guide](quickstart.md)
 - [Workflow Diagram](workflow.md)
-- [Manus Principles](../skills/planning-with-files/reference.md)
-- [Real Examples](../skills/planning-with-files/examples.md)
+- [Manus Principles](../skills/planman/reference.md)
+- [Real Examples](../skills/planman/examples.md)

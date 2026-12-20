@@ -6,7 +6,7 @@ Working examples for running planning-with-files inside [BoxLite](https://boxlit
 
 | File | Description |
 |------|-------------|
-| `quickstart.py` | Full Python example — loads planning-with-files as a ClaudeBox Skill, runs a planning session inside a BoxLite VM |
+| `quickstart.py` | Full Python example — loads the Planman skill, runs a planning session inside a BoxLite VM |
 
 ## Requirements
 

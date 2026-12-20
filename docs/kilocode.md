@@ -1,6 +1,6 @@
 # Kilo Code Support
 
-Planning with Files is fully supported on Kilo Code through native integration.
+Planman (formerly Planning with Files) is fully supported on Kilo Code through native skills.
 
 ## Quick Start
 
@@ -14,24 +14,28 @@ Planning with Files is fully supported on Kilo Code through native integration.
 
 Clone or copy the skill to your project's `.kilocode/skills/` directory:
 
+The repository keeps the former `planning-with-files` skill as a full compatibility
+alias. Use `planman/skills/planning-with-files` instead of
+`planman/skills/planman` only when you specifically need the old skill ID.
+
 **Unix/Linux/macOS:**
 ```bash
 # Option A: Clone the repository
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 
 # Copy the skill to Kilo Code's skills directory
 mkdir -p .kilocode/skills
-cp -r planning-with-files/skills/planning-with-files .kilocode/skills/
+cp -r planman/skills/planman .kilocode/skills/
 ```
 
 **Windows (PowerShell):**
 ```powershell
 # Option A: Clone the repository
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 
 # Copy the skill to Kilo Code's skills directory
 New-Item -ItemType Directory -Force -Path .kilocode\skills
-Copy-Item -Recurse -Force planning-with-files\skills\planning-with-files .kilocode\skills\
+Copy-Item -Recurse -Force planman\skills\planman .kilocode\skills\
 ```
 
 ### Manual Installation (Project-Level)
@@ -42,14 +46,14 @@ Copy the skill directory to your project:
 ```bash
 # From the cloned repository
 mkdir -p .kilocode/skills
-cp -r planning-with-files/skills/planning-with-files .kilocode/skills/
+cp -r planman/skills/planman .kilocode/skills/
 ```
 
 **Windows (PowerShell):**
 ```powershell
 # From the cloned repository
 New-Item -ItemType Directory -Force -Path .kilocode\skills
-Copy-Item -Recurse -Force planning-with-files\skills\planning-with-files .kilocode\skills\
+Copy-Item -Recurse -Force planman\skills\planman .kilocode\skills\
 ```
 
 ### Global Installation (User-Level)
@@ -60,14 +64,14 @@ To make the skill available across all projects:
 ```bash
 # Copy to global skills directory
 mkdir -p ~/.kilocode/skills
-cp -r planning-with-files/skills/planning-with-files ~/.kilocode/skills/
+cp -r planman/skills/planman ~/.kilocode/skills/
 ```
 
 **Windows (PowerShell):**
 ```powershell
 # Copy to global skills directory (replace YourUsername with your actual username)
 New-Item -ItemType Directory -Force -Path C:\Users\YourUsername\.kilocode\skills
-Copy-Item -Recurse -Force planning-with-files\skills\planning-with-files C:\Users\YourUsername\.kilocode\skills\
+Copy-Item -Recurse -Force planman\skills\planman C:\Users\YourUsername\.kilocode\skills\
 ```
 
 ### Verifying Installation
@@ -75,7 +79,7 @@ Copy-Item -Recurse -Force planning-with-files\skills\planning-with-files C:\User
 After installation, verify the skill is loaded:
 
 1. **Restart Kilo Code** (if needed)
-2. Ask the agent: "Do you have access to the planning-with-files skill?"
+2. Ask the agent: "Do you have access to the Planman skill?"
 3. The agent should confirm the skill is loaded
 
 **Testing PowerShell Scripts (Windows):**
@@ -84,10 +88,10 @@ After installation, you can test the PowerShell scripts:
 
 ```powershell
 # Test init-session.ps1
-.\.kilocode\skills\planning-with-files\scripts\init-session.ps1
+.\.kilocode\skills\planman\scripts\init-session.ps1
 
 # Test check-complete.ps1
-.\.kilocode\skills\planning-with-files\scripts\check-complete.ps1
+.\.kilocode\skills\planman\scripts\check-complete.ps1
 ```
 
 The scripts should create `task_plan.md`, `findings.md`, and `progress.md` files in your project root.
@@ -95,9 +99,9 @@ The scripts should create `task_plan.md`, `findings.md`, and `progress.md` files
 ### File Structure
 
 ```
-~/.kilocode/skills/planning-with-files/          (Global)
+~/.kilocode/skills/planman/          (Global)
 OR
-.kilocode/skills/planning-with-files/             (Project)
+.kilocode/skills/planman/             (Project)
 ├── SKILL.md              # Skill definition
 ├── examples.md           # Real-world examples
 ├── reference.md          # Advanced reference
@@ -112,16 +116,16 @@ OR
     └── check-complete.ps1 # Windows (PowerShell)
 ```
 
-**Important**: The `name` field in `SKILL.md` must match the directory name (`planning-with-files`).
+**Important**: The `name` field in `SKILL.md` must match the directory name (`planman`).
 
 ## File Locations
 
 | Type | Global Location | Project Location |
 |------|-----------------|------------------|
-| **Skill** | `~/.kilocode/skills/planning-with-files/SKILL.md` | `.kilocode/skills/planning-with-files/SKILL.md` |
-| **Templates** | `~/.kilocode/skills/planning-with-files/templates/` | `.kilocode/skills/planning-with-files/templates/` |
-| **Scripts (Unix/Linux/macOS)** | `~/.kilocode/skills/planning-with-files/scripts/*.sh` | `.kilocode/skills/planning-with-files/scripts/*.sh` |
-| **Scripts (Windows PowerShell)** | `~/.kilocode/skills/planning-with-files/scripts/*.ps1` | `.kilocode/skills/planning-with-files/scripts/*.ps1` |
+| **Skill** | `~/.kilocode/skills/planman/SKILL.md` | `.kilocode/skills/planman/SKILL.md` |
+| **Templates** | `~/.kilocode/skills/planman/templates/` | `.kilocode/skills/planman/templates/` |
+| **Scripts (Unix/Linux/macOS)** | `~/.kilocode/skills/planman/scripts/*.sh` | `.kilocode/skills/planman/scripts/*.sh` |
+| **Scripts (Windows PowerShell)** | `~/.kilocode/skills/planman/scripts/*.ps1` | `.kilocode/skills/planman/scripts/*.ps1` |
 | **Your Files** | `task_plan.md`, `findings.md`, `progress.md` in project root |
 
 ## Quick Commands
@@ -131,19 +135,19 @@ OR
 **Unix/Linux/macOS:**
 ```bash
 # Initialize planning files
-~/.kilocode/skills/planning-with-files/scripts/init-session.sh
+~/.kilocode/skills/planman/scripts/init-session.sh
 
 # Verify task completion
-~/.kilocode/skills/planning-with-files/scripts/check-complete.sh
+~/.kilocode/skills/planman/scripts/check-complete.sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
 # Initialize planning files
-$env:USERPROFILE\.kilocode\skills\planning-with-files\scripts\init-session.ps1
+$env:USERPROFILE\.kilocode\skills\planman\scripts\init-session.ps1
 
 # Verify task completion
-$env:USERPROFILE\.kilocode\skills\planning-with-files\scripts\check-complete.ps1
+$env:USERPROFILE\.kilocode\skills\planman\scripts\check-complete.ps1
 ```
 
 **For Project Installation:**
@@ -151,19 +155,19 @@ $env:USERPROFILE\.kilocode\skills\planning-with-files\scripts\check-complete.ps1
 **Unix/Linux/macOS:**
 ```bash
 # Initialize planning files
-./.kilocode/skills/planning-with-files/scripts/init-session.sh
+./.kilocode/skills/planman/scripts/init-session.sh
 
 # Verify task completion
-./.kilocode/skills/planning-with-files/scripts/check-complete.sh
+./.kilocode/skills/planman/scripts/check-complete.sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
 # Initialize planning files
-.\.kilocode\skills\planning-with-files\scripts\init-session.ps1
+.\.kilocode\skills\planman\scripts\init-session.ps1
 
 # Verify task completion
-.\.kilocode\skills\planning-with-files\scripts\check-complete.ps1
+.\.kilocode\skills\planman\scripts\check-complete.ps1
 ```
 
 ## Migrating from Cursor/Windsurf (Windsurf became Devin Desktop in June 2026)
@@ -172,12 +176,12 @@ Planning files are fully compatible. Simply copy your `task_plan.md`, `findings.
 
 ## Additional Resources
 
-**For Global Installation:** (installed at `~/.kilocode/skills/planning-with-files/`)
-- [Examples](../skills/planning-with-files/examples.md) - Real-world examples
-- [Reference](../skills/planning-with-files/reference.md) - Advanced reference documentation
-- [PowerShell Scripts](../skills/planning-with-files/scripts/) - Utility scripts for Windows
+**For Global Installation:** (installed at `~/.kilocode/skills/planman/`)
+- [Examples](../skills/planman/examples.md) - Real-world examples
+- [Reference](../skills/planman/reference.md) - Advanced reference documentation
+- [PowerShell Scripts](../skills/planman/scripts/) - Utility scripts for Windows
 
-**For Project Installation:** (installed at `.kilocode/skills/planning-with-files/`)
-- [Examples](../skills/planning-with-files/examples.md) - Real-world examples
-- [Reference](../skills/planning-with-files/reference.md) - Advanced reference documentation
-- [PowerShell Scripts](../skills/planning-with-files/scripts/) - Utility scripts for Windows
+**For Project Installation:** (installed at `.kilocode/skills/planman/`)
+- [Examples](../skills/planman/examples.md) - Real-world examples
+- [Reference](../skills/planman/reference.md) - Advanced reference documentation
+- [PowerShell Scripts](../skills/planman/scripts/) - Utility scripts for Windows

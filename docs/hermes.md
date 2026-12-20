@@ -1,6 +1,6 @@
 # Hermes Agent Setup
 
-planning-with-files treats [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research as a first-class host: the Hermes CLI, the Hermes TUI and gateway sessions, and the Hermes Desktop app all run the same adapter. The base installation was verified against the Hermes v0.19.1 source and a live Hermes install on Windows; the Hermes 0.21.3 working-directory rewrite described below was reproduced with the 0.21.0 source. The session-selector hook and tool contracts were checked against the v0.22.2 source. The POSIX paths follow Hermes' own defaults.
+Planman supports [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research as a first-class host: the Hermes CLI, the Hermes TUI and gateway sessions, and the Hermes Desktop app all run the same adapter. The base installation was verified against the Hermes v0.19.1 source and a live Hermes install on Windows; the Hermes 0.21.3 working-directory rewrite described below was reproduced with the 0.21.0 source. The session-selector hook and tool contracts were checked against the v0.22.2 source. The POSIX paths follow Hermes' own defaults.
 
 The adapter has two parts:
 
@@ -28,15 +28,15 @@ Two commands, both from the Hermes hub and both verified on Hermes 0.19.1.
 ### 1. Install the skill bundle
 
 ```bash
-hermes skills install OthmanAdi/planning-with-files/.hermes/skills/planning-with-files --yes
+hermes skills install Snotcarcass/planman/.hermes/skills/planning-with-files --yes
 ```
 
-Install this path, not `skills/planning-with-files`. The canonical `SKILL.md` carries Claude Code hook frontmatter (`allowed-tools`, hook scalars with command substitution, deep relative links) that Hermes' `skills-guard` scanner classifies as dangerous, and the hub refuses a dangerous verdict even with `--force`. The `.hermes` bundle scans `SAFE`. The hub delivers `SKILL.md`, `scripts/check-complete.sh`, `scripts/init-session.sh`, `scripts/session-catchup.py` and the three templates into `<HERMES_HOME>/skills/planning-with-files/`.
+Install this Hermes-specific path, not the Claude Code canonical `skills/planman/` or its `skills/planning-with-files/` compatibility alias. The Planman canonical `SKILL.md` carries Claude Code hook frontmatter (`allowed-tools`, hook scalars with command substitution, deep relative links) that Hermes' `skills-guard` scanner classifies as dangerous, and the hub refuses a dangerous verdict even with `--force`. The `.hermes` bundle scans `SAFE`. The hub delivers `SKILL.md`, `scripts/check-complete.sh`, `scripts/init-session.sh`, `scripts/session-catchup.py` and the three templates into `<HERMES_HOME>/skills/planning-with-files/`.
 
 ### 2. Install and enable the plugin
 
 ```bash
-hermes plugins install OthmanAdi/planning-with-files/.hermes/plugins/planning-with-files
+hermes plugins install Snotcarcass/planman/.hermes/plugins/planning-with-files
 hermes plugins enable planning-with-files
 ```
 
@@ -78,7 +78,7 @@ Hermes Desktop runs the same backend (`hermes serve`) and therefore the same plu
 
 ## Hermes 0.21.3: the working directory can move to the home directory on the first turn
 
-Reported on Hermes 0.21.3 ([#272](https://github.com/OthmanAdi/planning-with-files/issues/272)): during the first turn of a CLI session, `agent/relay_runtime.py` imports `gateway/run.py` lazily, and that module's import-time bridge sets the process-global `TERMINAL_CWD` to the home directory when the variable is empty or a placeholder (`terminal.cwd: "."`). `agent.runtime_cwd.resolve_agent_cwd()`, the documented single source of truth the plugin reads, then names the home directory instead of the one the session was started in, while `os.getcwd()` still names the launch directory. The rewrite runs before the first plugin hook of the session, so no hook ever sees the launch directory. Hermes' own project-context discovery and its terminal tool follow the same rewritten value. Upstream reports: [hermes-agent#86411](https://github.com/NousResearch/hermes-agent/issues/86411) (an explicit `terminal.cwd` re-asserted mid-turn) and [hermes-agent#95577](https://github.com/NousResearch/hermes-agent/issues/95577) (one-shot sessions anchored at the home directory).
+Reported on Hermes 0.21.3 ([#272](https://github.com/Snotcarcass/planman/issues/272)): during the first turn of a CLI session, `agent/relay_runtime.py` imports `gateway/run.py` lazily, and that module's import-time bridge sets the process-global `TERMINAL_CWD` to the home directory when the variable is empty or a placeholder (`terminal.cwd: "."`). `agent.runtime_cwd.resolve_agent_cwd()`, the documented single source of truth the plugin reads, then names the home directory instead of the one the session was started in, while `os.getcwd()` still names the launch directory. The rewrite runs before the first plugin hook of the session, so no hook ever sees the launch directory. Hermes' own project-context discovery and its terminal tool follow the same rewritten value. Upstream reports: [hermes-agent#86411](https://github.com/NousResearch/hermes-agent/issues/86411) (an explicit `terminal.cwd` re-asserted mid-turn) and [hermes-agent#95577](https://github.com/NousResearch/hermes-agent/issues/95577) (one-shot sessions anchored at the home directory).
 
 What was reproduced here: the bridge in the Hermes 0.21.0 source, driven with the real `resolve_agent_cwd()` and an empty `TERMINAL_CWD`, the state the report shows at the first turn on 0.21.3. What empties the variable on that install is not established: the upstream `cli.py` at the reported commit still exports `TERMINAL_CWD=os.getcwd()` for the local backend when `cli` is imported, and skips that export only when `_HERMES_GATEWAY=1` is inherited from the environment. With the variable exported, only an explicit `terminal.cwd` in `config.yaml` triggers the rewrite (#86411). The plugin keys off the observed condition, not off a version.
 
@@ -168,7 +168,7 @@ Every block increments the counter and records the plan's progress fingerprint, 
 
 ## Shell-hook route (advanced, CLI only)
 
-Hermes also runs shell-script hooks declared in `config.yaml`. If you already have the canonical skill installed (for example `~/.claude/skills/planning-with-files` from the Claude Code route, or `npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g`), the bridge script shipped with the plugin drives the canonical `inject-plan.sh` and `gate-stop.sh` instead of the plugin's Python injection:
+Hermes also runs shell-script hooks declared in `config.yaml`. If you already have the canonical skill installed (for example `~/.claude/skills/planman` from the Claude Code route, or `npx skills add Snotcarcass/planman --skill planman -g`), the bridge script shipped with the plugin drives the canonical `inject-plan.sh` and `gate-stop.sh` instead of the plugin's Python injection:
 
 ```yaml
 hooks:
@@ -180,7 +180,7 @@ hooks:
       timeout: 60
 ```
 
-Hermes asks for consent on first use (`hermes hooks list` shows the allowlist state; `hermes hooks test pre_llm_call` fires it against a synthetic payload). Set `PLANNING_WITH_FILES_SKILL_ROOT=/path/to/skills/planning-with-files` when the canonical skill lives somewhere unusual. Requirements and limits: `sh` must be on `PATH`; the shell hook payload carries the Hermes process working directory, so this route is correct for `hermes chat` started in the project directory and not for Desktop or gateway sessions; do not enable both the plugin hooks and the shell hooks for the same event, or the plan is injected twice.
+Hermes asks for consent on first use (`hermes hooks list` shows the allowlist state; `hermes hooks test pre_llm_call` fires it against a synthetic payload). Set `PLANNING_WITH_FILES_SKILL_ROOT=/path/to/skills/planman` when the canonical skill lives somewhere unusual. Requirements and limits: `sh` must be on `PATH`; the shell hook payload carries the Hermes process working directory, so this route is correct for `hermes chat` started in the project directory and not for Desktop or gateway sessions; do not enable both the plugin hooks and the shell hooks for the same event, or the plan is injected twice.
 
 ## Migrating from Claude Code
 

@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EVAL_FILE = (
-    REPO_ROOT / "skills/planning-with-files/evals/planning-with-files.eval.yaml"
+    REPO_ROOT / "skills/planman/evals/planman.eval.yaml"
 )
 
 

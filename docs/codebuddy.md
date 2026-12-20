@@ -1,6 +1,8 @@
 # CodeBuddy IDE Setup
 
-Using planning-with-files with [CodeBuddy](https://codebuddy.ai/).
+Using Planman with [CodeBuddy](https://codebuddy.ai/).
+
+Planman is the canonical skill name. These native host bundles retain the legacy `planning-with-files` identifier for compatibility.
 
 ---
 
@@ -14,18 +16,18 @@ Share the skill with your entire team by adding it to your repository:
 
 ```bash
 # In your project repository
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy the CodeBuddy skill to your repo
-cp -r /tmp/planning-with-files/.codebuddy .
+cp -r /tmp/planman/.codebuddy .
 
 # Commit to share with team
 git add .codebuddy/
-git commit -m "Add planning-with-files skill for CodeBuddy"
+git commit -m "Add Planman skill for CodeBuddy"
 git push
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 Now everyone on your team using CodeBuddy will have access to the skill!
@@ -36,14 +38,14 @@ Install just for yourself:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy to your personal CodeBuddy skills folder
 mkdir -p ~/.codebuddy/skills
-cp -r /tmp/planning-with-files/.codebuddy/skills/planning-with-files ~/.codebuddy/skills/
+cp -r /tmp/planman/.codebuddy/skills/planning-with-files ~/.codebuddy/skills/
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 ### Verification
@@ -250,7 +252,7 @@ The same skill format works across:
 
 ## Support
 
-- **GitHub Issues:** https://github.com/OthmanAdi/planning-with-files/issues
+- **GitHub Issues:** https://github.com/Snotcarcass/planman/issues
 - **CodeBuddy Docs:** https://www.codebuddy.ai/docs/ide/Features/Skills
 - **Agent Skills Spec:** https://agentskills.io/specification
 - **Author:** [@OthmanAdi](https://github.com/OthmanAdi)
@@ -261,5 +263,5 @@ The same skill format works across:
 
 - [Quick Start Guide](quickstart.md)
 - [Workflow Diagram](workflow.md)
-- [Manus Principles](../skills/planning-with-files/reference.md)
-- [Real Examples](../skills/planning-with-files/examples.md)
+- [Manus Principles](../skills/planman/reference.md)
+- [Real Examples](../skills/planman/examples.md)

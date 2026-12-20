@@ -17,15 +17,15 @@ winget install Anthropic.ClaudeCode
 Then install the skill:
 
 ```
-/plugin marketplace add OthmanAdi/planning-with-files
+/plugin marketplace add Snotcarcass/planman
 /plugin install planning-with-files@planning-with-files
 ```
 
 ### Local Plugin Development
 
 ```powershell
-git clone https://github.com/OthmanAdi/planning-with-files.git
-claude --plugin-dir .\planning-with-files
+git clone https://github.com/Snotcarcass/planman.git
+claude --plugin-dir .\planman
 ```
 
 `--plugin-dir` is session-only. Marketplace installs are managed by Claude Code under `%USERPROFILE%\.claude\plugins\cache\`; do not clone into or edit that cache.
@@ -33,10 +33,12 @@ claude --plugin-dir .\planning-with-files
 ### Skills Only
 
 ```powershell
-git clone https://github.com/OthmanAdi/planning-with-files.git
+git clone https://github.com/Snotcarcass/planman.git
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse planning-with-files\skills\planning-with-files $env:USERPROFILE\.claude\skills\
+Copy-Item -Recurse planman\skills\planman $env:USERPROFILE\.claude\skills\
 ```
+
+The legacy skill directory remains available at `planman\skills\planning-with-files` for users who need the former skill ID.
 
 ---
 
@@ -151,4 +153,4 @@ For best experience on Windows:
 
 ## Need Help?
 
-Open an issue at [github.com/OthmanAdi/planning-with-files/issues](https://github.com/OthmanAdi/planning-with-files/issues).
+Open an issue at [github.com/Snotcarcass/planman/issues](https://github.com/Snotcarcass/planman/issues).

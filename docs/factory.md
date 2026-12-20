@@ -1,6 +1,8 @@
 # FactoryAI Droid Setup
 
-Using planning-with-files with [FactoryAI Droid](https://docs.factory.ai/).
+Using Planman with [FactoryAI Droid](https://docs.factory.ai/).
+
+Planman is the canonical skill name. These native host bundles retain the legacy `planning-with-files` identifier for compatibility.
 
 ---
 
@@ -14,18 +16,18 @@ Share the skill with your entire team by adding it to your repository:
 
 ```bash
 # In your project repository
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy the Factory skill to your repo
-cp -r /tmp/planning-with-files/.factory .
+cp -r /tmp/planman/.factory .
 
 # Commit to share with team
 git add .factory/
-git commit -m "Add planning-with-files skill for Factory Droid"
+git commit -m "Add Planman skill for Factory Droid"
 git push
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 Now everyone on your team using Factory Droid will have access to the skill!
@@ -36,14 +38,14 @@ Install just for yourself:
 
 ```bash
 # Clone the repo
-git clone https://github.com/OthmanAdi/planning-with-files.git /tmp/planning-with-files
+git clone https://github.com/Snotcarcass/planman.git /tmp/planman
 
 # Copy to your personal Factory skills folder
 mkdir -p ~/.factory/skills
-cp -r /tmp/planning-with-files/.factory/skills/planning-with-files ~/.factory/skills/
+cp -r /tmp/planman/.factory/skills/planning-with-files ~/.factory/skills/
 
 # Clean up
-rm -rf /tmp/planning-with-files
+rm -rf /tmp/planman
 ```
 
 ### Verification
@@ -253,7 +255,7 @@ Factory Droid will reference them automatically.
 
 ## Support
 
-- **GitHub Issues:** https://github.com/OthmanAdi/planning-with-files/issues
+- **GitHub Issues:** https://github.com/Snotcarcass/planman/issues
 - **Factory Docs:** https://docs.factory.ai/cli/configuration/skills
 - **Author:** [@OthmanAdi](https://github.com/OthmanAdi)
 

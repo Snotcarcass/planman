@@ -1,6 +1,6 @@
-# skill-lens eval
+# Planman skill-lens eval
 
-A repeatable with-and-without check for `planning-with-files`, run by
+A repeatable with-and-without check for `planman`, run by
 [skill-lens](https://github.com/EmadMokhtar/skill-evaluator). Two cases, measured on two
 agents: Claude Code (a CLI product) and PydanticAI (an agent SDK).
 
@@ -8,7 +8,7 @@ agents: Claude Code (a CLI product) and PydanticAI (an agent SDK).
 
 ```bash
 uv tool install "skill-lens[pydantic-ai]==0.25.0"
-skill-lens run skills/planning-with-files --baseline none --repeat 5 \
+skill-lens run skills/planman --baseline none --repeat 5 \
   --runner claude-code --runner pydantic-ai
 ```
 
@@ -158,7 +158,7 @@ Observations from these runs:
   read, network access (Claude Code must reach its provider), and requests to system services
   that act outside it. Treat it as a guard against accidents, not against a hostile skill.
 - The skill's hooks resolve `$HOME` to the temporary home. Their fallback to
-  `$HOME/.claude/skills/planning-with-files/` finds nothing there, so a personal install no
+  `$HOME/.claude/skills/planman/` finds nothing there, so a personal install no
   longer affects a run, and the `~/.cache/pwf-pretool` cache is deleted with the case.
 - Without a working backend the run stops before it spends anything. `--product-sandbox auto`
   runs it anyway with only the temporary home directory and the allowlist. That keeps personal

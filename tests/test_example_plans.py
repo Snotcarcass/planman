@@ -11,8 +11,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 COPIES = (
-    ".agents/skills/planning-with-files/examples.md",
-    "skills/planning-with-files/examples.md",
+    ".agents/skills/planman/examples.md",
+    "skills/planman/examples.md",
 )
 
 

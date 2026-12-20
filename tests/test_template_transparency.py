@@ -11,10 +11,10 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CANONICAL_TEMPLATES = REPO_ROOT / "skills" / "planning-with-files" / "templates"
+CANONICAL_TEMPLATES = REPO_ROOT / "skills" / "planman" / "templates"
 ROOT_TEMPLATES = REPO_ROOT / "templates"
 INIT_SCRIPTS = (
-    REPO_ROOT / "skills" / "planning-with-files" / "scripts" / "init-session.sh",
+    REPO_ROOT / "skills" / "planman" / "scripts" / "init-session.sh",
     REPO_ROOT / "scripts" / "init-session.sh",
 )
 
@@ -46,7 +46,7 @@ class TemplateTransparencyTests(unittest.TestCase):
         install_surfaces = (
             CANONICAL_TEMPLATES,
             ROOT_TEMPLATES,
-            REPO_ROOT / ".agents" / "skills" / "planning-with-files" / "templates",
+            REPO_ROOT / ".agents" / "skills" / "planman" / "templates",
         )
         self.assertTrue(paths)
         for surface in install_surfaces:

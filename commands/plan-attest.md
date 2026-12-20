@@ -18,7 +18,7 @@ For an explicit target, forward it when requested. It overrides the default plan
 
 - Linux/macOS/Git Bash: `sh "${CLAUDE_PLUGIN_ROOT}/scripts/attest-plan.sh"`
 - Windows PowerShell plugin: `& "$env:CLAUDE_PLUGIN_ROOT\scripts\attest-plan.ps1"`
-- Windows PowerShell standalone: `& "$env:USERPROFILE\.claude\skills\planning-with-files\scripts\attest-plan.ps1"`
+- Windows PowerShell standalone: `& "$env:USERPROFILE\.claude\skills\planman\scripts\attest-plan.ps1"` (for a legacy install, use the same path under `planning-with-files`).
 
 Let the helper resolve the plan and storage path. Report its result and any storage path it returns. If the helper reports `Multiple plans are available`, ask for the exact `PLAN_ID` or an explicit attestation target. For a rejected selector, report which selector needs correction. A rejected selector never falls back to another plan. The shared pointer does not bind a parallel session.
 

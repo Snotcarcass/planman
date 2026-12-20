@@ -2,11 +2,7 @@
 
 ## Project layout
 
-The canonical skill source is:
-
-```text
-skills/planning-with-files/
-```
+The canonical skill source is `skills/planman/`; `.agents/skills/planman/` is its full Agent Skills standard mirror. The former `skills/planning-with-files/` and `.agents/skills/planning-with-files/` directories are generated compatibility aliases for existing installs. Update the canonical source and run `python scripts/sync-ide-folders.py` instead of editing an alias by hand.
 
 Language variants live under directories that follow this pattern:
 

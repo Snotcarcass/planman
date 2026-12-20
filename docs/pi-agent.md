@@ -1,6 +1,6 @@
 # Pi Agent Setup
 
-How to use planning-with-files with [Pi Coding Agent](https://pi.dev).
+How to use Planman with [Pi Coding Agent](https://pi.dev). The Pi npm package retains its historical `planning-with-files` name.
 
 ---
 
@@ -20,8 +20,8 @@ This package now installs **both**:
 
 ```bash
 # Clone repo
-git clone https://github.com/OthmanAdi/planning-with-files.git
-cd planning-with-files
+git clone https://github.com/Snotcarcass/planman.git
+cd planman
 
 # Copy skill package into your Pi skills directory
 mkdir -p ~/.pi/agent/skills/planning-with-files

@@ -166,7 +166,7 @@ echo ""
 
 # --- Test 3: Session catchup path fix (Windows Git Bash paths) ---
 echo "Test 3: Session catchup path sanitization"
-SCRIPT="${REPO_ROOT}/skills/planning-with-files/scripts/session-catchup.py"
+SCRIPT="${REPO_ROOT}/skills/planman/scripts/session-catchup.py"
 PYTHON=$(command -v python3 || command -v python)
 
 if [ -f "$SCRIPT" ]; then

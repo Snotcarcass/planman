@@ -8,7 +8,7 @@
     files and NO .mode / .nonce / .attestation marker. The legacy invariant.
 
 The v3 mode side effects (auto-attest) need attest-plan.sh as a sibling; that is
-present under skills/planning-with-files/scripts/, so we invoke init-session.sh
+present under skills/planman/scripts/, so we invoke init-session.sh
 from there.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = REPO_ROOT / "skills" / "planning-with-files" / "scripts"
+SCRIPTS_DIR = REPO_ROOT / "skills" / "planman" / "scripts"
 INIT_SH = SCRIPTS_DIR / "init-session.sh"
 
 

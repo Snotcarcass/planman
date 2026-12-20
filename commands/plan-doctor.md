@@ -1,10 +1,10 @@
 ---
-description: "Self-check for the planning-with-files mechanisms that fail silently: plan resolution, hook injection, canonicalizer path shape, attestation state, install surfaces, and per-fire hook latency. Run it whenever hooks seem quiet or after installing on a new machine. Available since v3.6.0."
+description: "Self-check for the Planman mechanisms that fail silently: plan resolution, hook injection, canonicalizer path shape, attestation state, install surfaces, and per-fire hook latency. Run it whenever hooks seem quiet or after installing on a new machine. Available since v3.6.0."
 disable-model-invocation: true
 allowed-tools: "Bash"
 ---
 
-Run the planning-with-files self-check against the current project directory.
+Run the Planman self-check against the current project directory.
 
 Steps:
 1. Run the doctor script from the project root:

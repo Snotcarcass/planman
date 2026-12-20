@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build or verify the fixed ClawHub upload staging directory.
 
-The Git-tracked files below ``skills/planning-with-files/`` are the complete
+The Git-tracked files below ``skills/planman/`` are the complete
 publish inventory.  Untracked files and Python cache artifacts are never
 copied.  The destination is intentionally fixed at ``clawhub-upload/`` so this
 release helper cannot be pointed at an arbitrary directory.
@@ -25,7 +25,7 @@ from pathlib import Path, PurePosixPath
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CANONICAL_REL = PurePosixPath("skills/planning-with-files")
+CANONICAL_REL = PurePosixPath("skills/planman")
 CANONICAL = REPO_ROOT / Path(*CANONICAL_REL.parts)
 TARGET = REPO_ROOT / "clawhub-upload"
 LF_SUFFIXES = frozenset({".sh", ".py", ".ps1"})
