@@ -63,7 +63,7 @@ else
     if [ -f "${RESOLVER}" ]; then
         RESOLVED_DIR="$(sh "${RESOLVER}" 2>/dev/null)"
         if [ -z "$RESOLVED_DIR" ] && [ "$(sh "${RESOLVER}" --check-ambiguity 2>/dev/null)" = "PWF_PLAN_AMBIGUOUS_V1" ]; then
-            [ "$VALIDATE" -eq 1 ] && { echo "[planning-with-files] Plan format invalid: select one plan before validation." >&2; exit 1; }
+            [ "$VALIDATE" -eq 1 ] && { echo "[planman] Plan format invalid: select one plan before validation." >&2; exit 1; }
             exit 0
         fi
     fi
@@ -77,7 +77,7 @@ else
         # same wrong-plan harm the binding removes, and here it would decide
         # whether an autonomous run is allowed to stop.
         [ "$PHASE_COUNTS_ONLY" -eq 1 ] && exit 0
-        echo "[planning-with-files] An explicit PLAN_ID or PWF_PLAN_ROOT did not resolve to a plan; no completion state was read and no other plan was substituted."
+        echo "[planman] An explicit PLAN_ID or PWF_PLAN_ROOT did not resolve to a plan; no completion state was read and no other plan was substituted."
         exit "$VALIDATE"
     else
         PLAN_FILE="task_plan.md"
@@ -86,11 +86,11 @@ else
 fi
 
 if [ ! -f "$PLAN_FILE" ]; then
-    [ "$VALIDATE" -eq 1 ] && { echo "[planning-with-files] Plan format invalid: task_plan.md was not found." >&2; exit 1; }
+    [ "$VALIDATE" -eq 1 ] && { echo "[planman] Plan format invalid: task_plan.md was not found." >&2; exit 1; }
     # Automatic gate checks have nothing to report without a plan (header:
     # "plans stay silent in --gate mode"); the explicit report keeps its notice.
     if [ "$GATE" -eq 1 ] || [ "$PHASE_COUNTS_ONLY" -eq 1 ]; then exit 0; fi
-    echo "[planning-with-files] No task_plan.md found — no active planning session."
+    echo "[planman] No task_plan.md found — no active planning session."
     exit 0
 fi
 
@@ -248,10 +248,10 @@ fi
 
 if [ "$VALIDATE" -eq 1 ]; then
     if [ "$TOTAL" -eq 0 ] || [ "$INVALID" -ne 0 ] || [ "$UNKNOWN" -ne 0 ]; then
-        echo "[planning-with-files] Plan format invalid: use ### Phase headings with exactly one native status per phase."
+        echo "[planman] Plan format invalid: use ### Phase headings with exactly one native status per phase."
         exit 1
     fi
-    printf '[planning-with-files] Plan format valid (%d phases).\n' "$TOTAL"
+    printf '[planman] Plan format valid (%d phases).\n' "$TOTAL"
     exit 0
 fi
 
@@ -266,20 +266,20 @@ fi
 # nothing to report on success; keep evaluating all gate guards before here.
 advisory_report() {
     if [ "$UNKNOWN" -ne 0 ]; then
-        echo "[planning-with-files] Plan format or read error: phase completion unavailable."
+        echo "[planman] Plan format or read error: phase completion unavailable."
     elif [ "$COMPLETE" -eq "$TOTAL" ] && [ "$TOTAL" -gt 0 ]; then
         [ "$GATE" -eq 1 ] && return 0
-        echo "[planning-with-files] ALL PHASES COMPLETE ($COMPLETE/$TOTAL). If the user has additional work, add new phases to task_plan.md before starting."
+        echo "[planman] ALL PHASES COMPLETE ($COMPLETE/$TOTAL). If the user has additional work, add new phases to task_plan.md before starting."
     else
-        echo "[planning-with-files] Task in progress ($COMPLETE/$TOTAL phases complete). Update progress.md before stopping."
+        echo "[planman] Task in progress ($COMPLETE/$TOTAL phases complete). Update progress.md before stopping."
         if [ "$UNCHECKED_PHASE" -eq 1 ]; then
-            echo "[planning-with-files] A phase marked complete still has unchecked checklist items. Verify the remaining work or update the phase status."
+            echo "[planman] A phase marked complete still has unchecked checklist items. Verify the remaining work or update the phase status."
         fi
         if [ "$IN_PROGRESS" -gt 0 ]; then
-            echo "[planning-with-files] $IN_PROGRESS phase(s) still in progress."
+            echo "[planman] $IN_PROGRESS phase(s) still in progress."
         fi
         if [ "$PENDING" -gt 0 ]; then
-            echo "[planning-with-files] $PENDING phase(s) pending."
+            echo "[planman] $PENDING phase(s) pending."
         fi
     fi
 }
@@ -361,7 +361,7 @@ fi
 
 gate_state_unavailable() {
     advisory_report
-    echo "[planning-with-files] gate state unavailable -- allowing stop."
+    echo "[planman] gate state unavailable -- allowing stop."
     exit 0
 }
 
@@ -445,14 +445,14 @@ fi
 # Guard 4: block-count cap.
 if [ "${BLOCKS}" -ge "${CAP}" ]; then
     advisory_report
-    echo "[planning-with-files] gate cap reached ($BLOCKS/$CAP) — allowing stop."
+    echo "[planman] gate cap reached ($BLOCKS/$CAP) — allowing stop."
     exit 0
 fi
 
 # Guard 5: stall detection.
 if [ "${BLOCKS}" -gt 0 ] && [ "${PROGRESS_NOW}" = "${MARKER_PREV}" ]; then
     advisory_report
-    echo "[planning-with-files] no progress since last gate block — allowing stop."
+    echo "[planman] no progress since last gate block — allowing stop."
     exit 0
 fi
 
@@ -489,6 +489,6 @@ NEW_BLOCKS=$((BLOCKS + 1))
 write_gate_state "${MARKER_FILE}" "${PROGRESS_NOW}" &&
     write_gate_state "${BLOCKS_FILE}" "${NEW_BLOCKS}" || gate_state_unavailable
 
-printf '{"decision":"block","reason":"[planning-with-files] Gated plan incomplete: phase '\''%s'\'' %s (%s/%s complete, gate block %s/%s). Finish or update the plan, then stop."}\n' \
+printf '{"decision":"block","reason":"[planman] Gated plan incomplete: phase '\''%s'\'' %s (%s/%s complete, gate block %s/%s). Finish or update the plan, then stop."}\n' \
     "${PHASE_ESCAPED}" "${PHASE_STATE}" "${COMPLETE}" "${TOTAL}" "${NEW_BLOCKS}" "${CAP}"
 exit 0

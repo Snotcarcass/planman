@@ -218,7 +218,7 @@ The shell hook uses Python 3 to JSON-escape plan text; the PowerShell hook uses
 
 **What it does:** Returns a reminder to update `progress.md` and `task_plan.md` in `additional_context` when a plan exists.
 
-**Claude Code equivalent:** `echo '[planning-with-files] File updated...'`
+**Claude Code equivalent:** `echo '[planman] File updated...'`
 
 ### Stop Hook
 

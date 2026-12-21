@@ -41,7 +41,7 @@ if ($PlanFile -ne "") {
             $resolvedDir = (& $resolver 2>$null | Select-Object -First 1)
             if ($null -eq $resolvedDir) { $resolvedDir = "" }
             if (-not $resolvedDir -and ((& $resolver -CheckAmbiguity) -eq "PWF_PLAN_AMBIGUOUS_V1")) {
-                if ($Validate) { Write-Output '[planning-with-files] Plan format invalid: select one plan before validation.'; exit 1 }
+                if ($Validate) { Write-Output '[planman] Plan format invalid: select one plan before validation.'; exit 1 }
                 exit 0
             }
         } catch {
@@ -54,7 +54,7 @@ if ($PlanFile -ne "") {
     } else {
         if ($PhaseCounts -and ($env:PLAN_ID -or $env:PWF_PLAN_ROOT)) { exit 0 }
         if ($Validate -and ($env:PLAN_ID -or $env:PWF_PLAN_ROOT)) {
-            Write-Output '[planning-with-files] Plan format invalid: an explicit plan selector did not resolve.'
+            Write-Output '[planman] Plan format invalid: an explicit plan selector did not resolve.'
             exit 1
         }
         $PlanFile = "task_plan.md"
@@ -63,10 +63,10 @@ if ($PlanFile -ne "") {
 }
 
 if (-not (Test-Path -LiteralPath $PlanFile)) {
-    if ($Validate) { Write-Output '[planning-with-files] Plan format invalid: task_plan.md was not found.'; exit 1 }
+    if ($Validate) { Write-Output '[planman] Plan format invalid: task_plan.md was not found.'; exit 1 }
     # Automatic gate checks have nothing to report without a plan; the explicit report keeps its notice.
     if ($Gate -or $PhaseCounts) { exit 0 }
-    Write-Host '[planning-with-files] No task_plan.md found -- no active planning session.'
+    Write-Host '[planman] No task_plan.md found -- no active planning session.'
     exit 0
 }
 
@@ -75,7 +75,7 @@ try {
     $content = Get-Content -LiteralPath $PlanFile -Raw -Encoding UTF8 -ErrorAction Stop
 } catch {
     if ($PhaseCounts) { exit 0 }
-    Write-Output '[planning-with-files] Plan read error: phase completion unavailable.'
+    Write-Output '[planman] Plan read error: phase completion unavailable.'
     if ($Validate) { exit 1 }
     exit 0
 }
@@ -237,10 +237,10 @@ if ($PhaseCounts) {
 
 if ($Validate) {
     if ($TOTAL -eq 0 -or $invalid -or $scan.Fence -or $malformedHeading) {
-        Write-Output '[planning-with-files] Plan format invalid: use ### Phase headings with exactly one native status per phase.'
+        Write-Output '[planman] Plan format invalid: use ### Phase headings with exactly one native status per phase.'
         exit 1
     }
-    Write-Output ('[planning-with-files] Plan format valid (' + $TOTAL + ' phases).')
+    Write-Output ('[planman] Plan format valid (' + $TOTAL + ' phases).')
     exit 0
 }
 
@@ -254,20 +254,20 @@ if ($TOTAL -eq 0 -and -not $scan.Fence -and -not $malformedHeading) {
 # Keep explicit reports, but omit routine success from automatic gate checks.
 function Write-AdvisoryReport {
     if ($scan.Fence -or $malformedHeading) {
-        Write-Output '[planning-with-files] Plan format error: phase completion unavailable.'
+        Write-Output '[planman] Plan format error: phase completion unavailable.'
     } elseif ($COMPLETE -eq $TOTAL -and $TOTAL -gt 0) {
         if ($Gate) { return }
-        Write-Host ('[planning-with-files] ALL PHASES COMPLETE (' + $COMPLETE + '/' + $TOTAL + '). If the user has additional work, add new phases to task_plan.md before starting.')
+        Write-Host ('[planman] ALL PHASES COMPLETE (' + $COMPLETE + '/' + $TOTAL + '). If the user has additional work, add new phases to task_plan.md before starting.')
     } else {
-        Write-Host ('[planning-with-files] Task in progress (' + $COMPLETE + '/' + $TOTAL + ' phases complete). Update progress.md before stopping.')
+        Write-Host ('[planman] Task in progress (' + $COMPLETE + '/' + $TOTAL + ' phases complete). Update progress.md before stopping.')
         if ($uncheckedPhase) {
-            Write-Host '[planning-with-files] A phase marked complete still has unchecked checklist items. Verify the remaining work or update the phase status.'
+            Write-Host '[planman] A phase marked complete still has unchecked checklist items. Verify the remaining work or update the phase status.'
         }
         if ($IN_PROGRESS -gt 0) {
-            Write-Host ('[planning-with-files] ' + $IN_PROGRESS + ' phase(s) still in progress.')
+            Write-Host ('[planman] ' + $IN_PROGRESS + ' phase(s) still in progress.')
         }
         if ($PENDING -gt 0) {
-            Write-Host ('[planning-with-files] ' + $PENDING + ' phase(s) pending.')
+            Write-Host ('[planman] ' + $PENDING + ' phase(s) pending.')
         }
     }
 }
@@ -395,7 +395,7 @@ function Get-GateLineCount($Item) {
 
 function Stop-OnGateStateError {
     Write-AdvisoryReport
-    Write-Host '[planning-with-files] gate state unavailable -- allowing stop.'
+    Write-Host '[planman] gate state unavailable -- allowing stop.'
     exit 0
 }
 
@@ -446,14 +446,14 @@ try {
 # Guard 4: block-count cap.
 if ($blocks -ge $cap) {
     Write-AdvisoryReport
-    Write-Host ('[planning-with-files] gate cap reached (' + $blocks + '/' + $cap + ') -- allowing stop.')
+    Write-Host ('[planman] gate cap reached (' + $blocks + '/' + $cap + ') -- allowing stop.')
     exit 0
 }
 
 # Guard 5: stall detection.
 if ($blocks -gt 0 -and $progressNow -eq $markerPrev) {
     Write-AdvisoryReport
-    Write-Host '[planning-with-files] no progress since last gate block -- allowing stop.'
+    Write-Host '[planman] no progress since last gate block -- allowing stop.'
     exit 0
 }
 
@@ -502,7 +502,7 @@ try {
 # Reason built from the JSON-escaped phase name; the surrounding template text
 # has no quotes or backslashes, so only the heading needs escaping.
 $phaseState = if ($activeHasOpenItem) { "has unchecked checklist items" } else { "is in_progress" }
-$reason = "[planning-with-files] Gated plan incomplete: phase '" + $phaseEscaped + "' " + $phaseState + " (" + $COMPLETE + "/" + $TOTAL + " complete, gate block " + $newBlocks + "/" + $cap + "). Finish or update the plan, then stop."
+$reason = "[planman] Gated plan incomplete: phase '" + $phaseEscaped + "' " + $phaseState + " (" + $COMPLETE + "/" + $TOTAL + " complete, gate block " + $newBlocks + "/" + $cap + "). Finish or update the plan, then stop."
 
 [Console]::Out.Write('{"decision":"block","reason":"' + $reason + '"}' + "`n")
 exit 0

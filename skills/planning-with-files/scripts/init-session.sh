@@ -205,7 +205,7 @@ apply_v3_mode() {
                 case "$candidate" in /*) ;; *) continue ;; esac
                 if [ -f "$candidate" ] && [ -x "$candidate" ]; then py="$candidate"; break; fi
             done
-            [ -n "$py" ] || { printf '[planning-with-files] Trusted Python 3 required.\n' >&2; exit 1; }
+            [ -n "$py" ] || { printf '[planman] Trusted Python 3 required.\n' >&2; exit 1; }
             "$py" -I -B - "$_mode_dir" "$MODE" "${3:-.}" <<'PWF_MODE_PY'
 import errno
 import os
@@ -279,7 +279,7 @@ try:
     with ExitStack() as stack:
         run(stack)
 except (OSError, ValueError):
-    print("[planning-with-files] Unsafe or unavailable mode state; initialization refused.", file=sys.stderr)
+    print("[planman] Unsafe or unavailable mode state; initialization refused.", file=sys.stderr)
     sys.exit(1)
 PWF_MODE_PY
             ;;
