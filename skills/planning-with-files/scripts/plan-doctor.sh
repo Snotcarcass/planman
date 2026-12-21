@@ -42,7 +42,7 @@ warn() { printf 'WARN  %s\n' "$1"; }
 fail() { printf 'FAIL  %s\n' "$1"; }
 info() { printf 'info  %s\n' "$1"; }
 
-echo '=== planning-with-files plan-doctor ==='
+echo '=== planman plan-doctor ==='
 info "cwd: ${PWD}"
 info "uname: $(uname -s 2>/dev/null || echo unknown)"
 [ "${PLANNING_DISABLED:-}" = "1" ] && warn "PLANNING_DISABLED=1 is set — every hook exits immediately in this environment"
@@ -195,10 +195,10 @@ if [ -f "${INJ}" ]; then
             *'PLAN_ID does not name a plan directory'*)
                 warn "injection: PLAN_ID names no plan directory under .planning — fix or unset the pin; a set PLAN_ID is a binding and fails closed rather than selecting another plan"
                 ;;
-            '[planning-with-files] Plan injection needs Python 3.8 or newer and no usable interpreter was found — nothing injected.')
+            '[planman] Plan injection needs Python 3.8 or newer and no usable interpreter was found — nothing injected.')
                 fail "injection: no usable Python 3.8 or newer interpreter was found"
                 ;;
-            '[planning-with-files] Plan injection could not verify the plan path: it needs realpath, readlink -f, or an absolute PWF_TRUSTED_PYTHON or PYTHON_BIN path to Python 3.8 or newer, and none was usable, so nothing was injected.')
+            '[planman] Plan injection could not verify the plan path: it needs realpath, readlink -f, or an absolute PWF_TRUSTED_PYTHON or PYTHON_BIN path to Python 3.8 or newer, and none was usable, so nothing was injected.')
                 fail "injection: could not verify the plan path because realpath, readlink -f, and an absolute PWF_TRUSTED_PYTHON or PYTHON_BIN path to Python 3.8 or newer were all unavailable"
                 ;;
             *)

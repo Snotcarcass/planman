@@ -52,7 +52,7 @@ CONTROL_LITERALS = """# Task Plan: doctor literals
 - [ ] report when Multiple plans are available
 - [ ] check PWF_PLAN_ROOT is not a supported absolute local directory wording
 - [ ] and PLAN_ID does not name a plan directory too
-- [ ] [planning-with-files] Plan injection could not verify the plan path: it needs realpath, readlink -f, or an absolute PWF_TRUSTED_PYTHON or PYTHON_BIN path to Python 3.8 or newer, and none was usable, so nothing was injected.
+- [ ] [planman] Plan injection could not verify the plan path: it needs realpath, readlink -f, or an absolute PWF_TRUSTED_PYTHON or PYTHON_BIN path to Python 3.8 or newer, and none was usable, so nothing was injected.
 """
 
 
@@ -220,7 +220,7 @@ class PlanDoctorClassificationTests(unittest.TestCase):
         shutil.copy2(SCRIPTS / "resolve-plan-dir.sh", stubs / "resolve-plan-dir.sh")
         (stubs / "inject-plan.sh").write_text(
             "#!/bin/sh\n"
-            "echo '[planning-with-files] a refusal wording nothing matches yet'\n",
+            "echo '[planman] a refusal wording nothing matches yet'\n",
             encoding="utf-8",
             newline="\n",
         )

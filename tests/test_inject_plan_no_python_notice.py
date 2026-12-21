@@ -23,7 +23,7 @@ def test_no_python_notice(tmp_path):
         capture_output=True, text=True, encoding="utf-8", check=True,
     )
     assert result.stdout == (
-        "[planning-with-files] Plan injection needs Python 3.8 or newer "
+        "[planman] Plan injection needs Python 3.8 or newer "
         "and no usable interpreter was found — nothing injected.\n"
     )
 
@@ -51,7 +51,7 @@ def test_no_canonicalizer_notice(tmp_path):
         check=True,
     )
     assert result.stdout == (
-        "[planning-with-files] Plan injection could not verify the plan path: "
+        "[planman] Plan injection could not verify the plan path: "
         "it needs realpath, readlink -f, or an absolute PWF_TRUSTED_PYTHON or "
         "PYTHON_BIN path to Python 3.8 or newer, and none was usable, so "
         "nothing was injected.\n"

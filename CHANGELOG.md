@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Script output now carries the `[planman]` prefix instead of the legacy `[planning-with-files]` one. The lines affected are the completion report and gate refusals from `check-complete`, injection and attestation notices from `inject-plan`, the write reminder from the hooks, the catchup report and the `plan-doctor` header. The change covers the canonical `skills/planman/` source, the root plugin `scripts/`, the `.agents/skills/` mirrors and the compatibility alias. Plan directories, pointers, attestation files and the internal digest protocol keep their existing names, so no install needs migrating.
+
 ## [3.33.0] - 2026-12-15
 
 ### Added

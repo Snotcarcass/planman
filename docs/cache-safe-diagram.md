@@ -120,7 +120,7 @@ cache-safe：  [SYS, U, REMINDER, A1, REMINDER, A2, REMINDER, A3]
 // runtime.ts - buildParityPlanInjection()
 // 内容包含计划正文、进度的实际数据
 // 随着 plan phase 更新，内容变化
-"[planning-with-files] ACTIVE PLAN — current state:
+"[planman] ACTIVE PLAN — current state:
 ===BEGIN PLAN DATA===
 # Task Plan: Backend Refactor
 
@@ -138,7 +138,7 @@ Phase 2: Core   (in_progress)
 ```typescript
 // constants.ts - CACHE_SAFE_REMINDER
 // 永远不变的固定字符串
-"[planning-with-files] Read task_plan.md for current phase and status. " +
+"[planman] Read task_plan.md for current phase and status. " +
 "Read findings.md for research context. Read progress.md for recent changes. " +
 "Continue from the current phase.";
 ```

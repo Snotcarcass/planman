@@ -105,7 +105,7 @@ FINDINGS
 # --- Test 1: Hook injects plan content (not just advisory) ---
 echo "Test 1: UserPromptSubmit hook injects plan content"
 cd "$TESTDIR"
-OUTPUT=$(bash -c 'if [ -f task_plan.md ]; then echo "[planning-with-files] ACTIVE PLAN — current state:"; head -50 task_plan.md; echo ""; echo "=== recent progress ==="; tail -20 progress.md 2>/dev/null; echo ""; echo "[planning-with-files] Read findings.md for research context. Continue from the current phase."; fi' 2>/dev/null)
+OUTPUT=$(bash -c 'if [ -f task_plan.md ]; then echo "[planman] ACTIVE PLAN — current state:"; head -50 task_plan.md; echo ""; echo "=== recent progress ==="; tail -20 progress.md 2>/dev/null; echo ""; echo "[planman] Read findings.md for research context. Continue from the current phase."; fi' 2>/dev/null)
 
 if echo "$OUTPUT" | grep -q "Build a REST API"; then
     echo "  PASS: Hook output contains the goal"
@@ -152,7 +152,7 @@ echo ""
 # --- Test 2: Hook is silent when no plan exists ---
 echo "Test 2: Hook is silent when no task_plan.md"
 cd /tmp
-OUTPUT2=$(bash -c 'if [ -f task_plan.md ]; then echo "[planning-with-files] ACTIVE PLAN — current state:"; head -50 task_plan.md; fi' 2>/dev/null)
+OUTPUT2=$(bash -c 'if [ -f task_plan.md ]; then echo "[planman] ACTIVE PLAN — current state:"; head -50 task_plan.md; fi' 2>/dev/null)
 
 if [ -z "$OUTPUT2" ]; then
     echo "  PASS: No output when no plan file"
@@ -219,7 +219,7 @@ echo ""
 
 # --- Test 5: PostToolUse reminder mentions progress.md ---
 echo "Test 5: PostToolUse mentions progress.md"
-OUTPUT4=$(bash -c 'if [ -f task_plan.md ]; then echo "[planning-with-files] Update progress.md with what you just did. If a phase is now complete, update task_plan.md status."; fi' 2>/dev/null)
+OUTPUT4=$(bash -c 'if [ -f task_plan.md ]; then echo "[planman] Update progress.md with what you just did. If a phase is now complete, update task_plan.md status."; fi' 2>/dev/null)
 
 if echo "$OUTPUT4" | grep -q "progress.md"; then
     echo "  PASS: PostToolUse mentions progress.md"

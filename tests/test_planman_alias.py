@@ -71,6 +71,42 @@ class PlanmanAliasTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("All IDE folders are in sync.", result.stdout)
 
+    def test_shipped_scripts_prefix_output_with_planman(self):
+        """User-facing output lines carry [planman], never the legacy skill ID.
+
+        The bracket prefix is what a user reads in the terminal, in a hook
+        message and in a gate refusal, so it follows the canonical skill name
+        even inside the compatibility alias bundle. Internal compatibility
+        identifiers (the legacy install paths, the digest protocol strings) are
+        not bracketed and stay untouched.
+        """
+        trees = (
+            REPO_ROOT / "skills" / "planman",
+            REPO_ROOT / "skills" / "planning-with-files",
+            REPO_ROOT / ".agents" / "skills" / "planman",
+            REPO_ROOT / ".agents" / "skills" / "planning-with-files",
+            REPO_ROOT / "scripts",
+            REPO_ROOT / "hooks",
+        )
+        legacy = "[planning-with-files]"
+        current = "[planman]"
+        seen_current = 0
+        for tree in trees:
+            for path in sorted(tree.rglob("*")):
+                if not path.is_file() or path.suffix.lower() not in {".sh", ".ps1", ".py"}:
+                    continue
+                # Leading-underscore files are one-shot maintainer migrations
+                # (e.g. scripts/_v240_update_hook_bodies.py) whose embedded
+                # payloads record the wording of a past release. They ship to
+                # nobody, so their historical strings stay as written.
+                if path.name.startswith("_"):
+                    continue
+                text = path.read_text(encoding="utf-8", errors="replace")
+                with self.subTest(path=path):
+                    self.assertNotIn(legacy, text)
+                seen_current += text.count(current)
+        self.assertGreater(seen_current, 0, "no [planman] output prefix found on the shipped surface")
+
 
 if __name__ == "__main__":
     unittest.main()
